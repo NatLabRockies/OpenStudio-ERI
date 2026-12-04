@@ -11,6 +11,7 @@ __Features__
 __Bugfixes__
 - **Breaking change**: Prevent possible error if heat pump water heater in confined space with very small containment volume; minimum allowed volume now 32 ft3.
 - **Breaking change**: Heat pump water heater `EnergyFactor`/`UniformEnergyFactor` must now be >= 1.45 (previously > 1).
+- **Breaking change**: HVAC efficiencies must be paired by generation, i.e., SEER2 with EER2/HSPF2 or SEER with EER/HSPF; a mixed pair previously passed validation and could cause an EnergyPlus error.
 - Fixes heat pump water heater modeled COP (derived from EF/UEF).
 - Fixes fan energy for variable-speed air conditioners and heat pumps; now uses continuous speed control (except when cycling on/off).
 - Fixes ERV supply outlet enthalpy calculation used to calculate latent effectiveness.
@@ -18,10 +19,10 @@ __Bugfixes__
 - Fixes heat gain from occupants; heat gains from appliances, lighting, etc. are unaffected.
 - Fixes specific heat for drywall (0.2 -> 0.26 Btu/lb-F).
 - Fixes order-dependent effective below-grade depth when collapsing similar foundation walls.
-- **Breaking change**: HVAC efficiencies must be paired by generation, i.e., SEER2 with EER2/HSPF2 or SEER with EER/HSPF; a mixed pair previously passed validation and could cause an EnergyPlus error.
 - Fixes a failed simulation being reported as an unrelated error (e.g., `TypeError` or `JSON::ParserError`); the workflow now stops with "Errors encountered. Aborting...".
-- Fixes fan energy when only heat pump backup heating is running (i.e., heat pump locked out due to temperature); workaround for E+ bug.
+- Fixes fan energy and duct losses when only heat pump backup heating is running (i.e., heat pump locked out due to temperature); workaround for E+ bug.
 - Fixes ground-source heat pump water flow rates when multiple attached to a shared geothermal loop.
+- Improves ground-source heat pump model accuracy.
 
 ## OpenStudio-ERI v1.12.0
 
