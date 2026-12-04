@@ -7,6 +7,7 @@ ARGV.clear
 
 require 'optparse'
 require 'csv'
+require 'etc'
 require 'pathname'
 require 'fileutils'
 require 'parallel'
@@ -89,7 +90,9 @@ def run_simulations(designs, options, duplicates)
   puts "Running #{unique_designs.size} Simulations..."
 
   if options[:num_proc].nil?
-    num_proc = unique_designs.size
+    # Default to one process per simulation, capped at the number of available
+    # processors since oversubscribing them only slows everything down.
+    num_proc = [unique_designs.size, Etc.nprocessors].min
   else
     num_proc = options[:num_proc]
   end
