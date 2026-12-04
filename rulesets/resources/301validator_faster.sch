@@ -1,0 +1,1181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AUTO-GENERATED from EPvalidator.sch by "openstudio tasks.rb update_measures"; do not edit. -->
+<sch:schema xmlns:sch="http://purl.oclc.org/dsdl/schematron">
+  <sch:ns uri="http://hpxmlonline.com/2025/12" prefix="h" />
+  <sch:pattern>
+    <sch:title>[Merged 1]</sch:title>
+    <sch:rule context="/h:HPXML">
+      <sch:assert role="ERROR" test="count(h:Building) = 1">Expected Building</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:ERICalculation/h:Version">
+      <sch:assert role="ERROR" test="text()=&quot;latest&quot; or text()=&quot;2022CE&quot; or text()=&quot;2022C&quot; or text()=&quot;2022&quot; or text()=&quot;2019ABCD&quot; or text()=&quot;2019ABC&quot; or text()=&quot;2019AB&quot; or text()=&quot;2019A&quot; or text()=&quot;2019&quot; or text()=&quot;2014AEG&quot; or text()=&quot;2014AE&quot; or text()=&quot;2014A&quot; or text()=&quot;2014&quot;">Expected SoftwareInfo/extension/ERICalculation/Version to be 'latest' or '2022CE' or '2022C' or '2022' or '2019ABCD' or '2019ABC' or '2019AB' or '2019A' or '2019' or '2014AEG' or '2014AE' or '2014A' or '2014'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:UtilityBillScenarios/h:UtilityBillScenario">
+      <sch:assert role="ERROR" test="count(h:Name) = 1">Expected Name</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UtilityRate[h:FuelType=&quot;electricity&quot;]) &lt;= 1">Expected at most one UtilityRate[FuelType="electricity"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UtilityRate[h:FuelType=&quot;natural gas&quot;]) &lt;= 1">Expected at most one UtilityRate[FuelType="natural gas"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UtilityRate[h:FuelType=&quot;propane&quot;]) &lt;= 1">Expected at most one UtilityRate[FuelType="propane"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UtilityRate[h:FuelType=&quot;fuel oil&quot;]) &lt;= 1">Expected at most one UtilityRate[FuelType="fuel oil"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UtilityRate[h:FuelType=&quot;coal&quot;]) &lt;= 1">Expected at most one UtilityRate[FuelType="coal"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UtilityRate[h:FuelType=&quot;wood&quot;]) &lt;= 1">Expected at most one UtilityRate[FuelType="wood"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UtilityRate[h:FuelType=&quot;wood pellets&quot;]) &lt;= 1">Expected at most one UtilityRate[FuelType="wood pellets"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:PVCompensation) &lt;= 1">Expected at most one PVCompensation</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:UtilityBillScenarios/h:UtilityBillScenario/h:UtilityRate">
+      <sch:assert role="ERROR" test="count(h:FixedCharge) &lt;= 1">Expected at most one FixedCharge</sch:assert>
+      <sch:assert role="ERROR" test="number(h:FixedCharge) &gt;= 0 or not(h:FixedCharge)">Expected FixedCharge to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:MarginalRate) &lt;= 1">Expected at most one MarginalRate</sch:assert>
+      <sch:assert role="ERROR" test="number(h:MarginalRate) &gt;= 0 or not(h:MarginalRate)">Expected MarginalRate to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:UtilityBillScenarios/h:UtilityBillScenario/h:PVCompensation">
+      <sch:assert role="ERROR" test="count(h:CompensationType[h:NetMetering | h:FeedInTariff]) = 1">Expected CompensationType[NetMetering | FeedInTariff]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:MonthlyGridConnectionFee[h:Units=&quot;$/kW&quot; or h:Units=&quot;$&quot;]/h:Value) &lt;= 1">Expected not both MonthlyGridConnectionFee[Units="$/kW"]/Value and MonthlyGridConnectionFee[Units="$"]/Value</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:UtilityBillScenarios/h:UtilityBillScenario/h:PVCompensation/h:CompensationType/h:NetMetering">
+      <sch:assert role="ERROR" test="count(h:AnnualExcessSellbackRateType) &lt;= 1">Expected at most one AnnualExcessSellbackRateType</sch:assert>
+      <sch:assert role="ERROR" test="h:AnnualExcessSellbackRateType[text()=&quot;User-Specified&quot; or text()=&quot;Retail Electricity Cost&quot;] or not(h:AnnualExcessSellbackRateType)">Expected AnnualExcessSellbackRateType to be 'User-Specified' or 'Retail Electricity Cost'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:UtilityBillScenarios/h:UtilityBillScenario/h:PVCompensation/h:CompensationType/h:FeedInTariff">
+      <sch:assert role="ERROR" test="count(h:FeedInTariffRate) &lt;= 1">Expected at most one FeedInTariffRate</sch:assert>
+      <sch:assert role="ERROR" test="number(h:FeedInTariffRate) &gt;= 0 or not(h:FeedInTariffRate)">Expected FeedInTariffRate to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building">
+      <sch:assert role="ERROR" test="count(h:Site/h:Address/h:StateCode) = 1">Expected Site/Address/StateCode</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Site/h:Address/h:ZipCode) = 1">Expected Site/Address/ZipCode</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails">
+      <sch:assert role="ERROR" test="count(h:BuildingSummary/h:Site) = 1">Expected BuildingSummary/Site</sch:assert>
+      <sch:assert role="ERROR" test="count(h:BuildingSummary/h:BuildingConstruction) = 1">Expected BuildingSummary/BuildingConstruction</sch:assert>
+      <sch:assert role="ERROR" test="count(h:ClimateandRiskZones/h:ClimateZoneIECC[h:Year=&quot;2006&quot;]/h:ClimateZone) = 1">Expected one ClimateandRiskZones/ClimateZoneIECC[Year="2006"]/ClimateZone</sch:assert>
+      <sch:assert role="ERROR" test="count(h:ClimateandRiskZones/h:WeatherStation/h:extension/h:EPWFilePath) &lt;= 1">Expected at most one ClimateandRiskZones/WeatherStation/extension/EPWFilePath</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Enclosure/h:AirInfiltration/h:AirInfiltrationMeasurement[h:BuildingAirLeakage/h:AirLeakage | h:EffectiveLeakageArea]) = 1">Expected one Enclosure/AirInfiltration/AirInfiltrationMeasurement[BuildingAirLeakage/AirLeakage | EffectiveLeakageArea]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Enclosure/h:Walls/h:Wall) + count(h:Enclosure/h:FoundationWalls/h:FoundationWall) &gt;= 1">Expected Enclosure/Walls/Wall or Enclosure/FoundationWalls/FoundationWall</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Systems/h:HVAC/h:HVACControl) &lt;= 1">Expected at most one Systems/HVAC/HVACControl</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Systems/h:WaterHeating/h:HotWaterDistribution) &lt;= 1">Expected at most one Systems/WaterHeating/HotWaterDistribution</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Systems/h:SolarThermal/h:SolarThermalSystem) &lt;= 1">Expected at most one Systems/SolarThermal/SolarThermalSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Systems/h:Batteries/h:Battery) &lt;= 1">Expected at most one Systems/Batteries/Battery</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Appliances/h:ClothesWasher) &lt;= 1">Expected at most one Appliances/ClothesWasher</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Appliances/h:ClothesDryer) &lt;= 1">Expected at most one Appliances/ClothesDryer</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Appliances/h:Dishwasher) &lt;= 1">Expected at most one Appliances/Dishwasher</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Appliances/h:Refrigerator) &lt;= 1">Expected at most one Appliances/Refrigerator</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Appliances/h:CookingRange) &lt;= 1">Expected at most one Appliances/CookingRange</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Appliances/h:Oven) &lt;= 1">Expected at most one Appliances/Oven</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Lighting) = 1">Expected Lighting</sch:assert>
+      <!-- Sum Checks -->
+      <sch:assert role="ERROR" test="sum(h:Systems/h:HVAC/h:HVACPlant/*/h:FractionHeatLoadServed) + sum(h:Systems/h:HVAC/h:HVACPlant/*/h:IntegratedHeatingSystemFractionHeatLoadServed) &lt;= 1.01">Expected sum(FractionHeatLoadServed) to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="sum(h:Systems/h:HVAC/h:HVACPlant/*/h:FractionCoolLoadServed) &lt;= 1.01">Expected sum(FractionCoolLoadServed) to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="sum(h:Appliances/h:Dehumidifier/h:FractionDehumidificationLoadServed) &lt;= 1.01">Expected sum(FractionDehumidificationLoadServed) to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="(sum(h:Systems/h:WaterHeating/h:WaterHeatingSystem/h:FractionDHWLoadServed) &lt;= 1.01 and sum(h:Systems/h:WaterHeating/h:WaterHeatingSystem/h:FractionDHWLoadServed) &gt;= 0.99) or count(h:Systems/h:WaterHeating/h:WaterHeatingSystem/h:FractionDHWLoadServed) = 0">Expected sum(FractionDHWLoadServed) to be 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:BuildingSummary/h:Site">
+      <sch:assert role="ERROR" test="count(h:FuelTypesAvailable/h:Fuel) &gt;= 1">Expected FuelTypesAvailable/Fuel</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:BuildingSummary/h:BuildingConstruction">
+      <sch:assert role="ERROR" test="h:ResidentialFacilityType[text()=&quot;single-family detached&quot; or text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]">Expected ResidentialFacilityType to be 'single-family detached' or 'single-family attached' or 'apartment unit'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofConditionedFloors) = 1">Expected NumberofConditionedFloors</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofConditionedFloorsAboveGrade) = 1">Expected NumberofConditionedFloorsAboveGrade</sch:assert>
+      <!-- We are more strict than HPXML schema for NumberofConditionedFloorsAboveGrade; see https://github.com/NatLabRockies/OpenStudio-HPXML/issues/1755 -->
+      <sch:assert role="ERROR" test="number(h:NumberofConditionedFloorsAboveGrade) &gt; 0 or not(h:NumberofConditionedFloorsAboveGrade)">Expected NumberofConditionedFloorsAboveGrade to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:NumberofConditionedFloors) &gt;= number(h:NumberofConditionedFloorsAboveGrade) or not(h:NumberofConditionedFloors) or not(h:NumberofConditionedFloorsAboveGrade)">Expected NumberofConditionedFloors to be greater than or equal to NumberofConditionedFloorsAboveGrade</sch:assert>
+      <sch:assert role="ERROR" test="number(h:NumberofBedrooms) &gt;= 1">Expected NumberofBedrooms to be greater than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:ConditionedFloorArea) = 1">Expected ConditionedFloorArea</sch:assert>
+      <sch:assert role="ERROR" test="number(h:ConditionedFloorArea) &gt;= (sum(../../h:Enclosure/h:Slabs/h:Slab[h:InteriorAdjacentTo=&quot;conditioned space&quot; or h:InteriorAdjacentTo=&quot;basement - conditioned&quot;]/h:Area) + sum(../../h:Enclosure/h:Floors/h:Floor[h:InteriorAdjacentTo=&quot;conditioned space&quot; and not(h:ExteriorAdjacentTo=&quot;attic - vented&quot; or h:ExteriorAdjacentTo=&quot;attic - unvented&quot; or ((h:ExteriorAdjacentTo=&quot;other housing unit&quot; or h:ExteriorAdjacentTo=&quot;other heated space&quot; or h:ExteriorAdjacentTo=&quot;other multifamily buffer space&quot; or h:ExteriorAdjacentTo=&quot;other non-freezing space&quot;) and h:FloorOrCeiling=&quot;ceiling&quot;))]/h:Area) - 1) or not(h:ConditionedFloorArea)">Expected ConditionedFloorArea to be greater than or equal to the sum of conditioned slab/floor areas.</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:BuildingSummary/h:BuildingConstruction/h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]">
+      <sch:assert role="ERROR" test="count(//h:ExteriorAdjacentTo[text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]) &gt;= 1">Expected a surface with ExteriorAdjacentTo=("other housing unit" or "other heated space" or "other multifamily buffer space" or "other non-freezing space")</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:AirInfiltration/h:AirInfiltrationMeasurement[h:BuildingAirLeakage/h:AirLeakage | h:EffectiveLeakageArea]">
+      <sch:assert role="ERROR" test="count(h:InfiltrationVolume) = 1">Expected InfiltrationVolume</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Attics/h:Attic">
+      <sch:assert role="ERROR" test="count(h:AtticType) = 1">Expected AtticType</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Foundations/h:Foundation">
+      <sch:assert role="ERROR" test="count(h:FoundationType) = 1">Expected FoundationType</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Roofs/h:Roof">
+      <sch:assert role="ERROR" test="h:InteriorAdjacentTo[text()=&quot;attic - vented&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;conditioned space&quot; or text()=&quot;garage&quot;]">Expected InteriorAdjacentTo to be 'attic - vented' or 'attic - unvented' or 'conditioned space' or 'garage'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SolarAbsorptance) = 1">Expected SolarAbsorptance</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Emittance) = 1">Expected Emittance</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Pitch) = 1">Expected Pitch</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Insulation/h:AssemblyEffectiveRValue) = 1">Expected Insulation/AssemblyEffectiveRValue</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:RimJoists/h:RimJoist">
+      <sch:assert role="ERROR" test="h:ExteriorAdjacentTo[text()=&quot;outside&quot; or text()=&quot;attic - vented&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;garage&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected ExteriorAdjacentTo to be 'outside' or 'attic - vented' or 'attic - unvented' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'garage' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="h:InteriorAdjacentTo[text()=&quot;conditioned space&quot; or text()=&quot;attic - vented&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;garage&quot;]">Expected InteriorAdjacentTo to be 'conditioned space' or 'attic - vented' or 'attic - unvented' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'garage'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Insulation/h:AssemblyEffectiveRValue) = 1">Expected Insulation/AssemblyEffectiveRValue</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Walls/h:Wall">
+      <sch:assert role="ERROR" test="h:ExteriorAdjacentTo[text()=&quot;outside&quot; or text()=&quot;attic - vented&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;garage&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected ExteriorAdjacentTo to be 'outside' or 'attic - vented' or 'attic - unvented' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'garage' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="h:InteriorAdjacentTo[text()=&quot;conditioned space&quot; or text()=&quot;attic - vented&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;garage&quot;]">Expected InteriorAdjacentTo to be 'conditioned space' or 'attic - vented' or 'attic - unvented' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'garage'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:WallType[h:WoodStud | h:DoubleWoodStud | h:ConcreteMasonryUnit | h:StructuralInsulatedPanel | h:InsulatedConcreteForms | h:SteelFrame | h:SolidConcrete | h:StructuralBrick | h:StrawBale | h:Stone | h:LogWall | h:Adobe]) = 1">Expected WallType[WoodStud | DoubleWoodStud | ConcreteMasonryUnit | StructuralInsulatedPanel | InsulatedConcreteForms | SteelFrame | SolidConcrete | StructuralBrick | StrawBale | Stone | LogWall | Adobe]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Insulation/h:AssemblyEffectiveRValue) = 1">Expected Insulation/AssemblyEffectiveRValue</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:FoundationWalls/h:FoundationWall">
+      <sch:assert role="ERROR" test="h:ExteriorAdjacentTo[text()=&quot;ground&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;garage&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected ExteriorAdjacentTo to be 'ground' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'garage' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="h:InteriorAdjacentTo[text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;garage&quot;]">Expected InteriorAdjacentTo to be 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'garage'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Height) = 1">Expected Height</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="number(h:Thickness) &gt; 0 or not(h:Thickness)">Expected Thickness to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DepthBelowGrade) = 1">Expected DepthBelowGrade</sch:assert>
+      <sch:assert role="ERROR" test="number(h:DepthBelowGrade) &lt;= number(h:Height) or not(h:DepthBelowGrade) or not(h:Height)">Expected DepthBelowGrade to be less than or equal to Height</sch:assert>
+      <!-- Insulation: either specify interior and exterior layers OR assembly R-value: -->
+      <sch:assert role="ERROR" test="count(h:Insulation/h:Layer[h:InstallationType=&quot;continuous - interior&quot;]) + count(h:Insulation/h:AssemblyEffectiveRValue) = 1">Expected Insulation/Layer[InstallationType="continuous - interior"] or Insulation/AssemblyEffectiveRValue but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Insulation/h:Layer[h:InstallationType=&quot;continuous - exterior&quot;]) + count(h:Insulation/h:AssemblyEffectiveRValue) = 1">Expected Insulation/Layer[InstallationType="continuous - exterior"] or Insulation/AssemblyEffectiveRValue but not both</sch:assert>
+      <!-- Warnings -->
+      <sch:report role="WARN" test="number(h:Thickness) &lt; 1 and number(h:Thickness) &gt; 0">Thickness is less than 1 inch; this may indicate incorrect units.</sch:report>
+      <sch:report role="WARN" test="number(h:Thickness) &gt; 12">Thickness is greater than 12 inches; this may indicate incorrect units.</sch:report>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:FoundationWalls/h:FoundationWall/h:Insulation/h:Layer[h:InstallationType=&quot;continuous - exterior&quot; or h:InstallationType=&quot;continuous - interior&quot;]">
+      <sch:assert role="ERROR" test="count(h:NominalRValue) = 1">Expected NominalRValue</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistanceToTopOfInsulation) = 1">Expected DistanceToTopOfInsulation</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistanceToBottomOfInsulation) = 1">Expected DistanceToBottomOfInsulation</sch:assert>
+      <sch:assert role="ERROR" test="number(h:DistanceToBottomOfInsulation) &gt;= number(h:DistanceToTopOfInsulation) or not(h:DistanceToBottomOfInsulation) or not(h:DistanceToTopOfInsulation)">Expected DistanceToBottomOfInsulation to be greater than or equal to DistanceToTopOfInsulation</sch:assert>
+      <sch:assert role="ERROR" test="number(h:DistanceToBottomOfInsulation) &lt;= number(../../h:Height) or not(h:DistanceToBottomOfInsulation) or not(../../h:Height)">Expected DistanceToBottomOfInsulation to be less than or equal to ../../Height</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Floors/h:Floor">
+      <sch:assert role="ERROR" test="h:ExteriorAdjacentTo[text()=&quot;outside&quot; or text()=&quot;attic - vented&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;garage&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected ExteriorAdjacentTo to be 'outside' or 'attic - vented' or 'attic - unvented' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'garage' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="h:InteriorAdjacentTo[text()=&quot;conditioned space&quot; or text()=&quot;attic - vented&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;garage&quot;]">Expected InteriorAdjacentTo to be 'conditioned space' or 'attic - vented' or 'attic - unvented' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'garage'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FloorType[h:WoodFrame | h:StructuralInsulatedPanel | h:SteelFrame | h:SolidConcrete]) = 1">Expected FloorType[WoodFrame | StructuralInsulatedPanel | SteelFrame | SolidConcrete]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Insulation/h:AssemblyEffectiveRValue) = 1">Expected Insulation/AssemblyEffectiveRValue</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Slabs/h:Slab">
+      <sch:assert role="ERROR" test="h:InteriorAdjacentTo[text()=&quot;conditioned space&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;garage&quot;]">Expected InteriorAdjacentTo to be 'conditioned space' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'garage'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="count(h:ExposedPerimeter) = 1">Expected ExposedPerimeter</sch:assert>
+      <sch:assert role="ERROR" test="count(h:PerimeterInsulation/h:Layer/h:NominalRValue) = 1">Expected PerimeterInsulation/Layer/NominalRValue</sch:assert>
+      <sch:assert role="ERROR" test="count(h:PerimeterInsulation/h:Layer/h:InsulationDepth) = 1">Expected PerimeterInsulation/Layer/InsulationDepth</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UnderSlabInsulation/h:Layer/h:NominalRValue) = 1">Expected UnderSlabInsulation/Layer/NominalRValue</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UnderSlabInsulation/h:Layer/h:InsulationWidth) + count(h:UnderSlabInsulation/h:Layer/h:InsulationSpansEntireSlab[text()=&quot;true&quot;]) = 1">Expected UnderSlabInsulation/Layer/InsulationWidth or UnderSlabInsulation/Layer/InsulationSpansEntireSlab="true" but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:CarpetFraction) = 1">Expected extension/CarpetFraction</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:CarpetFraction) &gt;= 0 or not(h:extension/h:CarpetFraction)">Expected extension/CarpetFraction to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:CarpetFraction) &lt;= 1 or not(h:extension/h:CarpetFraction)">Expected extension/CarpetFraction to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:CarpetRValue) = 1">Expected extension/CarpetRValue</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:CarpetRValue) &gt;= 0 or not(h:extension/h:CarpetRValue)">Expected extension/CarpetRValue to be greater than or equal to 0</sch:assert>
+      <!-- Warnings -->
+      <sch:report role="WARN" test="number(h:ExposedPerimeter) = 0">Slab has zero exposed perimeter, this may indicate an input error.</sch:report>
+      <sch:report role="WARN" test="number(h:Thickness) &lt; 1 and number(h:Thickness) &gt; 0">Thickness is less than 1 inch; this may indicate incorrect units.</sch:report>
+      <sch:report role="WARN" test="number(h:Thickness) &gt; 12">Thickness is greater than 12 inches; this may indicate incorrect units.</sch:report>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Windows/h:Window">
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Azimuth) = 1">Expected Azimuth</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UFactor) = 1">Expected UFactor</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SHGC) = 1">Expected SHGC</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionOperable) = 1">Expected FractionOperable</sch:assert>
+      <sch:assert role="ERROR" test="h:PerformanceClass[text()=&quot;residential&quot; or text()=&quot;architectural&quot;] or not(h:PerformanceClass)">Expected PerformanceClass to be 'residential' or 'architectural'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AttachedToWall) = 1">Expected AttachedToWall</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Windows/h:Window/h:Overhangs">
+      <sch:assert role="ERROR" test="count(h:Depth) = 1">Expected Depth</sch:assert>
+      <!-- Warnings -->
+      <sch:report role="WARN" test="number(h:Depth) &gt; 72">Depth is greater than 72 feet; this may indicate incorrect units.</sch:report>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Skylights/h:Skylight">
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Azimuth) = 1">Expected Azimuth</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UFactor) = 1">Expected UFactor</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SHGC) = 1">Expected SHGC</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AttachedToRoof) = 1">Expected AttachedToRoof</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:Curb) &lt;= 1">Expected at most one Curb</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:Shaft) &lt;= 1">Expected at most one Shaft</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Skylights/h:Skylight/h:extension/h:Curb">
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="number(h:Area) &gt; 0 or not(h:Area)">Expected Area to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AssemblyEffectiveRValue) = 1">Expected AssemblyEffectiveRValue</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AssemblyEffectiveRValue) &gt; 0 or not(h:AssemblyEffectiveRValue)">Expected AssemblyEffectiveRValue to be greater than 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Skylights/h:Skylight/h:extension/h:Shaft">
+      <sch:assert role="ERROR" test="count(../../h:AttachedToFloor) = 1">Expected ../../AttachedToFloor</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="number(h:Area) &gt; 0 or not(h:Area)">Expected Area to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AssemblyEffectiveRValue) = 1">Expected AssemblyEffectiveRValue</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AssemblyEffectiveRValue) &gt; 0 or not(h:AssemblyEffectiveRValue)">Expected AssemblyEffectiveRValue to be greater than 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Doors/h:Door">
+      <sch:assert role="ERROR" test="count(h:AttachedToWall) = 1">Expected AttachedToWall</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Area) = 1">Expected Area</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Azimuth) = 1">Expected Azimuth</sch:assert>
+      <sch:assert role="ERROR" test="count(h:RValue) = 1">Expected RValue</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem">
+      <sch:assert role="ERROR" test="count(../../h:HVACControl) = 1">Expected ../../HVACControl</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingSystemType[h:ElectricResistance | h:Furnace | h:WallFurnace | h:FloorFurnace | h:Boiler | h:Stove | h:SpaceHeater | h:Fireplace]) = 1">Expected HeatingSystemType[ElectricResistance | Furnace | WallFurnace | FloorFurnace | Boiler | Stove | SpaceHeater | Fireplace]</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem">
+      <sch:assert role="ERROR" test="count(../../h:HVACControl) = 1">Expected ../../HVACControl</sch:assert>
+      <sch:assert role="ERROR" test="h:CoolingSystemType[text()=&quot;central air conditioner&quot; or text()=&quot;room air conditioner&quot; or text()=&quot;evaporative cooler&quot; or text()=&quot;mini-split&quot; or text()=&quot;chiller&quot; or text()=&quot;cooling tower&quot; or text()=&quot;packaged terminal air conditioner&quot;]">Expected CoolingSystemType to be 'central air conditioner' or 'room air conditioner' or 'evaporative cooler' or 'mini-split' or 'chiller' or 'cooling tower' or 'packaged terminal air conditioner'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatPump">
+      <sch:assert role="ERROR" test="count(../../h:HVACControl) = 1">Expected ../../HVACControl</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatPumpType[text()=&quot;air-to-air&quot; or text()=&quot;mini-split&quot; or text()=&quot;ground-to-air&quot; or text()=&quot;water-loop-to-air&quot; or text()=&quot;packaged terminal heat pump&quot; or text()=&quot;room air conditioner with reverse cycle&quot;]">Expected HeatPumpType to be 'air-to-air' or 'mini-split' or 'ground-to-air' or 'water-loop-to-air' or 'packaged terminal heat pump' or 'room air conditioner with reverse cycle'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACControl">
+      <sch:assert role="ERROR" test="h:ControlType[text()=&quot;manual thermostat&quot; or text()=&quot;programmable thermostat&quot;]">Expected ControlType to be 'manual thermostat' or 'programmable thermostat'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACDistribution">
+      <sch:assert role="ERROR" test="count(h:DistributionSystemType[h:AirDistribution | h:HydronicDistribution | h:Other[text()=&quot;DSE&quot;]]) = 1">Expected DistributionSystemType[AirDistribution | HydronicDistribution | Other[text()="DSE"]]</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACDistribution/h:DistributionSystemType/h:AirDistribution">
+      <sch:assert role="ERROR" test="h:AirDistributionType[text()=&quot;regular velocity&quot; or text()=&quot;gravity&quot; or text()=&quot;fan coil&quot;]">Expected AirDistributionType to be 'regular velocity' or 'gravity' or 'fan coil'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:DuctLeakageMeasurement/h:DuctLeakage[h:Units=&quot;CFM25&quot; or h:Units=&quot;CFM50&quot;]">
+      <sch:assert role="ERROR" test="count(h:Value) = 1">Expected Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:Value) &gt;= 0 or not(h:Value)">Expected Value to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACDistribution/h:DistributionSystemType/h:HydronicDistribution">
+      <sch:assert role="ERROR" test="h:HydronicDistributionType[text()=&quot;radiator&quot; or text()=&quot;baseboard&quot; or text()=&quot;radiant floor&quot; or text()=&quot;radiant ceiling&quot; or text()=&quot;water loop&quot;]">Expected HydronicDistributionType to be 'radiator' or 'baseboard' or 'radiant floor' or 'radiant ceiling' or 'water loop'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:Ducts">
+      <sch:assert role="ERROR" test="count(h:DuctType) = 1">Expected DuctType</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DuctInsulationRValue) = 1">Expected DuctInsulationRValue</sch:assert>
+      <sch:assert role="ERROR" test="h:DuctLocation[text()=&quot;conditioned space&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;garage&quot; or text()=&quot;exterior wall&quot; or text()=&quot;under slab&quot; or text()=&quot;roof deck&quot; or text()=&quot;outside&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected DuctLocation to be 'conditioned space' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'attic - vented' or 'attic - unvented' or 'garage' or 'exterior wall' or 'under slab' or 'roof deck' or 'outside' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionDuctArea) + count(h:DuctSurfaceArea) &gt;= 1">Expected FractionDuctArea or DuctSurfaceArea</sch:assert>
+      <sch:assert role="ERROR" test="count(../h:NumberofReturnRegisters) = 1">Expected ../NumberofReturnRegisters</sch:assert>
+      <sch:assert role="ERROR" test="count(../../../h:ConditionedFloorAreaServed) = 1">Expected ../../../ConditionedFloorAreaServed</sch:assert>
+      <!-- Sum Checks -->
+      <sch:assert role="ERROR" test="(sum(h:Ducts[h:DuctType=&quot;supply&quot;]/h:FractionDuctArea) &gt;= 0.99 and sum(h:Ducts[h:DuctType=&quot;supply&quot;]/h:FractionDuctArea) &lt;= 1.01) or count(h:Ducts[h:DuctType=&quot;supply&quot;]/h:FractionDuctArea) = 0">Expected sum(Ducts/FractionDuctArea) for DuctType="supply" to be 1</sch:assert>
+      <sch:assert role="ERROR" test="(sum(h:Ducts[h:DuctType=&quot;return&quot;]/h:FractionDuctArea) &gt;= 0.99 and sum(h:Ducts[h:DuctType=&quot;return&quot;]/h:FractionDuctArea) &lt;= 1.01) or count(h:Ducts[h:DuctType=&quot;return&quot;]/h:FractionDuctArea) = 0">Expected sum(Ducts/FractionDuctArea) for DuctType="return" to be 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan">
+      <sch:assert role="ERROR" test="count(h:UsedForWholeBuildingVentilation[text()=&quot;true&quot;]) + count(h:UsedForLocalVentilation[text()=&quot;true&quot;]) + count(h:UsedForSeasonalCoolingLoadReduction[text()=&quot;true&quot;]) + count(h:UsedForGarageVentilation[text()=&quot;true&quot;]) = 1">Expected UsedForWholeBuildingVentilation="true" or UsedForLocalVentilation="true" or UsedForSeasonalCoolingLoadReduction="true" or UsedForGarageVentilation="true" but not multiple</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:IsSharedSystem=&quot;true&quot;]/h:extension/h:PreHeating">
+      <sch:assert role="ERROR" test="count(../../h:FanType[text()=&quot;exhaust only&quot;]) = 0">Expected ../../FanType not to be 'exhaust only' if there is pre-heating</sch:assert>
+      <sch:assert role="ERROR" test="h:Fuel[text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;electricity&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected Fuel to be 'natural gas' or 'fuel oil' or 'propane' or 'electricity' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;COP&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="COP"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionVentilationHeatLoadServed) = 1">Expected FractionVentilationHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:FractionVentilationHeatLoadServed) &gt;= 0 or not(h:FractionVentilationHeatLoadServed)">Expected FractionVentilationHeatLoadServed to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:FractionVentilationHeatLoadServed) &lt;= 1 or not(h:FractionVentilationHeatLoadServed)">Expected FractionVentilationHeatLoadServed to be less than or equal to 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:IsSharedSystem=&quot;true&quot;]/h:extension/h:PreCooling">
+      <sch:assert role="ERROR" test="count(../../h:FanType[text()=&quot;exhaust only&quot;]) = 0">Expected ../../FanType not to be 'exhaust only' if there is pre-cooling</sch:assert>
+      <sch:assert role="ERROR" test="h:Fuel[text()=&quot;electricity&quot;]">Expected Fuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;COP&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="COP"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionVentilationCoolLoadServed) = 1">Expected FractionVentilationCoolLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:FractionVentilationCoolLoadServed) &gt;= 0 or not(h:FractionVentilationCoolLoadServed)">Expected FractionVentilationCoolLoadServed to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:FractionVentilationCoolLoadServed) &lt;= 1 or not(h:FractionVentilationCoolLoadServed)">Expected FractionVentilationCoolLoadServed to be less than or equal to 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem">
+      <sch:assert role="ERROR" test="count(../h:HotWaterDistribution) = 1">Expected ../HotWaterDistribution</sch:assert>
+      <sch:assert role="ERROR" test="count(../h:WaterFixture) &gt;= 1">Expected ../WaterFixture</sch:assert>
+      <sch:assert role="ERROR" test="h:WaterHeaterType[text()=&quot;storage water heater&quot; or text()=&quot;instantaneous water heater&quot; or text()=&quot;heat pump water heater&quot; or text()=&quot;space-heating boiler with storage tank&quot; or text()=&quot;space-heating boiler with tankless coil&quot;]">Expected WaterHeaterType to be 'storage water heater' or 'instantaneous water heater' or 'heat pump water heater' or 'space-heating boiler with storage tank' or 'space-heating boiler with tankless coil'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem/h:extension[h:HPWHInConfinedSpaceWithoutMitigation=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(h:HPWHContainmentVolume) = 1">Expected HPWHContainmentVolume if HPWHInConfinedSpaceWithoutMitigation="true"</sch:assert>
+      <sch:assert role="ERROR" test="number(h:HPWHContainmentVolume) &gt;= 32 or not(h:HPWHContainmentVolume)">Expected HPWHContainmentVolume to be greater than or equal to 32</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:HotWaterDistribution">
+      <sch:assert role="ERROR" test="count(h:SystemType) = 1">Expected SystemType</sch:assert>
+      <sch:assert role="ERROR" test="count(h:PipeInsulation/h:PipeRValue) = 1">Expected PipeInsulation/PipeRValue</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:SharedRecirculation) &lt;= 1">Expected at most one extension/SharedRecirculation</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:HotWaterDistribution/h:SystemType/h:Standard">
+      <sch:assert role="ERROR" test="count(h:PipingLength) = 1">Expected PipingLength</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:HotWaterDistribution/h:SystemType/h:Recirculation">
+      <sch:assert role="ERROR" test="count(h:ControlType) = 1">Expected ControlType</sch:assert>
+      <sch:assert role="ERROR" test="count(h:RecirculationPipingLoopLength) = 1">Expected RecirculationPipingLoopLength</sch:assert>
+      <sch:assert role="ERROR" test="count(h:BranchPipingLength) = 1">Expected BranchPipingLength</sch:assert>
+      <sch:assert role="ERROR" test="count(h:PumpPower) = 1">Expected PumpPower</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:HotWaterDistribution/h:extension/h:SharedRecirculation">
+      <sch:assert role="ERROR" test="count(../../../../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(../../h:SystemType/h:Standard) = 1">Expected ../../SystemType/Standard</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofBedroomsServed) = 1">Expected NumberofBedroomsServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:NumberofBedroomsServed) &gt; number(../../../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms) or not(h:NumberofBedroomsServed) or not(../../../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms)">Expected NumberofBedroomsServed to be greater than ../../../../../BuildingSummary/BuildingConstruction/NumberofBedrooms</sch:assert>
+      <sch:assert role="ERROR" test="count(h:PumpPower) = 1">Expected PumpPower</sch:assert>
+      <sch:assert role="ERROR" test="count(h:MotorEfficiency) &lt;= 1">Expected at most one MotorEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="number(h:MotorEfficiency) &gt; 0 or not(h:MotorEfficiency)">Expected MotorEfficiency to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:MotorEfficiency) &lt; 1 or not(h:MotorEfficiency)">Expected MotorEfficiency to be less than 1</sch:assert>
+      <sch:assert role="ERROR" test="h:ControlType[text()=&quot;manual demand control&quot; or text()=&quot;presence sensor demand control&quot; or text()=&quot;temperature&quot; or text()=&quot;timer&quot; or text()=&quot;no control&quot;]">Expected ControlType to be 'manual demand control' or 'presence sensor demand control' or 'temperature' or 'timer' or 'no control'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:HotWaterDistribution/h:DrainWaterHeatRecovery">
+      <sch:assert role="ERROR" test="count(h:FacilitiesConnected) = 1">Expected FacilitiesConnected</sch:assert>
+      <sch:assert role="ERROR" test="count(h:EqualFlow) = 1">Expected EqualFlow</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Efficiency) = 1">Expected Efficiency</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterFixture">
+      <sch:assert role="ERROR" test="count(../h:HotWaterDistribution) = 1">Expected ../HotWaterDistribution</sch:assert>
+      <sch:assert role="ERROR" test="h:WaterFixtureType[text()=&quot;shower head&quot; or text()=&quot;faucet&quot;]">Expected WaterFixtureType to be 'shower head' or 'faucet'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LowFlow) = 1">Expected LowFlow</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:SolarThermal/h:SolarThermalSystem">
+      <sch:assert role="ERROR" test="h:SystemType[text()=&quot;hot water&quot;]">Expected SystemType to be 'hot water'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CollectorArea) + count(h:SolarFraction) = 1">Expected CollectorArea or SolarFraction but not both</sch:assert>
+      <sch:assert role="ERROR" test="number(h:SolarFraction) &lt;= 0.99 or not(h:SolarFraction)">Expected SolarFraction to be less than or equal to 0.99</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:Photovoltaics/h:PVSystem">
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;ground&quot; or text()=&quot;roof&quot;]">Expected Location to be 'ground' or 'roof'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:ModuleType) = 1">Expected ModuleType</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Tracking) = 1">Expected Tracking</sch:assert>
+      <sch:assert role="ERROR" test="count(h:ArrayAzimuth) = 1">Expected ArrayAzimuth</sch:assert>
+      <sch:assert role="ERROR" test="count(h:ArrayTilt) = 1">Expected ArrayTilt</sch:assert>
+      <sch:assert role="ERROR" test="count(h:MaxPowerOutput) = 1">Expected MaxPowerOutput</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SystemLossesFraction) = 1">Expected SystemLossesFraction</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AttachedToInverter) = 1">Expected AttachedToInverter</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:Photovoltaics/h:Inverter">
+      <sch:assert role="ERROR" test="count(h:InverterEfficiency) = 1">Expected InverterEfficiency</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:Batteries/h:Battery">
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:BatteryType[text()=&quot;Li-ion&quot;]">Expected BatteryType to be 'Li-ion'</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;garage&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot; or text()=&quot;outside&quot;] or not(h:Location)">Expected Location to be 'conditioned space' or 'basement - conditioned' or 'basement - unconditioned' or 'crawlspace - vented' or 'crawlspace - unvented' or 'attic - vented' or 'attic - unvented' or 'garage' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space' or 'outside'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UsableCapacity[h:Units=&quot;kWh&quot;]/h:Value) = 1">Expected UsableCapacity[Units="kWh"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="count(h:RatedPowerOutput) = 1">Expected RatedPowerOutput</sch:assert>
+      <sch:assert role="ERROR" test="count(h:RoundTripEfficiency) = 1">Expected RoundTripEfficiency</sch:assert>
+      <!-- Warnings -->
+      <sch:report role="WARN" test="number(h:RatedPowerOutput) &lt;= 1000 and number(h:RatedPowerOutput) &gt; 0">Rated power output should typically be greater than or equal to 1000 W.</sch:report>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:extension/h:Generators/h:Generator">
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:FuelType[text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected FuelType to be 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualConsumptionkBtu) = 1">Expected AnnualConsumptionkBtu</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualConsumptionkBtu) &gt; 0 or not(h:AnnualConsumptionkBtu)">Expected AnnualConsumptionkBtu to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualOutputkWh) = 1">Expected AnnualOutputkWh</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualOutputkWh) &gt; 0 or not(h:AnnualOutputkWh)">Expected AnnualOutputkWh to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualConsumptionkBtu) &gt; (number(h:AnnualOutputkWh) * 3.412) or not(h:AnnualConsumptionkBtu) or not(h:AnnualOutputkWh)">Expected AnnualConsumptionkBtu to be greater than AnnualOutputkWh*3412</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:ClothesWasher">
+      <sch:assert role="ERROR" test="count(h:IsSharedAppliance) = 1">Expected IsSharedAppliance</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IntegratedModifiedEnergyFactor) + count(h:ModifiedEnergyFactor) = 1">Expected IntegratedModifiedEnergyFactor or ModifiedEnergyFactor but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:RatedAnnualkWh) = 1">Expected RatedAnnualkWh</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LabelElectricRate) = 1">Expected LabelElectricRate</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LabelGasRate) = 1">Expected LabelGasRate</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LabelAnnualGasCost) = 1">Expected LabelAnnualGasCost</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LabelUsage) = 1">Expected LabelUsage</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Capacity) = 1">Expected Capacity</sch:assert>
+      <!-- Warnings -->
+      <sch:report role="WARN" test="number(h:LabelElectricRate) &gt;= 0.5">LabelElectricRate should typically be less than 0.5.</sch:report>
+      <sch:report role="WARN" test="number(h:LabelGasRate) &lt;= 0.5">LabelGasRate should typically be greater than 0.5.</sch:report>
+      <sch:report role="WARN" test="number(h:LabelGasRate) &gt;= 5">LabelGasRate should typically be less than 5.</sch:report>
+      <sch:report role="WARN" test="number(h:LabelAnnualGasCost) &lt;= 5">LabelAnnualGasCost should typically be greater than 5.</sch:report>
+      <sch:report role="WARN" test="number(h:LabelUsage) &gt;= 20">LabelUsage should typically be less than 20.</sch:report>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:ClothesDryer">
+      <sch:assert role="ERROR" test="count(h:IsSharedAppliance) = 1">Expected IsSharedAppliance</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="h:FuelType[text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;electricity&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected FuelType to be 'natural gas' or 'fuel oil' or 'propane' or 'electricity' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CombinedEnergyFactor) + count(h:EnergyFactor) = 1">Expected CombinedEnergyFactor or EnergyFactor but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:ControlType[text()=&quot;timer&quot; or text()=&quot;moisture&quot;]) + count(../../../../h:SoftwareInfo/h:extension[not(h:ERICalculation) or h:ERICalculation/h:Version[not(text()=&quot;2019&quot; or contains(text(), &quot;2014&quot;))]]) &gt;= 1">Expected ControlType if ../../../../SoftwareInfo/extension/ERICalculation/Version &lt; 2019A</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Vented) = 1">Expected Vented</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:Dishwasher">
+      <sch:assert role="ERROR" test="count(h:IsSharedAppliance) = 1">Expected IsSharedAppliance</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:RatedAnnualkWh) + count(h:EnergyFactor) = 1">Expected RatedAnnualkWh or EnergyFactor but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LabelElectricRate) = 1">Expected LabelElectricRate</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LabelGasRate) = 1">Expected LabelGasRate</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LabelAnnualGasCost) = 1">Expected LabelAnnualGasCost</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LabelUsage) = 1">Expected LabelUsage</sch:assert>
+      <sch:assert role="ERROR" test="count(h:PlaceSettingCapacity) = 1">Expected PlaceSettingCapacity</sch:assert>
+      <!-- Warnings -->
+      <sch:report role="WARN" test="number(h:LabelElectricRate) &gt;= 0.5">LabelElectricRate should typically be less than 0.5.</sch:report>
+      <sch:report role="WARN" test="number(h:LabelGasRate) &lt;= 0.5">LabelGasRate should typically be greater than 0.5.</sch:report>
+      <sch:report role="WARN" test="number(h:LabelGasRate) &gt;= 5">LabelGasRate should typically be less than 5.</sch:report>
+      <sch:report role="WARN" test="number(h:LabelAnnualGasCost) &lt;= 5">LabelAnnualGasCost should typically be greater than 5.</sch:report>
+      <sch:report role="WARN" test="number(h:LabelUsage) &gt;= 20">LabelUsage should typically be less than 20.</sch:report>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:Refrigerator">
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:RatedAnnualkWh) = 1">Expected RatedAnnualkWh</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:Dehumidifier">
+      <sch:assert role="ERROR" test="count(h:Type) = 1">Expected Type</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot;]">Expected Location to be 'conditioned space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Capacity) = 1">Expected Capacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IntegratedEnergyFactor) + count(h:EnergyFactor) = 1">Expected IntegratedEnergyFactor or EnergyFactor but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionDehumidificationLoadServed) = 1">Expected FractionDehumidificationLoadServed</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:CookingRange">
+      <sch:assert role="ERROR" test="count(../h:Oven) = 1">Expected ../Oven</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="h:FuelType[text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;electricity&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected FuelType to be 'natural gas' or 'fuel oil' or 'propane' or 'electricity' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsInduction) = 1">Expected IsInduction</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:Oven">
+      <sch:assert role="ERROR" test="count(../h:CookingRange) = 1">Expected ../CookingRange</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsConvection) = 1">Expected IsConvection</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Lighting">
+      <sch:assert role="ERROR" test="count(h:LightingGroup[h:LightingType[h:LightEmittingDiode] and h:Location[text()=&quot;interior&quot;]]) = 1">Expected one LightingGroup[LightingType[LightEmittingDiode] and Location="interior"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LightingGroup[h:LightingType[h:LightEmittingDiode] and h:Location[text()=&quot;exterior&quot;]]) = 1">Expected one LightingGroup[LightingType[LightEmittingDiode] and Location="exterior"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LightingGroup[h:LightingType[h:LightEmittingDiode] and h:Location[text()=&quot;garage&quot;]]) = 1 or not (../h:Enclosure/h:Walls/h:Wall[h:InteriorAdjacentTo=&quot;garage&quot; or h:ExteriorAdjacentTo=&quot;garage&quot;])">Expected one LightingGroup[LightingType[LightEmittingDiode] and Location="garage"] if there is a garage</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LightingGroup[h:LightingType[h:CompactFluorescent] and h:Location[text()=&quot;interior&quot;]]) = 1">Expected one LightingGroup[LightingType[CompactFluorescent] and Location="interior"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LightingGroup[h:LightingType[h:CompactFluorescent] and h:Location[text()=&quot;exterior&quot;]]) = 1">Expected one LightingGroup[LightingType[CompactFluorescent] and Location="exterior"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LightingGroup[h:LightingType[h:CompactFluorescent] and h:Location[text()=&quot;garage&quot;]]) = 1 or not (../h:Enclosure/h:Walls/h:Wall[h:InteriorAdjacentTo=&quot;garage&quot; or h:ExteriorAdjacentTo=&quot;garage&quot;])">Expected one LightingGroup[LightingType[CompactFluorescent] and Location="garage"] if there is a garage</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LightingGroup[h:LightingType[h:FluorescentTube] and h:Location[text()=&quot;interior&quot;]]) = 1">Expected one LightingGroup[LightingType[FluorescentTube] and Location="interior"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LightingGroup[h:LightingType[h:FluorescentTube] and h:Location[text()=&quot;exterior&quot;]]) = 1">Expected one LightingGroup[LightingType[FluorescentTube] and Location="exterior"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:LightingGroup[h:LightingType[h:FluorescentTube] and h:Location[text()=&quot;garage&quot;]]) = 1 or not (../h:Enclosure/h:Walls/h:Wall[h:InteriorAdjacentTo=&quot;garage&quot; or h:ExteriorAdjacentTo=&quot;garage&quot;])">Expected one LightingGroup[LightingType[FluorescentTube] and Location="garage"] if there is a garage</sch:assert>
+      <!-- Sum Checks -->
+      <sch:assert role="ERROR" test="sum(h:LightingGroup[h:Location=&quot;interior&quot;]/h:FractionofUnitsInLocation) &lt;= 1.01">Expected sum(LightingGroup/FractionofUnitsInLocation) for Location="interior" to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="sum(h:LightingGroup[h:Location=&quot;exterior&quot;]/h:FractionofUnitsInLocation) &lt;= 1.01">Expected sum(LightingGroup/FractionofUnitsInLocation) for Location="exterior" to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="sum(h:LightingGroup[h:Location=&quot;garage&quot;]/h:FractionofUnitsInLocation) &lt;= 1.01">Expected sum(LightingGroup/FractionofUnitsInLocation) for Location="garage" to be less than or equal to 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Lighting/h:LightingGroup[h:LightingType[h:LightEmittingDiode | h:CompactFluorescent | h:FluorescentTube] and h:Location[text()=&quot;interior&quot; or text()=&quot;exterior&quot; or text()=&quot;garage&quot;]]">
+      <sch:assert role="ERROR" test="count(h:FractionofUnitsInLocation) = 1">Expected FractionofUnitsInLocation</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Lighting/h:CeilingFan">
+      <sch:assert role="ERROR" test="count(h:Airflow[h:FanSpeed=&quot;medium&quot;]/h:Efficiency) + count(h:LabelEnergyUse) &gt;= 1">Expected Airflow[FanSpeed="medium"]/Efficiency or LabelEnergyUse</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Count) = 1">Expected Count</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;conditioned space&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Roofs/h:Roof[h:InteriorAdjacentTo=&quot;conditioned space&quot;]) + count(h:Floors/h:Floor[h:InteriorAdjacentTo=&quot;conditioned space&quot; and (h:ExteriorAdjacentTo=&quot;attic - vented&quot; or h:ExteriorAdjacentTo=&quot;attic - unvented&quot; or ((h:ExteriorAdjacentTo=&quot;other housing unit&quot; or h:ExteriorAdjacentTo=&quot;other heated space&quot; or h:ExteriorAdjacentTo=&quot;other multifamily buffer space&quot; or h:ExteriorAdjacentTo=&quot;other non-freezing space&quot;) and h:FloorOrCeiling=&quot;ceiling&quot;))]) &gt;= 1">There must be at least one ceiling or roof adjacent to conditioned space.</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Walls/h:Wall[h:InteriorAdjacentTo=&quot;conditioned space&quot; and h:ExteriorAdjacentTo=&quot;outside&quot;]) &gt;= 1">There must be at least one exterior wall adjacent to conditioned space.</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Slabs/h:Slab[h:InteriorAdjacentTo=&quot;conditioned space&quot; or contains(h:InteriorAdjacentTo, &quot;conditioned&quot;)]) + count(h:Floors/h:Floor[h:InteriorAdjacentTo=&quot;conditioned space&quot; and not(h:ExteriorAdjacentTo=&quot;attic - vented&quot; or h:ExteriorAdjacentTo=&quot;attic - unvented&quot; or ((h:ExteriorAdjacentTo=&quot;other housing unit&quot; or h:ExteriorAdjacentTo=&quot;other heated space&quot; or h:ExteriorAdjacentTo=&quot;other multifamily buffer space&quot; or h:ExteriorAdjacentTo=&quot;other non-freezing space&quot;) and h:FloorOrCeiling=&quot;ceiling&quot;))]) &gt;= 1">There must be at least one floor or slab adjacent to conditioned space.</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 2]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:CO2IndexCalculation/h:Version">
+      <sch:assert role="ERROR" test="text()=&quot;latest&quot; or text()=&quot;2022CE&quot; or text()=&quot;2022C&quot; or text()=&quot;2022&quot; or text()=&quot;2019ABCD&quot;">Expected SoftwareInfo/extension/CO2IndexCalculation/Version to be 'latest' or '2022CE' or '2022C' or '2022' or '2019ABCD'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:UtilityBillScenarios/h:UtilityBillScenario/h:UtilityRate[h:FuelType=&quot;electricity&quot;]">
+      <sch:assert role="ERROR" test="count(h:FixedCharge) + count(h:TariffFilePath) &lt;= 1">Expected not both FixedCharge and TariffFilePath</sch:assert>
+      <sch:assert role="ERROR" test="count(h:MarginalRate) + count(h:TariffFilePath) &lt;= 1">Expected not both MarginalRate and TariffFilePath</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:UtilityBillScenarios/h:UtilityBillScenario/h:PVCompensation/h:CompensationType/h:NetMetering[h:AnnualExcessSellbackRateType=&quot;User-Specified&quot;]">
+      <sch:assert role="ERROR" test="count(h:AnnualExcessSellbackRate) &lt;= 1">Expected at most one AnnualExcessSellbackRate</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualExcessSellbackRate) &gt;= 0 or not(h:AnnualExcessSellbackRate)">Expected AnnualExcessSellbackRate to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;basement - conditioned&quot;] | h:Systems/*/*[h:Location=&quot;basement - conditioned&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;basement - conditioned&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Enclosure/*/*[h:InteriorAdjacentTo=&quot;basement - conditioned&quot; or h:ExteriorAdjacentTo=&quot;basement - conditioned&quot;]) &gt;= 1">A location is specified as "basement - conditioned" but no surfaces were found adjacent to this space type.</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:AirInfiltration/h:AirInfiltrationMeasurement[h:BuildingAirLeakage/h:UnitofMeasure[text()=&quot;ACH&quot; or text()=&quot;CFM&quot;]]">
+      <sch:assert role="ERROR" test="count(h:HousePressure) = 1">Expected HousePressure if UnitofMeasure=("ACH" or "CFM")</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Roofs/h:Roof[h:InteriorAdjacentTo=&quot;attic - vented&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:Attics/h:Attic[h:AtticType/h:Attic[h:Vented=&quot;true&quot;]]/h:VentilationRate[h:UnitofMeasure=&quot;SLA&quot; or h:UnitofMeasure=&quot;ACHnatural&quot;]/h:Value) &lt;= 1">Expected at most one ../../Attics/Attic[AtticType/Attic[Vented="true"]]/VentilationRate[UnitofMeasure=("SLA" or "ACHnatural")]/Value</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:RimJoists/h:RimJoist[h:ExteriorAdjacentTo=&quot;outside&quot;]">
+      <sch:assert role="ERROR" test="count(h:SolarAbsorptance) = 1">Expected SolarAbsorptance if ExteriorAdjacentTo="outside"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Emittance) = 1">Expected Emittance if ExteriorAdjacentTo="outside"</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Walls/h:Wall[h:ExteriorAdjacentTo=&quot;outside&quot;]">
+      <sch:assert role="ERROR" test="count(h:SolarAbsorptance) = 1">Expected SolarAbsorptance if ExteriorAdjacentTo="outside"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Emittance) = 1">Expected Emittance if ExteriorAdjacentTo="outside"</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:FoundationWalls/h:FoundationWall[h:InteriorAdjacentTo=&quot;crawlspace - vented&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:Foundations/h:Foundation[h:FoundationType/h:Crawlspace[h:Vented=&quot;true&quot;]]/h:VentilationRate[h:UnitofMeasure=&quot;SLA&quot;]/h:Value) &lt;= 1">Expected at most one ../../Foundations/Foundation[FoundationType/Crawlspace[Vented="true"]]/VentilationRate[UnitofMeasure="SLA"]/Value</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Floors/h:Floor[h:ExteriorAdjacentTo[text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]]">
+      <sch:assert role="ERROR" test="count(h:FloorOrCeiling) = 1">Expected FloorOrCeiling</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Windows/h:Window/h:Overhangs[number(h:Depth) &gt; 0]">
+      <sch:assert role="ERROR" test="count(h:DistanceToTopOfWindow) = 1">Expected DistanceToTopOfWindow</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistanceToBottomOfWindow) = 1">Expected DistanceToBottomOfWindow</sch:assert>
+      <sch:assert role="ERROR" test="number(h:DistanceToBottomOfWindow) &gt; number(h:DistanceToTopOfWindow) or not(h:DistanceToBottomOfWindow) or not(h:DistanceToTopOfWindow)">Expected DistanceToBottomOfWindow to be greater than DistanceToTopOfWindow</sch:assert>
+      <!-- Warnings -->
+      <sch:report role="WARN" test="number(h:DistanceToTopOfWindow) &gt; 12">DistanceToTopOfWindow is greater than 12 feet; this may indicate incorrect units.</sch:report>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:ElectricResistance]">
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 0">Expected no DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatingSystemFuel[text()=&quot;electricity&quot;]">Expected HeatingSystemFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="Percent"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="Percent"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem[h:CoolingSystemType=&quot;central air conditioner&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:AirDistributionType[text()=&quot;regular velocity&quot;]) + count(../../h:HVACDistribution/h:DistributionSystemType/h:Other[text()=&quot;DSE&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/AirDistribution/AirDistributionType="regular velocity" or ../../HVACDistribution/DistributionSystemType/Other="DSE"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 1">Expected DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:CoolingSystemFuel[text()=&quot;electricity&quot;]">Expected CoolingSystemFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingCapacity) = 1">Expected CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionCoolLoadServed) = 1">Expected FractionCoolLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CompressorType) = 1">Expected CompressorType</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot; or h:Units=&quot;SEER2&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="SEER"]/Value or AnnualCoolingEfficiency[Units="SEER2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot; or h:Units=&quot;EER2&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="EER"]/Value or AnnualCoolingEfficiency[Units="EER2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;] and h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]) and not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;] and h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;])">Expected SEER to be paired with EER, or SEER2 with EER2.</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) &lt; number(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;]/h:Value)">Expected EER to be less than SEER.</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]/h:Value) &lt;= number(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;]/h:Value)">Expected EER2 to be less than or equal to SEER2.</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SensibleHeatFraction) = 0">Expected no SensibleHeatFraction</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IntegratedHeatingSystemFuel) = 0">Expected no IntegratedHeatingSystemFuel</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWattsPerCFM) = 1">Expected extension/FanPowerWattsPerCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWattsPerCFM) &gt;= 0 or not(h:extension/h:FanPowerWattsPerCFM)">Expected extension/FanPowerWattsPerCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanMotorType) &lt;= 1">Expected at most one extension/FanMotorType</sch:assert>
+      <sch:assert role="ERROR" test="h:extension/h:FanMotorType[text()=&quot;PSC&quot; or text()=&quot;BPM&quot;] or not(h:extension/h:FanMotorType)">Expected extension/FanMotorType to be 'PSC' or 'BPM'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:CoolingDesignAirflowCFM) &lt;= 1">Expected at most one extension/CoolingDesignAirflowCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:CoolingDesignAirflowCFM) &gt;= 0 or not(h:extension/h:CoolingDesignAirflowCFM)">Expected extension/CoolingDesignAirflowCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:AirflowDefectRatio) = 1">Expected extension/AirflowDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &gt;= -0.9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be greater than or equal to -0.9</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &lt;= 9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be less than or equal to 9</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:ChargeDefectRatio) = 1">Expected extension/ChargeDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:ChargeDefectRatio) = 0 or number(h:extension/h:ChargeDefectRatio) = -0.25 or number(h:extension/h:ChargeDefectRatio) = 0.25 or not(h:extension/h:ChargeDefectRatio)">Expected extension/ChargeDefectRatio to be 0, -0.25, or 0.25</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:EquipmentType) &lt;= 1">Expected at most one extension/EquipmentType</sch:assert>
+      <sch:assert role="ERROR" test="h:extension/h:EquipmentType[text()=&quot;split system&quot; or text()=&quot;packaged system&quot; or text()=&quot;small duct high velocity system&quot; or text()=&quot;space constrained system&quot;] or not(h:extension/h:EquipmentType)">Expected extension/EquipmentType to be 'split system', 'packaged system', 'small duct high velocity system', or 'space constrained system'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatPump[h:HeatPumpType=&quot;air-to-air&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:AirDistributionType[text()=&quot;regular velocity&quot;]) + count(../../h:HVACDistribution/h:DistributionSystemType/h:Other[text()=&quot;DSE&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/AirDistribution/AirDistributionType="regular velocity" or ../../HVACDistribution/DistributionSystemType/Other="DSE"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 1">Expected DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatPumpFuel[text()=&quot;electricity&quot;]">Expected HeatPumpFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity17F) = 1">Expected HeatingCapacity17F</sch:assert>
+      <sch:assert role="ERROR" test="number(h:HeatingCapacity17F) &lt;= number(h:HeatingCapacity) or not(h:HeatingCapacity17F) or not(h:HeatingCapacity)">Expected HeatingCapacity17F to be less than or equal to HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingCapacity) = 1">Expected CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CompressorType) = 1">Expected CompressorType</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingSensibleHeatFraction) = 0">Expected no CoolingSensibleHeatFraction</sch:assert>
+      <sch:assert role="ERROR" test="h:BackupType[text()=&quot;integrated&quot;] or not(h:BackupType)">Expected BackupType to be 'integrated'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionCoolLoadServed) = 1">Expected FractionCoolLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot; or h:Units=&quot;SEER2&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="SEER"]/Value or AnnualCoolingEfficiency[Units="SEER2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot; or h:Units=&quot;EER2&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="EER"]/Value or AnnualCoolingEfficiency[Units="EER2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;] and h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]) and not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;] and h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;])">Expected SEER to be paired with EER, or SEER2 with EER2.</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) &lt; number(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;]/h:Value)">Expected EER to be less than SEER.</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]/h:Value) &lt;= number(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;]/h:Value)">Expected EER2 to be less than or equal to SEER2.</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;HSPF&quot; or h:Units=&quot;HSPF2&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="HSPF"]/Value or AnnualHeatingEfficiency[Units="HSPF2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;] and h:AnnualHeatingEfficiency[h:Units=&quot;HSPF2&quot;]) and not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;] and h:AnnualHeatingEfficiency[h:Units=&quot;HSPF&quot;])">Expected SEER to be paired with HSPF, or SEER2 with HSPF2.</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWattsPerCFM) = 1">Expected extension/FanPowerWattsPerCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWattsPerCFM) &gt;= 0 or not(h:extension/h:FanPowerWattsPerCFM)">Expected extension/FanPowerWattsPerCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanMotorType) &lt;= 1">Expected at most one extension/FanMotorType</sch:assert>
+      <sch:assert role="ERROR" test="h:extension/h:FanMotorType[text()=&quot;PSC&quot; or text()=&quot;BPM&quot;] or not(h:extension/h:FanMotorType)">Expected extension/FanMotorType to be 'PSC' or 'BPM'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:HeatingDesignAirflowCFM) &lt;= 1">Expected at most one extension/HeatingDesignAirflowCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:HeatingDesignAirflowCFM) &gt;= 0 or not(h:extension/h:HeatingDesignAirflowCFM)">Expected extension/HeatingDesignAirflowCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:CoolingDesignAirflowCFM) &lt;= 1">Expected at most one extension/CoolingDesignAirflowCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:CoolingDesignAirflowCFM) &gt;= 0 or not(h:extension/h:CoolingDesignAirflowCFM)">Expected extension/CoolingDesignAirflowCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:AirflowDefectRatio) = 1">Expected extension/AirflowDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &gt;= -0.9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be greater than or equal to -0.9</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &lt;= 9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be less than or equal to 9</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:ChargeDefectRatio) = 1">Expected extension/ChargeDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:ChargeDefectRatio) = 0 or number(h:extension/h:ChargeDefectRatio) = -0.25 or number(h:extension/h:ChargeDefectRatio) = 0.25 or not(h:extension/h:ChargeDefectRatio)">Expected extension/ChargeDefectRatio to be 0, -0.25, or 0.25</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:EquipmentType) &lt;= 1">Expected at most one extension/EquipmentType</sch:assert>
+      <sch:assert role="ERROR" test="h:extension/h:EquipmentType[text()=&quot;split system&quot; or text()=&quot;packaged system&quot; or text()=&quot;small duct high velocity system&quot; or text()=&quot;space constrained system&quot;] or not(h:extension/h:EquipmentType)">Expected extension/EquipmentType to be 'split system', 'packaged system', 'small duct high velocity system', or 'space constrained system'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACDistribution[h:DistributionSystemType[h:Other[text()=&quot;DSE&quot;]]]">
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingDistributionSystemEfficiency) = 1">Expected AnnualHeatingDistributionSystemEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingDistributionSystemEfficiency) = 1">Expected AnnualCoolingDistributionSystemEfficiency</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACDistribution/h:DistributionSystemType/h:AirDistribution[h:AirDistributionType[text()=&quot;regular velocity&quot; or text()=&quot;gravity&quot;]]">
+      <sch:assert role="ERROR" test="count(h:DuctLeakageMeasurement[h:DuctType=&quot;supply&quot;]/h:DuctLeakage[(h:Units=&quot;CFM25&quot; or h:Units=&quot;CFM50&quot;) and h:TotalOrToOutside=&quot;to outside&quot;]) = 1">Expected DuctLeakageMeasurement[DuctType="supply"]/DuctLeakage[Units=("CFM25" or "CFM50") and TotalOrToOutside="to outside"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DuctLeakageMeasurement[h:DuctType=&quot;return&quot;]/h:DuctLeakage[(h:Units=&quot;CFM25&quot; or h:Units=&quot;CFM50&quot;) and h:TotalOrToOutside=&quot;to outside&quot;]) = 1">Expected DuctLeakageMeasurement[DuctType="return"]/DuctLeakage[Units=("CFM25" or "CFM50") and TotalOrToOutside="to outside"]</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(h:FanType) = 1">Expected FanType</sch:assert>
+      <!-- Warnings -->
+      <sch:report role="WARN" test="count(h:RatedFlowRate) + count(h:extension/h:FlowRateNotTested[text()=&quot;true&quot;]) = 2">Both RatedFlowRate and extension/FlowRateNotTested="true" are provided; the ventilation system is assumed to have unmeasured airflow and RatedFlowRate will not be used.</sch:report>
+      <sch:report role="WARN" test="count(h:CalculatedFlowRate) + count(h:extension/h:FlowRateNotTested[text()=&quot;true&quot;]) = 2">Both CalculatedFlowRate and extension/FlowRateNotTested="true" are provided; the ventilation system is assumed to have unmeasured airflow and CalculatedFlowRate will not be used.</sch:report>
+      <sch:report role="WARN" test="count(h:DeliveredVentilation) + count(h:extension/h:FlowRateNotTested[text()=&quot;true&quot;]) = 2">Both DeliveredVentilation and extension/FlowRateNotTested="true" are provided; the ventilation system is assumed to have unmeasured airflow and DeliveredVentilation will not be used.</sch:report>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem[h:WaterHeaterType=&quot;storage water heater&quot;]">
+      <sch:assert role="ERROR" test="h:FuelType[text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;electricity&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected FuelType to be 'natural gas' or 'fuel oil' or 'propane' or 'electricity' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other exterior&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other exterior' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:TankVolume) = 1">Expected TankVolume</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionDHWLoadServed) = 1">Expected FractionDHWLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UniformEnergyFactor) + count(h:EnergyFactor) = 1">Expected UniformEnergyFactor or EnergyFactor but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FirstHourRating) + count(h:EnergyFactor) &gt;= 1">Expected FirstHourRating or EnergyFactor</sch:assert>
+      <sch:assert role="ERROR" test="number(h:UniformEnergyFactor) &lt; 1 or not(h:UniformEnergyFactor)">Expected UniformEnergyFactor to be less than 1</sch:assert>
+      <sch:assert role="ERROR" test="number(h:EnergyFactor) &lt; 1 or not(h:EnergyFactor)">Expected EnergyFactor to be less than 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:SolarThermal/h:SolarThermalSystem[h:CollectorArea]">
+      <sch:assert role="ERROR" test="h:CollectorLoopType[text()=&quot;liquid indirect&quot; or text()=&quot;liquid direct&quot; or text()=&quot;passive thermosyphon&quot;]">Expected CollectorLoopType to be 'liquid indirect' or 'liquid direct' or 'passive thermosyphon'</sch:assert>
+      <sch:assert role="ERROR" test="h:CollectorType[text()=&quot;single glazing black&quot; or text()=&quot;double glazing black&quot; or text()=&quot;evacuated tube&quot; or text()=&quot;integrated collector storage&quot;]">Expected CollectorType to be 'single glazing black' or 'double glazing black' or 'evacuated tube' or 'integrated collector storage'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CollectorAzimuth) = 1">Expected CollectorAzimuth</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CollectorTilt) = 1">Expected CollectorTilt</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CollectorRatedOpticalEfficiency) = 1">Expected CollectorRatedOpticalEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CollectorRatedThermalLosses) = 1">Expected CollectorRatedThermalLosses</sch:assert>
+      <sch:assert role="ERROR" test="count(h:StorageVolume) = 1">Expected StorageVolume</sch:assert>
+      <sch:assert role="ERROR" test="count(h:ConnectedTo) = 1">Expected ConnectedTo</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:Photovoltaics/h:PVSystem[h:IsSharedSystem=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(../../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:NumberofBedroomsServed) = 1">Expected extension/NumberofBedroomsServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:NumberofBedroomsServed) &gt; number(../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms) or not(h:extension/h:NumberofBedroomsServed) or not(../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms)">Expected extension/NumberofBedroomsServed to be greater than ../../../BuildingSummary/BuildingConstruction/NumberofBedrooms</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:Batteries/h:Battery[h:IsSharedSystem=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(../../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:NumberofBedroomsServed) = 1">Expected extension/NumberofBedroomsServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:NumberofBedroomsServed) &gt; number(../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms) or not(h:extension/h:NumberofBedroomsServed) or not(../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms)">Expected extension/NumberofBedroomsServed to be greater than ../../../BuildingSummary/BuildingConstruction/NumberofBedrooms</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:extension/h:Generators/h:Generator[h:IsSharedSystem=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(../../../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofBedroomsServed) = 1">Expected NumberofBedroomsServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:NumberofBedroomsServed) &gt; number(../../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms) or not(h:NumberofBedroomsServed) or not(../../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms)">Expected NumberofBedroomsServed to be greater than ../../../../BuildingSummary/BuildingConstruction/NumberofBedrooms</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:ClothesWasher[h:IsSharedAppliance=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AttachedToWaterHeatingSystem) + count(h:AttachedToHotWaterDistribution) = 1">Expected AttachedToWaterHeatingSystem or AttachedToHotWaterDistribution but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Count) = 1">Expected Count</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofUnitsServed) = 1">Expected NumberofUnitsServed</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:ClothesDryer[h:IsSharedAppliance=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Count) = 1">Expected Count</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofUnitsServed) = 1">Expected NumberofUnitsServed</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Appliances/h:Dishwasher[h:IsSharedAppliance=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AttachedToWaterHeatingSystem) + count(h:AttachedToHotWaterDistribution) = 1">Expected AttachedToWaterHeatingSystem or AttachedToHotWaterDistribution but not both</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;basement - conditioned&quot; or h:ExteriorAdjacentTo=&quot;basement - conditioned&quot;]]">
+      <sch:assert role="ERROR" test="count(h:FoundationWalls/h:FoundationWall[h:InteriorAdjacentTo=&quot;basement - conditioned&quot; and h:ExteriorAdjacentTo=&quot;ground&quot;]) + count(h:Walls/h:Wall[h:InteriorAdjacentTo=&quot;basement - conditioned&quot; and h:ExteriorAdjacentTo=&quot;outside&quot;]) &gt;= 1">There must be at least one exterior wall or foundation wall adjacent to "basement - conditioned".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Slabs/h:Slab[h:InteriorAdjacentTo=&quot;basement - conditioned&quot;]) &gt;= 1">There must be at least one slab adjacent to "basement - conditioned".</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 3]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:IECCERICalculation/h:Version">
+      <sch:assert role="ERROR" test="text()=&quot;2024&quot; or text()=&quot;2021&quot; or text()=&quot;2018&quot; or text()=&quot;2015&quot;">Expected SoftwareInfo/extension/IECCERICalculation/Version to be '2024' or '2021' or '2018' or '2015'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;basement - unconditioned&quot;] | h:Systems/*/*[h:Location=&quot;basement - unconditioned&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;basement - unconditioned&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Enclosure/*/*[h:InteriorAdjacentTo=&quot;basement - unconditioned&quot; or h:ExteriorAdjacentTo=&quot;basement - unconditioned&quot;]) &gt;= 1">A location is specified as "basement - unconditioned" but no surfaces were found adjacent to this space type.</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Roofs/h:Roof[h:InteriorAdjacentTo=&quot;attic - unvented&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:Attics/h:Attic[h:AtticType/h:Attic[h:Vented=&quot;false&quot;]]/h:WithinInfiltrationVolume) = count(../../h:Attics/h:Attic[h:AtticType/h:Attic[h:Vented=&quot;false&quot;]])">Expected ../../Attics/Attic[AtticType/Attic[Vented="false"]]/WithinInfiltrationVolume</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:FoundationWalls/h:FoundationWall[h:InteriorAdjacentTo=&quot;crawlspace - unvented&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:Foundations/h:Foundation[h:FoundationType/h:Crawlspace[h:Vented=&quot;false&quot;]]/h:WithinInfiltrationVolume) = count(../../h:Foundations/h:Foundation[h:FoundationType/h:Crawlspace[h:Vented=&quot;false&quot;]])">Expected ../../Foundations/Foundation[FoundationType/Crawlspace[Vented="false"]]/WithinInfiltrationVolume</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:Furnace]">
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:AirDistributionType[text()=&quot;regular velocity&quot; or text()=&quot;gravity&quot;]) + count(../../h:HVACDistribution/h:DistributionSystemType/h:Other[text()=&quot;DSE&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/AirDistribution/AirDistributionType=("regular velocity" or "gravity") or ../../HVACDistribution/DistributionSystemType/Other="DSE"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 1">Expected DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatingSystemFuel[text()=&quot;electricity&quot; or text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected HeatingSystemFuel to be 'electricity' or 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot; or h:Units=&quot;Percent&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="AFUE" or Units="Percent"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="AFUE"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="Percent"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWattsPerCFM) = 1">Expected extension/FanPowerWattsPerCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWattsPerCFM) &gt;= 0 or not(h:extension/h:FanPowerWattsPerCFM)">Expected extension/FanPowerWattsPerCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanMotorType) &lt;= 1">Expected at most one extension/FanMotorType</sch:assert>
+      <sch:assert role="ERROR" test="h:extension/h:FanMotorType[text()=&quot;PSC&quot; or text()=&quot;BPM&quot;] or not(h:extension/h:FanMotorType)">Expected extension/FanMotorType to be 'PSC' or 'BPM'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:HeatingDesignAirflowCFM) &lt;= 1">Expected at most one extension/HeatingDesignAirflowCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:HeatingDesignAirflowCFM) &gt;= 0 or not(h:extension/h:HeatingDesignAirflowCFM)">Expected extension/HeatingDesignAirflowCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:AirflowDefectRatio) = 1">Expected extension/AirflowDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &gt;= -0.9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be greater than or equal to -0.9</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &lt;= 9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be less than or equal to 9</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem[h:CoolingSystemType=&quot;room air conditioner&quot; or h:CoolingSystemType=&quot;packaged terminal air conditioner&quot;]">
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 0">Expected no DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:CoolingSystemFuel[text()=&quot;electricity&quot;]">Expected CoolingSystemFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingCapacity) = 1">Expected CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionCoolLoadServed) = 1">Expected FractionCoolLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot; or h:Units=&quot;CEER&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="EER"]/Value or AnnualCoolingEfficiency[Units="CEER"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SensibleHeatFraction) = 0">Expected no SensibleHeatFraction</sch:assert>
+      <sch:assert role="ERROR" test="h:IntegratedHeatingSystemFuel[text()=&quot;electricity&quot; or text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;] or not(h:IntegratedHeatingSystemFuel)">Expected IntegratedHeatingSystemFuel to be 'electricity' or 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatPump[h:HeatPumpType=&quot;mini-split&quot;]">
+      <sch:assert role="ERROR" test="h:HeatPumpFuel[text()=&quot;electricity&quot;]">Expected HeatPumpFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity17F) = 1">Expected HeatingCapacity17F</sch:assert>
+      <sch:assert role="ERROR" test="number(h:HeatingCapacity17F) &lt;= number(h:HeatingCapacity) or not(h:HeatingCapacity17F) or not(h:HeatingCapacity)">Expected HeatingCapacity17F to be less than or equal to HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingCapacity) = 1">Expected CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="h:CompressorType[text()=&quot;variable speed&quot;]">Expected CompressorType to be 'variable speed'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingSensibleHeatFraction) = 0">Expected no CoolingSensibleHeatFraction</sch:assert>
+      <sch:assert role="ERROR" test="h:BackupType[text()=&quot;integrated&quot;] or not(h:BackupType)">Expected BackupType to be 'integrated'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionCoolLoadServed) = 1">Expected FractionCoolLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot; or h:Units=&quot;SEER2&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="SEER2"]/Value or AnnualCoolingEfficiency[Units="SEER2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot; or h:Units=&quot;EER2&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="EER"]/Value or AnnualCoolingEfficiency[Units="EER2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;] and h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]) and not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;] and h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;])">Expected SEER to be paired with EER, or SEER2 with EER2.</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) &lt; number(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;]/h:Value)">Expected EER to be less than SEER.</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]/h:Value) &lt;= number(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;]/h:Value)">Expected EER2 to be less than or equal to SEER2.</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;HSPF&quot; or h:Units=&quot;HSPF2&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="HSPF"]/Value or AnnualHeatingEfficiency[Units="HSPF2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;] and h:AnnualHeatingEfficiency[h:Units=&quot;HSPF2&quot;]) and not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;] and h:AnnualHeatingEfficiency[h:Units=&quot;HSPF&quot;])">Expected SEER to be paired with HSPF, or SEER2 with HSPF2.</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWattsPerCFM) = 1">Expected extension/FanPowerWattsPerCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWattsPerCFM) &gt;= 0 or not(h:extension/h:FanPowerWattsPerCFM)">Expected extension/FanPowerWattsPerCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanMotorType) &lt;= 1">Expected at most one extension/FanMotorType</sch:assert>
+      <sch:assert role="ERROR" test="h:extension/h:FanMotorType[text()=&quot;PSC&quot; or text()=&quot;BPM&quot;] or not(h:extension/h:FanMotorType)">Expected extension/FanMotorType to be 'PSC' or 'BPM'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:HeatingDesignAirflowCFM) &lt;= 1">Expected at most one extension/HeatingDesignAirflowCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:HeatingDesignAirflowCFM) &gt;= 0 or not(h:extension/h:HeatingDesignAirflowCFM)">Expected extension/HeatingDesignAirflowCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:CoolingDesignAirflowCFM) &lt;= 1">Expected at most one extension/CoolingDesignAirflowCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:CoolingDesignAirflowCFM) &gt;= 0 or not(h:extension/h:CoolingDesignAirflowCFM)">Expected extension/CoolingDesignAirflowCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:AirflowDefectRatio) = 1">Expected extension/AirflowDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &gt;= -0.9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be greater than or equal to -0.9</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &lt;= 9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be less than or equal to 9</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:ChargeDefectRatio) = 1">Expected extension/ChargeDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:ChargeDefectRatio) = 0 or number(h:extension/h:ChargeDefectRatio) = -0.25 or number(h:extension/h:ChargeDefectRatio) = 0.25 or not(h:extension/h:ChargeDefectRatio)">Expected extension/ChargeDefectRatio to be 0, -0.25, or 0.25</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACDistribution/h:DistributionSystemType/h:AirDistribution[h:AirDistributionType[text()=&quot;fan coil&quot;]]">
+      <sch:assert role="ERROR" test="count(h:DuctLeakageMeasurement[h:DuctType=&quot;supply&quot;]/h:DuctLeakage[(h:Units=&quot;CFM25&quot; or h:Units=&quot;CFM50&quot;) and h:TotalOrToOutside=&quot;to outside&quot;]) &lt;= 1">Expected at most one DuctLeakageMeasurement[DuctType="supply"]/DuctLeakage[Units=("CFM25" or "CFM50") and TotalOrToOutside="to outside"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DuctLeakageMeasurement[h:DuctType=&quot;return&quot;]/h:DuctLeakage[(h:Units=&quot;CFM25&quot; or h:Units=&quot;CFM50&quot;) and h:TotalOrToOutside=&quot;to outside&quot;]) &lt;= 1">Expected at most one DuctLeakageMeasurement[DuctType="return"]/DuctLeakage[Units=("CFM25" or "CFM50") and TotalOrToOutside="to outside"]</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType[text()=&quot;exhaust only&quot; or text()=&quot;supply only&quot; or text()=&quot;balanced&quot;]]">
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CFISControls) = 0">Expected no CFISControls</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HoursInOperation) + count(../h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;central fan integrated supply&quot;]/h:CFISControls[h:AdditionalRuntimeOperatingMode=&quot;supplemental fan&quot;]) &gt;= 1">Expected HoursInOperation or ../VentilationFan[UsedForWholeBuildingVentilation="true" and FanType="central fan integrated supply"]/CFISControls[AdditionalRuntimeOperatingMode="supplemental fan"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FanPower) + count(h:extension/h:FanPowerDefaulted[text()=&quot;true&quot;]) = 1">Expected FanPower or extension/FanPowerDefaulted="true" but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:TotalRecoveryEfficiency) = 0">Expected no TotalRecoveryEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AdjustedTotalRecoveryEfficiency) = 0">Expected no AdjustedTotalRecoveryEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SensibleRecoveryEfficiency) = 0">Expected no SensibleRecoveryEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AdjustedSensibleRecoveryEfficiency) = 0">Expected no AdjustedSensibleRecoveryEfficiency</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem[h:WaterHeaterType=&quot;storage water heater&quot; and h:FuelType!=&quot;electricity&quot;]">
+      <sch:assert role="ERROR" test="number(h:RecoveryEfficiency) &gt; number(h:EnergyFactor) or not(h:RecoveryEfficiency) or not (h:EnergyFactor)">Expected RecoveryEfficiency to be greater than EnergyFactor</sch:assert>
+      <sch:assert role="ERROR" test="number(h:RecoveryEfficiency) &gt; number(h:UniformEnergyFactor) or not(h:RecoveryEfficiency) or not (h:UniformEnergyFactor)">Expected RecoveryEfficiency to be greater than UniformEnergyFactor</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;basement - unconditioned&quot; or h:ExteriorAdjacentTo=&quot;basement - unconditioned&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Floors/h:Floor[h:InteriorAdjacentTo=&quot;conditioned space&quot; and h:ExteriorAdjacentTo=&quot;basement - unconditioned&quot;]) &gt;= 1">There must be at least one ceiling adjacent to "basement - unconditioned".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FoundationWalls/h:FoundationWall[h:InteriorAdjacentTo=&quot;basement - unconditioned&quot; and h:ExteriorAdjacentTo=&quot;ground&quot;]) + count(h:Walls/h:Wall[h:InteriorAdjacentTo=&quot;basement - unconditioned&quot; and h:ExteriorAdjacentTo=&quot;outside&quot;]) &gt;= 1">There must be at least one exterior wall or foundation wall adjacent to "basement - unconditioned".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Slabs/h:Slab[h:InteriorAdjacentTo=&quot;basement - unconditioned&quot;]) &gt;= 1">There must be at least one slab adjacent to "basement - unconditioned".</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 4]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:EnergyStarCalculation/h:Version">
+      <sch:assert role="ERROR" test="text()=&quot;SF_National_3.0&quot; or text()=&quot;SF_National_3.1&quot; or text()=&quot;SF_National_3.2&quot; or text()=&quot;SF_National_3.3&quot; or text()=&quot;SF_Pacific_3.0&quot; or text()=&quot;SF_Florida_3.1&quot; or text()=&quot;SF_OregonWashington_3.2&quot; or text()=&quot;MF_National_1.0&quot; or text()=&quot;MF_National_1.1&quot; or text()=&quot;MF_National_1.2&quot; or text()=&quot;MF_National_1.3&quot; or text()=&quot;MF_OregonWashington_1.2&quot;">Expected SoftwareInfo/extension/EnergyStarCalculation/Version to be 'SF_National_3.0' or 'SF_National_3.1' or 'SF_National_3.2' or 'SF_National_3.3' or 'SF_Pacific_3.0' or 'SF_Florida_3.1' or 'SF_OregonWashington_3.2' or 'MF_National_1.0' or 'MF_National_1.1' or 'MF_National_1.2' or 'MF_National_1.3' or 'MF_OregonWashington_1.2'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;crawlspace - vented&quot;] | h:Systems/*/*[h:Location=&quot;crawlspace - vented&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;crawlspace - vented&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Enclosure/*/*[h:InteriorAdjacentTo=&quot;crawlspace - vented&quot; or h:ExteriorAdjacentTo=&quot;crawlspace - vented&quot;]) &gt;= 1">A location is specified as "crawlspace - vented" but no surfaces were found adjacent to this space type.</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:Roofs/h:Roof[h:RadiantBarrier=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(h:RadiantBarrierGrade) = 1">Expected RadiantBarrierGrade if RadiantBarrier="true"</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:FoundationWalls/h:FoundationWall[h:InteriorAdjacentTo=&quot;basement - unconditioned&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:Foundations/h:Foundation[h:FoundationType/h:Basement[h:Conditioned=&quot;false&quot;]]/h:WithinInfiltrationVolume) = count(../../h:Foundations/h:Foundation[h:FoundationType/h:Basement[h:Conditioned=&quot;false&quot;]])">Expected ../../Foundations/Foundation[FoundationType/Basement[Conditioned="false"]]/WithinInfiltrationVolume</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:WallFurnace]">
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 0">Expected no DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatingSystemFuel[text()=&quot;electricity&quot; or text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected HeatingSystemFuel to be 'electricity' or 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot; or h:Units=&quot;Percent&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="AFUE" or Units="Percent"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="AFUE"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="Percent"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWatts) &lt;= 1">Expected at most one extension/FanPowerWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWatts) &gt;= 0 or not(h:extension/h:FanPowerWatts)">Expected extension/FanPowerWatts to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem[h:CoolingSystemType=&quot;evaporative cooler&quot;]">
+      <sch:assert role="ERROR" test="h:CoolingSystemFuel[text()=&quot;electricity&quot;]">Expected CoolingSystemFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingCapacity) = 1">Expected CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionCoolLoadServed) = 1">Expected FractionCoolLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IntegratedHeatingSystemFuel) = 0">Expected no IntegratedHeatingSystemFuel</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatPump[h:HeatPumpType=&quot;ground-to-air&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:AirDistributionType[text()=&quot;regular velocity&quot;]) + count(../../h:HVACDistribution/h:DistributionSystemType/h:Other[text()=&quot;DSE&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/AirDistribution/AirDistributionType="regular velocity" or ../../HVACDistribution/DistributionSystemType/Other="DSE"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 1">Expected DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatPumpFuel[text()=&quot;electricity&quot;]">Expected HeatPumpFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingCapacity) = 1">Expected CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingSensibleHeatFraction) = 0">Expected no CoolingSensibleHeatFraction</sch:assert>
+      <sch:assert role="ERROR" test="h:BackupType[text()=&quot;integrated&quot;] or not(h:BackupType)">Expected BackupType to be 'integrated'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionCoolLoadServed) = 1">Expected FractionCoolLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="EER"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;COP&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="COP"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:PumpPowerWattsPerTon) = 1">Expected extension/PumpPowerWattsPerTon</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:PumpPowerWattsPerTon) &gt;= 0 or not(h:extension/h:PumpPowerWattsPerTon)">Expected extension/PumpPowerWattsPerTon to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWattsPerCFM) = 1">Expected extension/FanPowerWattsPerCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWattsPerCFM) &gt;= 0 or not(h:extension/h:FanPowerWattsPerCFM)">Expected extension/FanPowerWattsPerCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanMotorType) &lt;= 1">Expected at most one extension/FanMotorType</sch:assert>
+      <sch:assert role="ERROR" test="h:extension/h:FanMotorType[text()=&quot;PSC&quot; or text()=&quot;BPM&quot;] or not(h:extension/h:FanMotorType)">Expected extension/FanMotorType to be 'PSC' or 'BPM'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:HeatingDesignAirflowCFM) &lt;= 1">Expected at most one extension/HeatingDesignAirflowCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:HeatingDesignAirflowCFM) &gt;= 0 or not(h:extension/h:HeatingDesignAirflowCFM)">Expected extension/HeatingDesignAirflowCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:CoolingDesignAirflowCFM) &lt;= 1">Expected at most one extension/CoolingDesignAirflowCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:CoolingDesignAirflowCFM) &gt;= 0 or not(h:extension/h:CoolingDesignAirflowCFM)">Expected extension/CoolingDesignAirflowCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:AirflowDefectRatio) = 1">Expected extension/AirflowDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &gt;= -0.9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be greater than or equal to -0.9</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &lt;= 9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be less than or equal to 9</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:ChargeDefectRatio) = 1">Expected extension/ChargeDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:ChargeDefectRatio) = 0 or number(h:extension/h:ChargeDefectRatio) = -0.25 or number(h:extension/h:ChargeDefectRatio) = 0.25 or not(h:extension/h:ChargeDefectRatio)">Expected extension/ChargeDefectRatio to be 0, -0.25, or 0.25</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;heat recovery ventilator&quot;]">
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CFISControls) = 0">Expected no CFISControls</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HoursInOperation) + count(../h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;central fan integrated supply&quot;]/h:CFISControls[h:AdditionalRuntimeOperatingMode=&quot;supplemental fan&quot;]) &gt;= 1">Expected HoursInOperation or ../VentilationFan[UsedForWholeBuildingVentilation="true" and FanType="central fan integrated supply"]/CFISControls[AdditionalRuntimeOperatingMode="supplemental fan"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FanPower) + count(h:extension/h:FanPowerDefaulted[text()=&quot;true&quot;]) = 1">Expected FanPower or extension/FanPowerDefaulted="true" but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:TotalRecoveryEfficiency) = 0">Expected no TotalRecoveryEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AdjustedTotalRecoveryEfficiency) = 0">Expected no AdjustedTotalRecoveryEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SensibleRecoveryEfficiency) + count(h:AdjustedSensibleRecoveryEfficiency) = 1">Expected SensibleRecoveryEfficiency or AdjustedSensibleRecoveryEfficiency but not both</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem[h:WaterHeaterType=&quot;instantaneous water heater&quot;]">
+      <sch:assert role="ERROR" test="h:FuelType[text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;electricity&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected FuelType to be 'natural gas' or 'fuel oil' or 'propane' or 'electricity' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other exterior&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other exterior' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionDHWLoadServed) = 1">Expected FractionDHWLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UniformEnergyFactor) + count(h:EnergyFactor) = 1">Expected UniformEnergyFactor or EnergyFactor but not both</sch:assert>
+      <sch:assert role="ERROR" test="number(h:UniformEnergyFactor) &lt; 1 or not(h:UniformEnergyFactor)">Expected UniformEnergyFactor to be less than 1</sch:assert>
+      <sch:assert role="ERROR" test="number(h:EnergyFactor) &lt; 1 or not(h:EnergyFactor)">Expected EnergyFactor to be less than 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;crawlspace - vented&quot; or h:ExteriorAdjacentTo=&quot;crawlspace - vented&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Floors/h:Floor[h:InteriorAdjacentTo=&quot;conditioned space&quot; and h:ExteriorAdjacentTo=&quot;crawlspace - vented&quot;]) &gt;= 1">There must be at least one ceiling adjacent to "crawlspace - vented".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FoundationWalls/h:FoundationWall[h:InteriorAdjacentTo=&quot;crawlspace - vented&quot; and h:ExteriorAdjacentTo=&quot;ground&quot;]) + count(h:Walls/h:Wall[h:InteriorAdjacentTo=&quot;crawlspace - vented&quot; and h:ExteriorAdjacentTo=&quot;outside&quot;]) &gt;= 1">There must be at least one exterior wall or foundation wall adjacent to "crawlspace - vented".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Slabs/h:Slab[h:InteriorAdjacentTo=&quot;crawlspace - vented&quot;]) &gt;= 1">There must be at least one slab adjacent to "crawlspace - vented".</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 5]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:EnergyStarCalculation/h:Version[contains(text(), &quot;SF&quot;)]">
+      <sch:assert role="ERROR" test="count(../../../../h:Building/h:BuildingDetails/h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family detached&quot; or text()=&quot;single-family attached&quot;]]) = 1">Expected ../../../../Building/BuildingDetails/BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family detached" or "single-family attached") if EnergyStarCalculation/Version is SF</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;crawlspace - unvented&quot;] | h:Systems/*/*[h:Location=&quot;crawlspace - unvented&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;crawlspace - unvented&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Enclosure/*/*[h:InteriorAdjacentTo=&quot;crawlspace - unvented&quot; or h:ExteriorAdjacentTo=&quot;crawlspace - unvented&quot;]) &gt;= 1">A location is specified as "crawlspace - unvented" but no surfaces were found adjacent to this space type.</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure/h:FoundationWalls/h:FoundationWall[h:InteriorAdjacentTo=&quot;basement - conditioned&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:Foundations/h:Foundation[h:FoundationType/h:Basement[h:Conditioned=&quot;true&quot;]]/h:WithinInfiltrationVolume) &lt;= count(../../h:Foundations/h:Foundation[h:FoundationType/h:Basement[h:Conditioned=&quot;true&quot;]])">Expected at most one ../../Foundations/Foundation[FoundationType/Basement[Conditioned="true"]]/WithinInfiltrationVolume</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:FloorFurnace]">
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 0">Expected no DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatingSystemFuel[text()=&quot;electricity&quot; or text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected HeatingSystemFuel to be 'electricity' or 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot; or h:Units=&quot;Percent&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="AFUE" or Units="Percent"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="AFUE"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="Percent"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWatts) &lt;= 1">Expected at most one extension/FanPowerWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWatts) &gt;= 0 or not(h:extension/h:FanPowerWatts)">Expected extension/FanPowerWatts to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem[h:CoolingSystemType=&quot;mini-split&quot;]">
+      <sch:assert role="ERROR" test="h:CoolingSystemFuel[text()=&quot;electricity&quot;]">Expected CoolingSystemFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingCapacity) = 1">Expected CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="h:CompressorType[text()=&quot;variable speed&quot;]">Expected CompressorType to be 'variable speed'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionCoolLoadServed) = 1">Expected FractionCoolLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot; or h:Units=&quot;SEER2&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="SEER"]/Value or AnnualCoolingEfficiency[Units="SEER2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot; or h:Units=&quot;EER2&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="EER"]/Value or AnnualCoolingEfficiency[Units="EER2"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;] and h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]) and not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;] and h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;])">Expected SEER to be paired with EER, or SEER2 with EER2.</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) &lt; number(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER&quot;]/h:Value)">Expected EER to be less than SEER.</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]/h:Value) &lt;= number(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;EER2&quot;]/h:Value) or not(h:AnnualCoolingEfficiency[h:Units=&quot;SEER2&quot;]/h:Value)">Expected EER2 to be less than or equal to SEER2.</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SensibleHeatFraction) = 0">Expected no SensibleHeatFraction</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IntegratedHeatingSystemFuel) = 0">Expected no IntegratedHeatingSystemFuel</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWattsPerCFM) = 1">Expected extension/FanPowerWattsPerCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWattsPerCFM) &gt;= 0 or not(h:extension/h:FanPowerWattsPerCFM)">Expected extension/FanPowerWattsPerCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanMotorType) &lt;= 1">Expected at most one extension/FanMotorType</sch:assert>
+      <sch:assert role="ERROR" test="h:extension/h:FanMotorType[text()=&quot;PSC&quot; or text()=&quot;BPM&quot;] or not(h:extension/h:FanMotorType)">Expected extension/FanMotorType to be 'PSC' or 'BPM'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:CoolingDesignAirflowCFM) &lt;= 1">Expected at most one extension/CoolingDesignAirflowCFM</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:CoolingDesignAirflowCFM) &gt;= 0 or not(h:extension/h:CoolingDesignAirflowCFM)">Expected extension/CoolingDesignAirflowCFM to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:AirflowDefectRatio) = 1">Expected extension/AirflowDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &gt;= -0.9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be greater than or equal to -0.9</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) &lt;= 9 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be less than or equal to 9</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:ChargeDefectRatio) = 1">Expected extension/ChargeDefectRatio</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:ChargeDefectRatio) = 0 or number(h:extension/h:ChargeDefectRatio) = -0.25 or number(h:extension/h:ChargeDefectRatio) = 0.25 or not(h:extension/h:ChargeDefectRatio)">Expected extension/ChargeDefectRatio to be 0, -0.25, or 0.25</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatPump[h:HeatPumpType=&quot;ground-to-air&quot; and h:IsSharedSystem=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(../../../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofUnitsServed) = 1">Expected NumberofUnitsServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:NumberofUnitsServed) &gt; 1 or not(h:NumberofUnitsServed)">Expected NumberofUnitsServed to be greater than 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:SharedLoopWatts) = 1">Expected extension/SharedLoopWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopWatts) &gt;= 0 or not(h:extension/h:SharedLoopWatts)">Expected extension/SharedLoopWatts to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:SharedLoopMotorEfficiency) &lt;= 1">Expected at most one extension/SharedLoopMotorEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopMotorEfficiency) &gt; 0 or not(h:extension/h:SharedLoopMotorEfficiency)">Expected extension/SharedLoopMotorEfficiency to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopMotorEfficiency) &lt; 1 or not(h:extension/h:SharedLoopMotorEfficiency)">Expected extension/SharedLoopMotorEfficiency to be less than 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;energy recovery ventilator&quot;]">
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CFISControls) = 0">Expected no CFISControls</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HoursInOperation) + count(../h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;central fan integrated supply&quot;]/h:CFISControls[h:AdditionalRuntimeOperatingMode=&quot;supplemental fan&quot;]) &gt;= 1">Expected HoursInOperation or ../VentilationFan[UsedForWholeBuildingVentilation="true" and FanType="central fan integrated supply"]/CFISControls[AdditionalRuntimeOperatingMode="supplemental fan"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FanPower) + count(h:extension/h:FanPowerDefaulted[text()=&quot;true&quot;]) = 1">Expected FanPower or extension/FanPowerDefaulted="true" but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:TotalRecoveryEfficiency) + count(h:AdjustedTotalRecoveryEfficiency) = 1">Expected TotalRecoveryEfficiency or AdjustedTotalRecoveryEfficiency but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SensibleRecoveryEfficiency) + count(h:AdjustedSensibleRecoveryEfficiency) = 1">Expected SensibleRecoveryEfficiency or AdjustedSensibleRecoveryEfficiency but not both</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem[h:WaterHeaterType=&quot;heat pump water heater&quot;]">
+      <sch:assert role="ERROR" test="h:FuelType[text()=&quot;electricity&quot;]">Expected FuelType to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other exterior&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other exterior' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:TankVolume) = 1">Expected TankVolume</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionDHWLoadServed) = 1">Expected FractionDHWLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:UniformEnergyFactor) + count(h:EnergyFactor) = 1">Expected UniformEnergyFactor or EnergyFactor but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FirstHourRating) + count(h:EnergyFactor) &gt;= 1">Expected FirstHourRating or EnergyFactor</sch:assert>
+      <!-- Note: We need to allow modeling HPWHs w/ EF/UEF around 1.5 for ENERGY STAR and DOE Efficient New Home ERI targets -->
+      <sch:assert role="ERROR" test="number(h:UniformEnergyFactor) &gt;= 1.45 or not(h:UniformEnergyFactor)">Expected UniformEnergyFactor to be greater than or equal to 1.45</sch:assert>
+      <sch:assert role="ERROR" test="number(h:EnergyFactor) &gt;= 1.45 or not(h:EnergyFactor)">Expected EnergyFactor to be greater than or equal to 1.45</sch:assert>
+      <sch:assert role="ERROR" test="h:extension/h:HPWHInConfinedSpaceWithoutMitigation[text()=&quot;true&quot; or text()=&quot;false&quot;]">Expected extension/HPWHInConfinedSpaceWithoutMitigation to be 'true' or 'false'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;crawlspace - unvented&quot; or h:ExteriorAdjacentTo=&quot;crawlspace - unvented&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Floors/h:Floor[h:InteriorAdjacentTo=&quot;conditioned space&quot; and h:ExteriorAdjacentTo=&quot;crawlspace - unvented&quot;]) &gt;= 1">There must be at least one ceiling adjacent to "crawlspace - unvented".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FoundationWalls/h:FoundationWall[h:InteriorAdjacentTo=&quot;crawlspace - unvented&quot; and h:ExteriorAdjacentTo=&quot;ground&quot;]) + count(h:Walls/h:Wall[h:InteriorAdjacentTo=&quot;crawlspace - unvented&quot; and h:ExteriorAdjacentTo=&quot;outside&quot;]) &gt;= 1">There must be at least one exterior wall or foundation wall adjacent to "crawlspace - unvented".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Slabs/h:Slab[h:InteriorAdjacentTo=&quot;crawlspace - unvented&quot;]) &gt;= 1">There must be at least one slab adjacent to "crawlspace - unvented".</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 6]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:EnergyStarCalculation/h:Version[contains(text(), &quot;MF&quot;)]">
+      <sch:assert role="ERROR" test="count(../../../../h:Building/h:BuildingDetails/h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType=&quot;apartment unit&quot;]) = 1">Expected ../../../../Building/BuildingDetails/BuildingSummary/BuildingConstruction/ResidentialFacilityType="apartment unit" if EnergyStarCalculation/Version is MF</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;garage&quot;] | h:Systems/*/*[h:Location=&quot;garage&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;garage&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Enclosure/*/*[h:InteriorAdjacentTo=&quot;garage&quot; or h:ExteriorAdjacentTo=&quot;garage&quot;]) &gt;= 1">A location is specified as "garage" but no surfaces were found adjacent to this space type.</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:Boiler]">
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 1">Expected DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatingSystemFuel[text()=&quot;electricity&quot; or text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected HeatingSystemFuel to be 'electricity' or 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot; or h:Units=&quot;Percent&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="AFUE" or Units="Percent"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;AFUE&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="AFUE"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="Percent"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem[h:CoolingSystemType=&quot;chiller&quot;]">
+      <sch:assert role="ERROR" test="count(../../../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:HydronicDistribution/h:HydronicDistributionType[text()=&quot;radiator&quot; or text()=&quot;baseboard&quot; or text()=&quot;radiant floor&quot; or text()=&quot;radiant ceiling&quot; or text()=&quot;water loop&quot;]) + count(../../h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:AirDistributionType[text()=&quot;fan coil&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/HydronicDistribution/HydronicDistributionType=("radiator" or "baseboard" or "radiant floor" or "radiant ceiling" or "water loop") or ../../HVACDistribution/DistributionSystemType/AirDistribution/AirDistributionType="fan coil"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 1">Expected DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem[text()=&quot;true&quot;]) = 1">Expected IsSharedSystem="true"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofUnitsServed) = 1">Expected NumberofUnitsServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:NumberofUnitsServed) &gt; 1 or not(h:NumberofUnitsServed)">Expected NumberofUnitsServed to be greater than 1</sch:assert>
+      <sch:assert role="ERROR" test="h:CoolingSystemFuel[text()=&quot;electricity&quot;]">Expected CoolingSystemFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingCapacity) = 1">Expected CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionCoolLoadServed) = 1">Expected FractionCoolLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;kW/ton&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="kW/ton"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IntegratedHeatingSystemFuel) = 0">Expected no IntegratedHeatingSystemFuel</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:SharedLoopWatts) = 1">Expected extension/SharedLoopWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopWatts) &gt;= 0 or not(h:extension/h:SharedLoopWatts)">Expected extension/SharedLoopWatts to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:SharedLoopMotorEfficiency) &lt;= 1">Expected at most one extension/SharedLoopMotorEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopMotorEfficiency) &gt; 0 or not(h:extension/h:SharedLoopMotorEfficiency)">Expected extension/SharedLoopMotorEfficiency to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopMotorEfficiency) &lt; 1 or not(h:extension/h:SharedLoopMotorEfficiency)">Expected extension/SharedLoopMotorEfficiency to be less than 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatPump[h:HeatPumpType=&quot;water-loop-to-air&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:AirDistributionType[text()=&quot;regular velocity&quot;]) + count(../../h:HVACDistribution/h:DistributionSystemType/h:Other[text()=&quot;DSE&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/AirDistribution/AirDistributionType="regular velocity" or ../../HVACDistribution/DistributionSystemType/Other="DSE"</sch:assert>
+      <sch:assert role="ERROR" test="count(../h:HeatingSystem[h:HeatingSystemType/h:Boiler and h:IsSharedSystem=&quot;true&quot;]) + count(../h:CoolingSystem[(h:CoolingSystemType=&quot;chiller&quot; or h:CoolingSystemType=&quot;cooling tower&quot;) and h:IsSharedSystem=&quot;true&quot;]) &gt;= 1">Expected ../HeatingSystem[HeatingSystemType/Boiler and IsSharedSystem="true"] or ../CoolingSystem[CoolingSystemType=("chiller" or "cooling tower") and IsSharedSystem="true"]</sch:assert>
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:HydronicDistribution/h:HydronicDistributionType[text()=&quot;water loop&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/HydronicDistribution/HydronicDistributionType="water loop"</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatPumpFuel[text()=&quot;electricity&quot;]">Expected HeatPumpFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="h:BackupType[text()=&quot;integrated&quot;] or not(h:BackupType)">Expected BackupType to be 'integrated'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;central fan integrated supply&quot;]">
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem[text()=&quot;true&quot;]) = 0">Expected no IsSharedSystem="true"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HoursInOperation) + count(../h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;central fan integrated supply&quot;]/h:CFISControls[h:AdditionalRuntimeOperatingMode=&quot;supplemental fan&quot;]) &gt;= 1">Expected HoursInOperation or ../VentilationFan[UsedForWholeBuildingVentilation="true" and FanType="central fan integrated supply"]/CFISControls[AdditionalRuntimeOperatingMode="supplemental fan"]</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FanPower) = 0">Expected no FanPower</sch:assert>
+      <sch:assert role="ERROR" test="count(h:TotalRecoveryEfficiency) = 0">Expected no TotalRecoveryEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AdjustedTotalRecoveryEfficiency) = 0">Expected no AdjustedTotalRecoveryEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:SensibleRecoveryEfficiency) = 0">Expected no SensibleRecoveryEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AdjustedSensibleRecoveryEfficiency) = 0">Expected no AdjustedSensibleRecoveryEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CFISControls/h:HasOutdoorAirControl) = 1">Expected CFISControls/HasOutdoorAirControl</sch:assert>
+      <sch:assert role="ERROR" test="h:CFISControls/h:AdditionalRuntimeOperatingMode[text()=&quot;air handler fan&quot; or text()=&quot;supplemental fan&quot; or text()=&quot;none&quot;]">Expected CFISControls/AdditionalRuntimeOperatingMode to be 'air handler fan' or 'supplemental fan' or 'none'</sch:assert>
+      <sch:assert role="ERROR" test="h:CFISControls/h:extension/h:ControlType[text()=&quot;optimized&quot; or text()=&quot;timer&quot;]">Expected CFISControls/extension/ControlType to be 'optimized' or 'timer'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AttachedToHVACDistributionSystem) = 1">Expected AttachedToHVACDistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerDefaulted) = 0">Expected no extension/FanPowerDefaulted</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:VentilationOnlyModeAirflowFraction) = 0">Expected no extension/VentilationOnlyModeAirflowFraction</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem[h:WaterHeaterType=&quot;space-heating boiler with storage tank&quot;]">
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other exterior&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other exterior' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:TankVolume) = 1">Expected TankVolume</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionDHWLoadServed) = 1">Expected FractionDHWLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:RelatedHVACSystem) = 1">Expected RelatedHVACSystem</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;garage&quot; or h:ExteriorAdjacentTo=&quot;garage&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Roofs/h:Roof[h:InteriorAdjacentTo=&quot;garage&quot;]) + count(h:Floors/h:Floor[h:InteriorAdjacentTo=&quot;garage&quot; or h:ExteriorAdjacentTo=&quot;garage&quot;]) &gt;= 1">There must be at least one roof or ceiling adjacent to "garage".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Walls/h:Wall[h:InteriorAdjacentTo=&quot;garage&quot; and h:ExteriorAdjacentTo=&quot;outside&quot;]) + count(h:FoundationWalls/h:FoundationWall[h:InteriorAdjacentTo=&quot;garage&quot; and h:ExteriorAdjacentTo=&quot;ground&quot;]) &gt;= 1">There must be at least one exterior wall or foundation wall adjacent to "garage".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Slabs/h:Slab[h:InteriorAdjacentTo=&quot;garage&quot;]) &gt;= 1">There must be at least one slab adjacent to "garage".</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 7]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:EnergyStarCalculation/h:Version[contains(text(), &quot;Pacific&quot;)]">
+      <sch:assert role="ERROR" test="count(../../../../h:Building/h:Site/h:Address/h:StateCode[text()=&quot;HI&quot; or text()=&quot;GU&quot; or text()=&quot;MP&quot;]) = 1">Expected ../../../../Building/Site/Address/StateCode=("HI" or "GU" or "MP") if EnergyStarCalculation/Version is Pacific</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;attic - vented&quot;] | h:Systems/*/*[h:Location=&quot;attic - vented&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;attic - vented&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Enclosure/*/*[h:InteriorAdjacentTo=&quot;attic - vented&quot; or h:ExteriorAdjacentTo=&quot;attic - vented&quot;]) &gt;= 1">A location is specified as "attic - vented" but no surfaces were found adjacent to this space type.</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:Boiler and h:IsSharedSystem=&quot;false&quot;]">
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:HydronicDistribution/h:HydronicDistributionType[text()=&quot;radiator&quot; or text()=&quot;baseboard&quot; or text()=&quot;radiant floor&quot; or text()=&quot;radiant ceiling&quot;]) + count(../../h:HVACDistribution/h:DistributionSystemType/h:Other[text()=&quot;DSE&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/HydronicDistribution/HydronicDistributionType=("radiator" or "baseboard" or "radiant floor" or "radiant ceiling") or ../../HVACDistribution/DistributionSystemType/Other="DSE"</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem[h:CoolingSystemType=&quot;chiller&quot; and ../../h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:AirDistributionType[text()=&quot;fan coil&quot;]]">
+      <sch:assert role="ERROR" test="count(h:extension/h:FanCoilWatts) = 1">Expected extension/FanCoilWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanCoilWatts) &gt;= 0 or not(h:extension/h:FanCoilWatts)">Expected extension/FanCoilWatts to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatPump[h:HeatPumpType=&quot;packaged terminal heat pump&quot; or h:HeatPumpType=&quot;room air conditioner with reverse cycle&quot;]">
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 0">Expected no DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatPumpFuel[text()=&quot;electricity&quot;]">Expected HeatPumpFuel to be 'electricity'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="number(h:HeatingCapacity17F) &lt;= number(h:HeatingCapacity) or not(h:HeatingCapacity17F) or not(h:HeatingCapacity)">Expected HeatingCapacity17F to be less than or equal to HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingCapacity) = 1">Expected CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot; or h:Units=&quot;CEER&quot;]/h:Value) = 1">Expected AnnualCoolingEfficiency[Units="EER"]/Value or AnnualCoolingEfficiency[Units="CEER"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;COP&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="COP"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CoolingSensibleHeatFraction) = 0">Expected no CoolingSensibleHeatFraction</sch:assert>
+      <sch:assert role="ERROR" test="h:BackupType[text()=&quot;integrated&quot;] or not(h:BackupType)">Expected BackupType to be 'integrated'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionCoolLoadServed) = 1">Expected FractionCoolLoadServed</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;central fan integrated supply&quot; and h:CFISControls/h:extension/h:ControlType=&quot;timer&quot;]">
+      <sch:assert role="ERROR" test="h:CFISControls/h:AdditionalRuntimeOperatingMode[text()=&quot;air handler fan&quot;]">Expected CFISControls/AdditionalRuntimeOperatingMode to be 'air handler fan'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem[h:WaterHeaterType=&quot;space-heating boiler with tankless coil&quot;]">
+      <sch:assert role="ERROR" test="h:Location[text()=&quot;conditioned space&quot; or text()=&quot;basement - unconditioned&quot; or text()=&quot;basement - conditioned&quot; or text()=&quot;attic - unvented&quot; or text()=&quot;attic - vented&quot; or text()=&quot;garage&quot; or text()=&quot;crawlspace - unvented&quot; or text()=&quot;crawlspace - vented&quot; or text()=&quot;other exterior&quot; or text()=&quot;other housing unit&quot; or text()=&quot;other heated space&quot; or text()=&quot;other multifamily buffer space&quot; or text()=&quot;other non-freezing space&quot;]">Expected Location to be 'conditioned space' or 'basement - unconditioned' or 'basement - conditioned' or 'attic - unvented' or 'attic - vented' or 'garage' or 'crawlspace - unvented' or 'crawlspace - vented' or 'other exterior' or 'other housing unit' or 'other heated space' or 'other multifamily buffer space' or 'other non-freezing space'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem) = 1">Expected IsSharedSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionDHWLoadServed) = 1">Expected FractionDHWLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:RelatedHVACSystem) = 1">Expected RelatedHVACSystem</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;attic - vented&quot; or h:ExteriorAdjacentTo=&quot;attic - vented&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Roofs/h:Roof[h:InteriorAdjacentTo=&quot;attic - vented&quot;]) &gt;= 1">There must be at least one roof adjacent to "attic - vented".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Floors/h:Floor[h:InteriorAdjacentTo=&quot;attic - vented&quot; or h:ExteriorAdjacentTo=&quot;attic - vented&quot;]) &gt;= 1">There must be at least one floor adjacent to "attic - vented".</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 8]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:EnergyStarCalculation/h:Version[contains(text(), &quot;Florida&quot;)]">
+      <sch:assert role="ERROR" test="count(../../../../h:Building/h:Site/h:Address/h:StateCode[text()=&quot;FL&quot;]) = 1">Expected ../../../../Building/Site/Address/StateCode="FL" if EnergyStarCalculation/Version is Florida</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;attic - unvented&quot;] | h:Systems/*/*[h:Location=&quot;attic - unvented&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;attic - unvented&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Enclosure/*/*[h:InteriorAdjacentTo=&quot;attic - unvented&quot; or h:ExteriorAdjacentTo=&quot;attic - unvented&quot;]) &gt;= 1">A location is specified as "attic - unvented" but no surfaces were found adjacent to this space type.</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:Boiler and h:IsSharedSystem=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(../../../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:HydronicDistribution/h:HydronicDistributionType[text()=&quot;radiator&quot; or text()=&quot;baseboard&quot; or text()=&quot;radiant floor&quot; or text()=&quot;radiant ceiling&quot; or text()=&quot;water loop&quot;]) + count(../../h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:AirDistributionType[text()=&quot;fan coil&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/HydronicDistribution/HydronicDistributionType=("radiator" or "baseboard" or "radiant floor" or "radiant ceiling" or "water loop") or ../../HVACDistribution/DistributionSystemType/AirDistribution/AirDistributionType="fan coil"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofUnitsServed) = 1">Expected NumberofUnitsServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:NumberofUnitsServed) &gt; 1 or not(h:NumberofUnitsServed)">Expected NumberofUnitsServed to be greater than 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:SharedLoopWatts) = 1">Expected extension/SharedLoopWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopWatts) &gt;= 0 or not(h:extension/h:SharedLoopWatts)">Expected extension/SharedLoopWatts to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:SharedLoopMotorEfficiency) &lt;= 1">Expected at most one extension/SharedLoopMotorEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopMotorEfficiency) &gt; 0 or not(h:extension/h:SharedLoopMotorEfficiency)">Expected extension/SharedLoopMotorEfficiency to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopMotorEfficiency) &lt; 1 or not(h:extension/h:SharedLoopMotorEfficiency)">Expected extension/SharedLoopMotorEfficiency to be less than 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem[h:CoolingSystemType=&quot;chiller&quot; and ../../h:HVACDistribution/h:DistributionSystemType/h:HydronicDistribution/h:HydronicDistributionType[text()=&quot;water loop&quot;]]">
+      <sch:assert role="ERROR" test="count(../h:HeatPump[h:HeatPumpType=&quot;water-loop-to-air&quot;]/h:CoolingCapacity) = 1">Expected ../HeatPump[HeatPumpType="water-loop-to-air"]/CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(../h:HeatPump[h:HeatPumpType=&quot;water-loop-to-air&quot;]/h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) = 1">Expected ../HeatPump[HeatPumpType="water-loop-to-air"]/AnnualCoolingEfficiency[Units="EER"]/Value</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatPump[h:BackupType=&quot;integrated&quot; or h:BackupSystemFuel]">
+      <sch:assert role="ERROR" test="h:BackupType[text()=&quot;integrated&quot;]">Expected BackupType to be 'integrated'</sch:assert>
+      <sch:assert role="ERROR" test="h:BackupSystemFuel[text()=&quot;electricity&quot; or text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected BackupSystemFuel to be 'electricity' or 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:BackupAnnualHeatingEfficiency[h:Units=&quot;Percent&quot; or h:Units=&quot;AFUE&quot;]/h:Value) = 1">Expected BackupAnnualHeatingEfficiency[Units="Percent"]/Value or BackupAnnualHeatingEfficiency[Units="AFUE"]/Value but not both</sch:assert>
+      <sch:assert role="ERROR" test="number(h:BackupAnnualHeatingEfficiency[h:Units=&quot;Percent&quot; or h:Units=&quot;AFUE&quot;]/h:Value) &lt;= 1 or not(h:BackupAnnualHeatingEfficiency[h:Units=&quot;Percent&quot; or h:Units=&quot;AFUE&quot;]/h:Value)">Expected BackupAnnualHeatingEfficiency[Units="Percent" or Units="AFUE"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:BackupHeatingCapacity) = 1">Expected BackupHeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:BackupHeatingSwitchoverTemperature) = 0">Expected no BackupHeatingSwitchoverTemperature</sch:assert>
+      <sch:assert role="ERROR" test="count(h:BackupHeatingLockoutTemperature) = 0">Expected no BackupHeatingLockoutTemperature</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;central fan integrated supply&quot; and h:CFISControls/h:AdditionalRuntimeOperatingMode=&quot;air handler fan&quot;]">
+      <sch:assert role="ERROR" test="count(h:CFISControls/h:SupplementalFan) = 0">Expected no CFISControls/SupplementalFan if CFISControls/AdditionalRuntimeOperatingMode="air handler fan"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CFISControls/h:extension/h:SupplementalFanRunsWithAirHandlerFan) = 0">Expected no CFISControls/extension/SupplementalFanRunsWithAirHandlerFan if CFISControls/AdditionalRuntimeOperatingMode="air handler fan"</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem[h:IsSharedSystem=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(../../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:NumberofBedroomsServed) = 1">Expected extension/NumberofBedroomsServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:NumberofBedroomsServed) &gt; number(../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms) or not(h:extension/h:NumberofBedroomsServed) or not(../../../h:BuildingSummary/h:BuildingConstruction/h:NumberofBedrooms)">Expected extension/NumberofBedroomsServed to be greater than ../../../BuildingSummary/BuildingConstruction/NumberofBedrooms</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;attic - unvented&quot; or h:ExteriorAdjacentTo=&quot;attic - unvented&quot;]]">
+      <sch:assert role="ERROR" test="count(h:Roofs/h:Roof[h:InteriorAdjacentTo=&quot;attic - unvented&quot;]) &gt;= 1">There must be at least one roof adjacent to "attic - unvented".</sch:assert>
+      <sch:assert role="ERROR" test="count(h:Floors/h:Floor[h:InteriorAdjacentTo=&quot;attic - unvented&quot; or h:ExteriorAdjacentTo=&quot;attic - unvented&quot;]) &gt;= 1">There must be at least one floor adjacent to "attic - unvented".</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 9]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:EnergyStarCalculation/h:Version[contains(text(), &quot;OregonWashington&quot;)]">
+      <sch:assert role="ERROR" test="count(../../../../h:Building/h:Site/h:Address/h:StateCode[text()=&quot;OR&quot; or text()=&quot;WA&quot;]) = 1">Expected ../../../../Building/Site/Address/StateCode=("OR" or "WA") if EnergyStarCalculation/Version is OregonWashington</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;other housing unit&quot;] | h:Systems/*/*[h:Location=&quot;other housing unit&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;other housing unit&quot;] | h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;other housing unit&quot; or h:ExteriorAdjacentTo=&quot;other housing unit&quot;]]]">
+      <sch:assert role="ERROR" test="h:BuildingSummary/h:BuildingConstruction/h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;] or not(h:BuildingSummary/h:BuildingConstruction/h:ResidentialFacilityType)">There are references to "other housing unit" but ResidentialFacilityType is not "single-family attached" or "apartment unit".</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:Boiler and h:IsSharedSystem=&quot;true&quot; and ../../h:HVACDistribution/h:DistributionSystemType/h:AirDistribution/h:AirDistributionType[text()=&quot;fan coil&quot;]]">
+      <sch:assert role="ERROR" test="count(h:extension/h:FanCoilWatts) = 1">Expected extension/FanCoilWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanCoilWatts) &gt;= 0 or not(h:extension/h:FanCoilWatts)">Expected extension/FanCoilWatts to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem[h:CoolingSystemType=&quot;cooling tower&quot;]">
+      <sch:assert role="ERROR" test="count(../../../../h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../../BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family attached" or "apartment unit")</sch:assert>
+      <sch:assert role="ERROR" test="count(../../h:HVACDistribution/h:DistributionSystemType/h:HydronicDistribution/h:HydronicDistributionType[text()=&quot;water loop&quot;]) &gt;= 1">Expected ../../HVACDistribution/DistributionSystemType/HydronicDistribution/HydronicDistributionType="water loop"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 1">Expected DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IsSharedSystem[text()=&quot;true&quot;]) = 1">Expected IsSharedSystem="true"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:NumberofUnitsServed) = 1">Expected NumberofUnitsServed</sch:assert>
+      <sch:assert role="ERROR" test="number(h:NumberofUnitsServed) &gt; 1 or not(h:NumberofUnitsServed)">Expected NumberofUnitsServed to be greater than 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IntegratedHeatingSystemFuel) = 0">Expected no IntegratedHeatingSystemFuel</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:SharedLoopWatts) = 1">Expected extension/SharedLoopWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopWatts) &gt;= 0 or not(h:extension/h:SharedLoopWatts)">Expected extension/SharedLoopWatts to be greater than or equal to 0</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:SharedLoopMotorEfficiency) &lt;= 1">Expected at most one extension/SharedLoopMotorEfficiency</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopMotorEfficiency) &gt; 0 or not(h:extension/h:SharedLoopMotorEfficiency)">Expected extension/SharedLoopMotorEfficiency to be greater than 0</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:SharedLoopMotorEfficiency) &lt; 1 or not(h:extension/h:SharedLoopMotorEfficiency)">Expected extension/SharedLoopMotorEfficiency to be less than 1</sch:assert>
+      <sch:assert role="ERROR" test="count(../h:HeatPump[h:HeatPumpType=&quot;water-loop-to-air&quot;]/h:CoolingCapacity) = 1">Expected ../HeatPump[HeatPumpType="water-loop-to-air"]/CoolingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(../h:HeatPump[h:HeatPumpType=&quot;water-loop-to-air&quot;]/h:AnnualCoolingEfficiency[h:Units=&quot;EER&quot;]/h:Value) = 1">Expected ../HeatPump[HeatPumpType="water-loop-to-air"]/AnnualCoolingEfficiency[Units="EER"]/Value</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatPump[not(h:BackupSystemFuel) or h:BackupSystemFuel[text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]]">
+      <sch:assert role="ERROR" test="count(h:CompressorLockoutTemperature) = 0">Expected no CompressorLockoutTemperature</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;central fan integrated supply&quot; and h:CFISControls/h:AdditionalRuntimeOperatingMode=&quot;supplemental fan&quot;]">
+      <sch:assert role="ERROR" test="count(h:CFISControls/h:SupplementalFan) = 1">Expected CFISControls/SupplementalFan if CFISControls/AdditionalRuntimeOperatingMode="supplemental fan"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CFISControls/h:extension/h:SupplementalFanRunsWithAirHandlerFan) &lt;= 1">Expected at most one CFISControls/extension/SupplementalFanRunsWithAirHandlerFan if CFISControls/AdditionalRuntimeOperatingMode="supplemental fan"</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:WaterHeating/h:WaterHeatingSystem[h:UsesDesuperheater=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(h:RelatedHVACSystem) = 1">Expected RelatedHVACSystem if UsesDesuperheater="true"</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 10]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:DENHCalculation/h:Version">
+      <sch:assert role="ERROR" test="text()=&quot;1.0&quot; or text()=&quot;SF_2.0&quot; or text()=&quot;MF_2.0&quot;">Expected SoftwareInfo/extension/DENHCalculation/Version to be '1.0' or 'SF_2.0' or 'MF_2.0'</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;other heated space&quot;] | h:Systems/*/*[h:Location=&quot;other heated space&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;other heated space&quot;] | h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;other heated space&quot; or h:ExteriorAdjacentTo=&quot;other heated space&quot;]]]">
+      <sch:assert role="ERROR" test="h:BuildingSummary/h:BuildingConstruction/h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;] or not(h:BuildingSummary/h:BuildingConstruction/h:ResidentialFacilityType)">There are references to "other heated space" but ResidentialFacilityType is not "single-family attached" or "apartment unit".</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:Boiler and h:IsSharedSystem=&quot;true&quot; and ../../h:HVACDistribution/h:DistributionSystemType/h:HydronicDistribution/h:HydronicDistributionType[text()=&quot;water loop&quot;]]">
+      <sch:assert role="ERROR" test="count(../h:HeatPump[h:HeatPumpType=&quot;water-loop-to-air&quot;]/h:HeatingCapacity) = 1">Expected ../HeatPump[HeatPumpType="water-loop-to-air"]/HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(../h:HeatPump[h:HeatPumpType=&quot;water-loop-to-air&quot;]/h:AnnualHeatingEfficiency[h:Units=&quot;COP&quot;]/h:Value) = 1">Expected ../HeatPump[HeatPumpType="water-loop-to-air"]/AnnualHeatingEfficiency[Units="COP"]/Value</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:CoolingSystem[h:IntegratedHeatingSystemFuel]">
+      <sch:assert role="ERROR" test="count(h:IntegratedHeatingSystemFractionHeatLoadServed) = 1">Expected IntegratedHeatingSystemFractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IntegratedHeatingSystemCapacity) = 1">Expected IntegratedHeatingSystemCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:IntegratedHeatingSystemAnnualEfficiency[h:Units=&quot;Percent&quot;]/h:Value) = 1">Expected IntegratedHeatingSystemAnnualEfficiency[Units="Percent"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:IntegratedHeatingSystemAnnualEfficiency[h:Units=&quot;Percent&quot;]/h:Value) &lt;= 1 or not(h:IntegratedHeatingSystemAnnualEfficiency[h:Units=&quot;Percent&quot;]/h:Value)">Expected IntegratedHeatingSystemAnnualEfficiency[Units="Percent"]/Value to be less than or equal to 1</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:FanType=&quot;central fan integrated supply&quot; and h:CFISControls/h:AdditionalRuntimeOperatingMode=&quot;none&quot;]">
+      <sch:assert role="ERROR" test="count(h:CFISControls/h:SupplementalFan) = 0">Expected no CFISControls/SupplementalFan if CFISControls/AdditionalRuntimeOperatingMode="none"</sch:assert>
+      <sch:assert role="ERROR" test="count(h:CFISControls/h:extension/h:SupplementalFanRunsWithAirHandlerFan) = 0">Expected no CFISControls/extension/SupplementalFanRunsWithAirHandlerFan if CFISControls/AdditionalRuntimeOperatingMode="none"</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 11]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:DENHCalculation/h:Version[contains(text(), &quot;SF&quot;)]">
+      <sch:assert role="ERROR" test="count(../../../../h:Building/h:BuildingDetails/h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;single-family detached&quot; or text()=&quot;single-family attached&quot;]]) = 1">Expected ../../../../Building/BuildingDetails/BuildingSummary/BuildingConstruction/ResidentialFacilityType=("single-family detached" or "single-family attached") if DENHCalculation/Version is SF</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;other multifamily buffer space&quot;] | h:Systems/*/*[h:Location=&quot;other multifamily buffer space&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;other multifamily buffer space&quot;] | h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;other multifamily buffer space&quot; or h:ExteriorAdjacentTo=&quot;other multifamily buffer space&quot;]]]">
+      <sch:assert role="ERROR" test="h:BuildingSummary/h:BuildingConstruction/h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;] or not(h:BuildingSummary/h:BuildingConstruction/h:ResidentialFacilityType)">There are references to "other multifamily buffer space" but ResidentialFacilityType is not "single-family attached" or "apartment unit".</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:Stove]">
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 0">Expected no DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatingSystemFuel[text()=&quot;electricity&quot; or text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected HeatingSystemFuel to be 'electricity' or 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="Percent"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="Percent"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWatts) &lt;= 1">Expected at most one extension/FanPowerWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWatts) &gt;= 0 or not(h:extension/h:FanPowerWatts)">Expected extension/FanPowerWatts to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:IsSharedSystem=&quot;false&quot;]">
+      <sch:assert role="ERROR" test="count(h:TestedFlowRate) + count(h:extension/h:FlowRateNotTested[text()=&quot;true&quot;]) = 1">Expected TestedFlowRate or extension/FlowRateNotTested="true" but not both</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 12]</sch:title>
+    <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:DENHCalculation/h:Version[contains(text(), &quot;MF&quot;)]">
+      <sch:assert role="ERROR" test="count(../../../../h:Building/h:BuildingDetails/h:BuildingSummary/h:BuildingConstruction[h:ResidentialFacilityType[text()=&quot;apartment unit&quot;]]) = 1">Expected ../../../../Building/BuildingDetails/BuildingSummary/BuildingConstruction/ResidentialFacilityType="apartment unit" if DENHCalculation/Version is MF</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails[h:Appliances/*[h:Location=&quot;other non-freezing space&quot;] | h:Systems/*/*[h:Location=&quot;other non-freezing space&quot;] | h:Systems/*/*/*/*/*[h:DuctLocation=&quot;other non-freezing space&quot;] | h:Enclosure[*/*[h:InteriorAdjacentTo=&quot;other non-freezing space&quot; or h:ExteriorAdjacentTo=&quot;other non-freezing space&quot;]]]">
+      <sch:assert role="ERROR" test="h:BuildingSummary/h:BuildingConstruction/h:ResidentialFacilityType[text()=&quot;single-family attached&quot; or text()=&quot;apartment unit&quot;] or not(h:BuildingSummary/h:BuildingConstruction/h:ResidentialFacilityType)">There are references to "other non-freezing space" but ResidentialFacilityType is not "single-family attached" or "apartment unit".</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:SpaceHeater]">
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 0">Expected no DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatingSystemFuel[text()=&quot;electricity&quot; or text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected HeatingSystemFuel to be 'electricity' or 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="Percent"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="Percent"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWatts) &lt;= 1">Expected at most one extension/FanPowerWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWatts) &gt;= 0 or not(h:extension/h:FanPowerWatts)">Expected extension/FanPowerWatts to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForWholeBuildingVentilation=&quot;true&quot; and h:IsSharedSystem=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(h:RatedFlowRate) = 1">Expected RatedFlowRate</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionRecirculation) = 1">Expected FractionRecirculation</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:InUnitFlowRate) + count(h:extension/h:FlowRateNotTested[text()=&quot;true&quot;]) = 1">Expected extension/InUnitFlowRate or extension/FlowRateNotTested="true" but not both</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:InUnitFlowRate) &lt; number(h:TestedFlowRate) or not(h:extension/h:InUnitFlowRate) or not(h:TestedFlowRate)">Expected extension/InUnitFlowRate to be less than TestedFlowRate</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:InUnitFlowRate) &lt; number(h:RatedFlowRate) or not(h:extension/h:InUnitFlowRate) or not(h:RatedFlowRate)">Expected extension/InUnitFlowRate to be less than RatedFlowRate</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:PreHeating) &lt;= 1">Expected at most one extension/PreHeating</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:PreCooling) &lt;= 1">Expected at most one extension/PreCooling</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 13]</sch:title>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/h:HeatingSystem[h:HeatingSystemType/h:Fireplace]">
+      <sch:assert role="ERROR" test="count(h:DistributionSystem) = 0">Expected no DistributionSystem</sch:assert>
+      <sch:assert role="ERROR" test="h:HeatingSystemFuel[text()=&quot;electricity&quot; or text()=&quot;natural gas&quot; or text()=&quot;fuel oil&quot; or text()=&quot;propane&quot; or text()=&quot;wood&quot; or text()=&quot;wood pellets&quot;]">Expected HeatingSystemFuel to be 'electricity' or 'natural gas' or 'fuel oil' or 'propane' or 'wood' or 'wood pellets'</sch:assert>
+      <sch:assert role="ERROR" test="count(h:HeatingCapacity) = 1">Expected HeatingCapacity</sch:assert>
+      <sch:assert role="ERROR" test="count(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) = 1">Expected AnnualHeatingEfficiency[Units="Percent"]/Value</sch:assert>
+      <sch:assert role="ERROR" test="number(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value) &lt;= 1 or not(h:AnnualHeatingEfficiency[h:Units=&quot;Percent&quot;]/h:Value)">Expected AnnualHeatingEfficiency[Units="Percent"]/Value to be less than or equal to 1</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FractionHeatLoadServed) = 1">Expected FractionHeatLoadServed</sch:assert>
+      <sch:assert role="ERROR" test="count(h:extension/h:FanPowerWatts) &lt;= 1">Expected at most one extension/FanPowerWatts</sch:assert>
+      <sch:assert role="ERROR" test="number(h:extension/h:FanPowerWatts) &gt;= 0 or not(h:extension/h:FanPowerWatts)">Expected extension/FanPowerWatts to be greater than or equal to 0</sch:assert>
+    </sch:rule>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:MechanicalVentilation/h:VentilationFans/h:VentilationFan[h:UsedForSeasonalCoolingLoadReduction=&quot;true&quot;]">
+      <sch:assert role="ERROR" test="count(h:RatedFlowRate) = 1">Expected RatedFlowRate</sch:assert>
+      <sch:assert role="ERROR" test="count(h:FanPower) = 1">Expected FanPower</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+  <sch:pattern>
+    <sch:title>[Merged 14]</sch:title>
+    <sch:rule context="/h:HPXML/h:Building/h:BuildingDetails/h:Systems/h:HVAC/h:HVACPlant/*[not(h:DistributionSystem)]">
+      <sch:assert role="ERROR" test="number(h:extension/h:AirflowDefectRatio) = 0 or not(h:extension/h:AirflowDefectRatio)">Expected extension/AirflowDefectRatio to be 0</sch:assert>
+    </sch:rule>
+  </sch:pattern>
+</sch:schema>
