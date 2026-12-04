@@ -492,6 +492,17 @@ def create_sample_hpxmls
       heat_pump.backup_heating_lockout_temp = nil
       heat_pump.backup_heating_switchover_temp = nil
 
+      if hpxml_path.include? 'base-hvac-central-ac-plus-air-to-air-heat-pump-heating.xml'
+        heat_pump.cooling_efficiency_seer2 = 13.4
+        heat_pump.cooling_efficiency_eer2 = 11.3
+      elsif hpxml_path.include? 'base-hvac-furnace-gas-plus-air-to-air-heat-pump-cooling.xml'
+        heat_pump.heating_efficiency_hspf2 = 7.0
+      elsif hpxml_path.include? 'base-hvac-ground-to-air-heat-pump-cooling-only.xml'
+        heat_pump.heating_efficiency_cop = 3.6
+      elsif hpxml_path.include? 'base-hvac-ground-to-air-heat-pump-heating-only.xml'
+        heat_pump.cooling_efficiency_eer = 16.6
+      end
+
       if hpxml_path.include? 'base-hvac-air-to-air-heat-pump-1-speed-lockout-temperatures.xml'
         heat_pump.compressor_lockout_temp = 10.0 # Change from the OS-ERI default of 5F
       end
