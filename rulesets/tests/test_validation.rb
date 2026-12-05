@@ -15,7 +15,8 @@ class ERI301ValidationTest < Minitest::Test
     @tmp_hpxml_path = File.join(@sample_files_path, 'tmp.xml')
     @schema_validator = XMLValidator.get_xml_validator(File.absolute_path(File.join(@root_path, 'hpxml-measures', 'HPXMLtoOpenStudio', 'resources', 'hpxml_schema', 'HPXML.xsd')))
     @schematron_path = File.join(@root_path, 'rulesets', 'resources', '301validator.sch')
-    @schematron_validator = XMLValidator.get_xml_validator(@schematron_path)
+    @schematron_faster_path = File.join(@root_path, 'rulesets', 'resources', '301validator_faster.sch')
+    @schematron_validator = XMLValidator.get_xml_validator(@schematron_faster_path)
 
     @tmp_output_path = File.join(@sample_files_path, 'tmp_output')
     FileUtils.mkdir_p(@tmp_output_path)
@@ -33,6 +34,18 @@ class ERI301ValidationTest < Minitest::Test
     schematron_schema_path = File.absolute_path(File.join(@root_path, 'hpxml-measures', 'HPXMLtoOpenStudio', 'resources', 'hpxml_schematron', 'iso-schematron.xsd'))
     schematron_schema_validator = XMLValidator.get_xml_validator(schematron_schema_path)
     _test_schema_validation(@schematron_path, schematron_schema_validator)
+    _test_schema_validation(@schematron_faster_path, schematron_schema_validator)
+  end
+
+  def test_faster_schematron_doc_is_up_to_date
+    # Check that 301validator_faster.sch (used for faster validation) reflects 301validator.sch
+    tmp_faster_path = File.join(File.dirname(__FILE__), 'tmp_faster.sch')
+    begin
+      XMLValidator.merge_schematron_patterns(@schematron_path, tmp_faster_path)
+      assert_equal(File.read(tmp_faster_path).gsub("\r\n", "\n"), File.read(@schematron_faster_path).gsub("\r\n", "\n"), '301validator_faster.sch is out of date; run "openstudio tasks.rb update_measures".')
+    ensure
+      File.delete(tmp_faster_path) if File.exist? tmp_faster_path
+    end
   end
 
   def test_role_attributes_in_schematron_doc
