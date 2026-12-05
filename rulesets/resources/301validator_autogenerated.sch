@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- AUTO-GENERATED from 301validator.sch; do not edit. -->
-<!-- Based on EPvalidator.sch checksum (SHA256): 78184a853c5856a2c1d800a60a29a5c37fbc27d31267d24b07b06cd7edcb540f -->
+<!-- Based on 301validator.sch checksum (SHA256): 78184a853c5856a2c1d800a60a29a5c37fbc27d31267d24b07b06cd7edcb540f -->
 <sch:schema xmlns:sch='http://purl.oclc.org/dsdl/schematron'>
   <sch:ns uri="http://hpxmlonline.com/2025/12" prefix="h" />
   <sch:pattern>
