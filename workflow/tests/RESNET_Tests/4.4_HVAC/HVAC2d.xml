@@ -9,9 +9,6 @@
   <SoftwareInfo>
     <extension>
       <ApplyASHRAE140Assumptions>true</ApplyASHRAE140Assumptions>
-      <ERICalculation>
-        <Version>2022CE</Version>
-      </ERICalculation>
     </extension>
   </SoftwareInfo>
   <Building>
@@ -348,7 +345,6 @@
           <HVACPlant>
             <PrimarySystems>
               <PrimaryHeatingSystem idref='HeatPump1'/>
-              <PrimaryCoolingSystem idref='HeatPump1'/>
             </PrimarySystems>
             <HeatPump>
               <SystemIdentifier id='HeatPump1'/>
@@ -357,7 +353,7 @@
               <HeatPumpFuel>electricity</HeatPumpFuel>
               <HeatingCapacity>56100.0</HeatingCapacity>
               <CoolingCapacity>56100.0</CoolingCapacity>
-              <CompressorType>single stage</CompressorType>
+              <CompressorType>variable speed</CompressorType>
               <BackupType>integrated</BackupType>
               <BackupSystemFuel>electricity</BackupSystemFuel>
               <BackupAnnualHeatingEfficiency>
@@ -366,17 +362,13 @@
               </BackupAnnualHeatingEfficiency>
               <BackupHeatingCapacity>34121.0</BackupHeatingCapacity>
               <FractionHeatLoadServed>1.0</FractionHeatLoadServed>
-              <FractionCoolLoadServed>1.0</FractionCoolLoadServed>
-              <AnnualCoolingEfficiency>
-                <Units>SEER2</Units>
-                <Value>12.4</Value>
-              </AnnualCoolingEfficiency>
+              <FractionCoolLoadServed>0.0</FractionCoolLoadServed>
               <AnnualHeatingEfficiency>
                 <Units>HSPF2</Units>
-                <Value>8.4</Value>
+                <Value>8.3725</Value>
               </AnnualHeatingEfficiency>
               <extension>
-                <FanPowerWattsPerCFM>0.5</FanPowerWattsPerCFM>
+                <FanPowerWattsPerCFM>0.281</FanPowerWattsPerCFM>
               </extension>
             </HeatPump>
           </HVACPlant>

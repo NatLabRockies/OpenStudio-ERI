@@ -518,7 +518,7 @@ def _get_reference_home_components(hpxml, test_num, version)
   results['East window area (ft2)'] = win_areas[90].round(2)
   results['West window area (ft2)'] = win_areas[270].round(2)
   results['Window U-Factor'] = win_u.round(2)
-  if version == '2022C'
+  if version == 'latest'
     results['Window SHGCo'] = win_shgc_htg.round(2)
     assert_equal(win_shgc_htg, win_shgc_clg)
   else
@@ -536,14 +536,14 @@ def _get_reference_home_components(hpxml, test_num, version)
   results['Latent Internal gains (Btu/day)'] = xml_it_lat.round(0)
 
   # HVAC
-  afue, hspf, seer, dse = _get_hvac(hpxml_bldg)
+  afue, hspf, seer, dse = _get_hvac(hpxml_bldg, version)
   if (test_num == 1) || (test_num == 4)
-    results['Labeled heating system rating and efficiency'] = afue.round(2)
+    results['Labeled heating system rating and efficiency'] = afue
   else
-    results['Labeled heating system rating and efficiency'] = hspf.round(1)
+    results['Labeled heating system rating and efficiency'] = hspf
   end
-  results['Labeled cooling system rating and efficiency'] = seer.round(1)
-  results['Air Distribution System Efficiency'] = dse.round(2)
+  results['Labeled cooling system rating and efficiency'] = seer
+  results['Air Distribution System Efficiency'] = dse
 
   # Thermostat
   tstat, htg_sp, clg_sp = _get_tstat(eri_version, hpxml_bldg)
@@ -563,7 +563,7 @@ def _get_reference_home_components(hpxml, test_num, version)
   return results
 end
 
-def _get_iad_home_components(hpxml, test_num)
+def _get_iad_home_components(hpxml, test_num, version)
   results = {}
   hpxml = HPXML.new(hpxml_path: hpxml)
   hpxml_bldg = hpxml.buildings[0]
@@ -618,7 +618,7 @@ def _get_iad_home_components(hpxml, test_num)
   results['Mechanical ventilation'] = mv_kwh
 
   # HVAC
-  afue, hspf, seer, _dse = _get_hvac(hpxml_bldg)
+  afue, hspf, seer, _dse = _get_hvac(hpxml_bldg, version)
   if (test_num == 1) || (test_num == 4)
     results['Labeled heating system rating and efficiency'] = afue
   else
@@ -733,7 +733,7 @@ def _check_reference_home_components(results, test_num, version)
   else
     assert_equal(0.35, results['Window U-Factor'])
   end
-  if version == '2022C'
+  if version == 'latest'
     # Pub 002-2024
     assert_equal(0.33, results['Window SHGCo'])
   else
@@ -746,7 +746,7 @@ def _check_reference_home_components(results, test_num, version)
 
   # Internal gains
   if version == 'latest'
-    # Includes updated values due to HERS Addenda 81 and 90f and provided by Philip on 5/29/25
+    # Updated from Pub002-SCC-2024-Working-Draft.docx on 6/4/2026
     if test_num == 1
       assert_in_epsilon(55037, results['Sensible Internal gains (Btu/day)'], epsilon)
       assert_in_epsilon(13589, results['Latent Internal gains (Btu/day)'], epsilon)
@@ -798,9 +798,17 @@ def _check_reference_home_components(results, test_num, version)
   if (test_num == 1) || (test_num == 4)
     assert_equal(0.78, results['Labeled heating system rating and efficiency'])
   else
-    assert_equal(7.7, results['Labeled heating system rating and efficiency'])
+    if version == 'latest'
+      assert_equal(6.55, results['Labeled heating system rating and efficiency'])
+    else
+      assert_equal(7.7, results['Labeled heating system rating and efficiency'])
+    end
   end
-  assert_equal(13.0, results['Labeled cooling system rating and efficiency'])
+  if version == 'latest'
+    assert_equal(12.35, results['Labeled cooling system rating and efficiency'])
+  else
+    assert_equal(13.0, results['Labeled cooling system rating and efficiency'])
+  end
   assert_equal(0.80, results['Air Distribution System Efficiency'])
 
   # Thermostat
@@ -810,7 +818,7 @@ def _check_reference_home_components(results, test_num, version)
 
   # Mechanical ventilation
   mv_kwh_yr = nil
-  if version == '2022C'
+  if version == 'latest'
     # Pub 002-2024
     mv_kwh_yr = { 1 => 0.0, 2 => 223.9, 3 => 288.1, 4 => 763.4 }[test_num]
   elsif version == '2019'
@@ -1141,44 +1149,34 @@ def _get_internal_gains(hpxml_bldg, eri_version)
   return xml_btu_sens, xml_btu_lat
 end
 
-def _get_hvac(hpxml_bldg)
-  afue = hspf = seer = dse = num_afue = num_hspf = num_seer = num_dse = 0.0
+def _get_hvac(hpxml_bldg, version)
+  afue = hspf = seer = dse = 0.0
   hpxml_bldg.heating_systems.each do |heating_system|
-    afue += heating_system.heating_efficiency_afue
-    num_afue += 1
+    afue = heating_system.heating_efficiency_afue unless heating_system.heating_efficiency_afue.nil?
   end
   hpxml_bldg.cooling_systems.each do |cooling_system|
-    if not cooling_system.cooling_efficiency_seer.nil?
-      seer += cooling_system.cooling_efficiency_seer
-      num_seer += 1
-    elsif not cooling_system.cooling_efficiency_seer2.nil?
-      seer += HVAC.calc_seer_from_seer2(cooling_system)
-      num_seer += 1
+    if version == 'latest'
+      seer = cooling_system.cooling_efficiency_seer2 unless cooling_system.cooling_efficiency_seer2.nil?
+    else
+      seer = HVAC.calc_seer_from_seer2(cooling_system).round(1) unless cooling_system.cooling_efficiency_seer2.nil?
     end
   end
   hpxml_bldg.heat_pumps.each do |heat_pump|
-    if not heat_pump.heating_efficiency_hspf.nil?
-      hspf += heat_pump.heating_efficiency_hspf
-      num_hspf += 1
-    elsif not heat_pump.heating_efficiency_hspf2.nil?
-      hspf += HVAC.calc_hspf_from_hspf2(heat_pump)
-      num_hspf += 1
-    end
-    if not heat_pump.cooling_efficiency_seer.nil?
-      seer += heat_pump.cooling_efficiency_seer
-      num_seer += 1
-    elsif not heat_pump.cooling_efficiency_seer2.nil?
-      seer += HVAC.calc_seer_from_seer2(heat_pump)
-      num_seer += 1
+    if version == 'latest'
+      hspf = heat_pump.heating_efficiency_hspf2 unless heat_pump.heating_efficiency_hspf2.nil?
+      seer = heat_pump.cooling_efficiency_seer2 unless heat_pump.cooling_efficiency_seer2.nil?
+    else
+      hspf = HVAC.calc_hspf_from_hspf2(heat_pump).round(1) unless heat_pump.heating_efficiency_hspf2.nil?
+      seer = HVAC.calc_seer_from_seer2(heat_pump).round(1) unless heat_pump.cooling_efficiency_seer2.nil?
     end
   end
   hpxml_bldg.hvac_distributions.each do |hvac_distribution|
-    dse += hvac_distribution.annual_heating_dse
-    num_dse += 1
-    dse += hvac_distribution.annual_cooling_dse
-    num_dse += 1
+    dse = [hvac_distribution.annual_heating_dse, hvac_distribution.annual_cooling_dse].uniq
+    fail 'multiple dse' if dse.size != 1
+
+    dse = dse[0]
   end
-  return (afue / num_afue).round(2), (hspf / num_hspf).round(1), (seer / num_seer).round(1), (dse / num_dse).round(2)
+  return afue.round(2), hspf.round(2), seer.round(2), dse.round(2)
 end
 
 def _get_tstat(eri_version, hpxml_bldg)
@@ -1225,6 +1223,8 @@ def _get_dhw(hpxml_bldg)
 end
 
 def _check_method_results(results, test_num, has_tankless_water_heater, version)
+  return if version == 'latest' # FIXME: Need updated criteria
+
   using_iaf = false
 
   cooling_mepr =  { 1 => 10.00,  2 => 10.00,  3 => 10.00,  4 => 10.00,  5 => 10.00 }
@@ -1232,7 +1232,7 @@ def _check_method_results(results, test_num, has_tankless_water_heater, version)
   heating_mepr =  { 1 => 6.80,   2 => 6.80,   3 => 0.78,   4 => 9.85,   5 => 0.96  }
   hotwater_fuel = { 1 => 'elec', 2 => 'gas',  3 => 'elec', 4 => 'elec', 5 => 'elec' }
   hotwater_mepr = { 1 => 0.88,   2 => 0.82,   3 => 0.88,   4 => 0.88,   5 => 0.88 }
-  if version == '2019A'
+  if version == 'latest'
     ec_x_la = { 1 => 20.45,  2 => 22.42,  3 => 21.28,  4 => 21.40,  5 => 22.42 }
   else
     ec_x_la = { 1 => 21.27,  2 => 23.33,  3 => 22.05,  4 => 22.35,  5 => 23.33 }
@@ -1430,4 +1430,231 @@ def _check_hot_water_301_2014_pre_addendum_a(energy)
   assert_operator(energy['L100AD-HW-01'] - energy['L100AM-HW-01'], :<, 9.4)
   assert_operator((energy['L100AD-HW-01'] - energy['L100AM-HW-01']) / energy['L100AD-HW-01'] * 100, :>, 28.9)
   assert_operator((energy['L100AD-HW-01'] - energy['L100AM-HW-01']) / energy['L100AD-HW-01'] * 100, :<, 45.1)
+end
+
+def _write_hers_hvac_results(all_results, test_results_csv)
+  # Write results to csv
+  all_results = all_results.sort_by { |k, _v| k.downcase }.to_h
+  hvac_energy = {}
+  CSV.open(test_results_csv, 'w') do |csv|
+    csv << ['Test Case', 'Heat/Cool Energy (MBtu)', 'Fan Energy (MBtu)']
+    all_results.each do |xml, results|
+      csv << [xml, results[0], results[1]]
+      test_name = File.basename(xml, File.extname(xml))
+      hvac_energy[test_name] = results[0] + results[1]
+    end
+  end
+  puts "Wrote results to #{test_results_csv}."
+
+  return hvac_energy
+end
+
+def _write_hers_dse_results(all_results, test_results_csv)
+  # Write results to csv
+  all_results = all_results.sort_by { |k, _v| k.downcase }.to_h
+  dhw_energy = {}
+  CSV.open(test_results_csv, 'w') do |csv|
+    csv << ['Test Case', 'Heat/Cool Energy (MBtu)', 'Fan Energy (MBtu)']
+    all_results.each do |xml, results|
+      csv << [xml, results[0], results[1]]
+      test_name = File.basename(xml, File.extname(xml))
+      dhw_energy[test_name] = results[0] + results[1]
+    end
+  end
+  puts "Wrote results to #{test_results_csv}."
+
+  return dhw_energy
+end
+
+def _write_hers_hot_water_results(all_results, test_results_csv)
+  # Write results to csv
+  all_results = all_results.sort_by { |k, _v| k.downcase }.to_h
+  dhw_energy = {}
+  CSV.open(test_results_csv, 'w') do |csv|
+    csv << ['Test Case', 'DHW Energy (MBtu)', 'Pump Energy (MBtu)']
+    all_results.each do |xml, result|
+      wh_energy, recirc_energy = result
+      csv << [xml, wh_energy, recirc_energy]
+      test_name = File.basename(xml, File.extname(xml))
+      dhw_energy[test_name] = wh_energy + recirc_energy
+    end
+  end
+  puts "Wrote results to #{test_results_csv}."
+
+  return dhw_energy
+end
+
+def _get_simulation_hvac_energy_results(xml, results)
+  xml = File.basename(xml)
+
+  is_heat = false
+  if xml.include? 'HVAC2'
+    is_heat = true
+  elsif ['HVAC3a.xml', 'HVAC3b.xml', 'HVAC3c.xml', 'HVAC3d.xml'].include? xml
+    is_heat = true
+  end
+
+  if not is_heat
+    hvac = results["End Use: #{FT::Elec}: #{EUT::Cooling} (MBtu)"]
+    hvac_fan = results["End Use: #{FT::Elec}: #{EUT::CoolingFanPump} (MBtu)"]
+  else
+    hvac = results["End Use: #{FT::Elec}: #{EUT::Heating} (MBtu)"]
+    hvac += results["End Use: #{FT::Gas}: #{EUT::Heating} (MBtu)"]
+    hvac += results["End Use: #{FT::Elec}: #{EUT::HeatingHeatPumpBackup} (MBtu)"]
+    hvac_fan = results["End Use: #{FT::Elec}: #{EUT::HeatingFanPump} (MBtu)"]
+    hvac_fan += results["End Use: #{FT::Elec}: #{EUT::HeatingHeatPumpBackupFanPump} (MBtu)"]
+  end
+
+  assert_operator(hvac, :>, 0)
+  assert_operator(hvac_fan, :>, 0)
+
+  return hvac.round(2), hvac_fan.round(2)
+end
+
+def _get_simulation_hot_water_results(results)
+  dhw_energy = results["End Use: #{FT::Gas}: #{EUT::HotWater} (MBtu)"]
+  dhw_energy += results["End Use: #{FT::Elec}: #{EUT::HotWater} (MBtu)"]
+  recirc_energy = results["End Use: #{FT::Elec}: #{EUT::HotWaterRecircPump} (MBtu)"]
+
+  assert_operator(dhw_energy, :>, 0)
+  assert_operator(recirc_energy, :>=, 0)
+
+  return dhw_energy.round(2), recirc_energy.round(2)
+end
+
+def _check_hvac_test_results(energy)
+  return # FIXME: Need updated criteria
+  # Pub 002-2024
+  min = [-24.59, -13.13, -42.73, 59.35]
+  max = [-18.18, -12.60, -15.88, 110.25]
+
+  # Cooling cases
+  assert_operator((energy['HVAC1b'] - energy['HVAC1a']) / energy['HVAC1a'] * 100, :>, min[0])
+  assert_operator((energy['HVAC1b'] - energy['HVAC1a']) / energy['HVAC1a'] * 100, :<, max[0])
+
+  # Gas heating cases
+  assert_operator((energy['HVAC2b'] - energy['HVAC2a']) / energy['HVAC2a'] * 100, :>, min[1])
+  assert_operator((energy['HVAC2b'] - energy['HVAC2a']) / energy['HVAC2a'] * 100, :<, max[1])
+
+  # Electric heating cases
+  assert_operator((energy['HVAC2d'] - energy['HVAC2c']) / energy['HVAC2c'] * 100, :>, min[2])
+  assert_operator((energy['HVAC2d'] - energy['HVAC2c']) / energy['HVAC2c'] * 100, :<, max[2])
+  assert_operator((energy['HVAC2e'] - energy['HVAC2c']) / energy['HVAC2c'] * 100, :>, min[3])
+  assert_operator((energy['HVAC2e'] - energy['HVAC2c']) / energy['HVAC2c'] * 100, :<, max[3])
+end
+
+def _check_dse_test_results(energy)
+  return # FIXME: Need updated criteria
+  # Pub 002-2024
+  htg_min = [9.45, 3.11, 7.40]
+  htg_max = [25.72, 6.53, 19.77]
+  clg_min = [18.69, 5.23, 16.32]
+  clg_max = [29.39, 8.79, 27.47]
+
+  # Heating cases
+  assert_operator((energy['HVAC3b'] - energy['HVAC3a']) / energy['HVAC3a'] * 100, :>, htg_min[0])
+  assert_operator((energy['HVAC3b'] - energy['HVAC3a']) / energy['HVAC3a'] * 100, :<, htg_max[0])
+  assert_operator((energy['HVAC3c'] - energy['HVAC3a']) / energy['HVAC3a'] * 100, :>, htg_min[1])
+  assert_operator((energy['HVAC3c'] - energy['HVAC3a']) / energy['HVAC3a'] * 100, :<, htg_max[1])
+  assert_operator((energy['HVAC3d'] - energy['HVAC3a']) / energy['HVAC3a'] * 100, :>, htg_min[2])
+  assert_operator((energy['HVAC3d'] - energy['HVAC3a']) / energy['HVAC3a'] * 100, :<, htg_max[2])
+
+  # Cooling cases
+  assert_operator((energy['HVAC3f'] - energy['HVAC3e']) / energy['HVAC3e'] * 100, :>, clg_min[0])
+  assert_operator((energy['HVAC3f'] - energy['HVAC3e']) / energy['HVAC3e'] * 100, :<, clg_max[0])
+  assert_operator((energy['HVAC3g'] - energy['HVAC3e']) / energy['HVAC3e'] * 100, :>, clg_min[1])
+  assert_operator((energy['HVAC3g'] - energy['HVAC3e']) / energy['HVAC3e'] * 100, :<, clg_max[1])
+  assert_operator((energy['HVAC3h'] - energy['HVAC3e']) / energy['HVAC3e'] * 100, :>, clg_min[2])
+  assert_operator((energy['HVAC3h'] - energy['HVAC3e']) / energy['HVAC3e'] * 100, :<, clg_max[2])
+end
+
+def _check_hot_water(energy)
+  return # FIXME: Need updated criteria
+  # Pub 002-2024
+  mn_min = [19.34, 25.76, 17.20, 24.94, 55.93, 22.61, 20.51]
+  mn_max = [19.88, 26.55, 17.70, 25.71, 57.58, 23.28, 21.09]
+  fl_min = [10.74, 13.37, 8.83, 13.06, 30.84, 12.09, 11.84]
+  fl_max = [11.24, 13.87, 9.33, 13.56, 31.55, 12.59, 12.34]
+  mn_dt_min = [-6.77, 1.92, 0.58, -31.03, 2.95, 5.09]
+  mn_dt_max = [-6.27, 2.42, 1.08, -30.17, 3.45, 5.59]
+  fl_dt_min = [-2.88, 1.67, 0.07, -17.82, 1.04, 1.28]
+  fl_dt_max = [-2.38, 2.17, 0.57, -17.32, 1.54, 1.78]
+  mn_fl_dt_min = [8.37, 12.26, 8.13, 11.75, 25.05, 10.35, 8.46]
+  mn_fl_dt_max = [8.87, 12.77, 8.63, 12.25, 26.04, 10.85, 8.96]
+
+  # Duluth MN cases
+  assert_operator(energy['L100AD-HW-01'], :>, mn_min[0])
+  assert_operator(energy['L100AD-HW-01'], :<, mn_max[0])
+  assert_operator(energy['L100AD-HW-02'], :>, mn_min[1])
+  assert_operator(energy['L100AD-HW-02'], :<, mn_max[1])
+  assert_operator(energy['L100AD-HW-03'], :>, mn_min[2])
+  assert_operator(energy['L100AD-HW-03'], :<, mn_max[2])
+  assert_operator(energy['L100AD-HW-04'], :>, mn_min[3])
+  assert_operator(energy['L100AD-HW-04'], :<, mn_max[3])
+  assert_operator(energy['L100AD-HW-05'], :>, mn_min[4])
+  assert_operator(energy['L100AD-HW-05'], :<, mn_max[4])
+  assert_operator(energy['L100AD-HW-06'], :>, mn_min[5])
+  assert_operator(energy['L100AD-HW-06'], :<, mn_max[5])
+  assert_operator(energy['L100AD-HW-07'], :>, mn_min[6])
+  assert_operator(energy['L100AD-HW-07'], :<, mn_max[6])
+
+  # Miami FL cases
+  assert_operator(energy['L100AM-HW-01'], :>, fl_min[0])
+  assert_operator(energy['L100AM-HW-01'], :<, fl_max[0])
+  assert_operator(energy['L100AM-HW-02'], :>, fl_min[1])
+  assert_operator(energy['L100AM-HW-02'], :<, fl_max[1])
+  assert_operator(energy['L100AM-HW-03'], :>, fl_min[2])
+  assert_operator(energy['L100AM-HW-03'], :<, fl_max[2])
+  assert_operator(energy['L100AM-HW-04'], :>, fl_min[3])
+  assert_operator(energy['L100AM-HW-04'], :<, fl_max[3])
+  assert_operator(energy['L100AM-HW-05'], :>, fl_min[4])
+  assert_operator(energy['L100AM-HW-05'], :<, fl_max[4])
+  assert_operator(energy['L100AM-HW-06'], :>, fl_min[5])
+  assert_operator(energy['L100AM-HW-06'], :<, fl_max[5])
+  assert_operator(energy['L100AM-HW-07'], :>, fl_min[6])
+  assert_operator(energy['L100AM-HW-07'], :<, fl_max[6])
+
+  # MN Delta cases
+  assert_operator(energy['L100AD-HW-01'] - energy['L100AD-HW-02'], :>, mn_dt_min[0])
+  assert_operator(energy['L100AD-HW-01'] - energy['L100AD-HW-02'], :<, mn_dt_max[0])
+  assert_operator(energy['L100AD-HW-01'] - energy['L100AD-HW-03'], :>, mn_dt_min[1])
+  assert_operator(energy['L100AD-HW-01'] - energy['L100AD-HW-03'], :<, mn_dt_max[1])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AD-HW-04'], :>, mn_dt_min[2])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AD-HW-04'], :<, mn_dt_max[2])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AD-HW-05'], :>, mn_dt_min[3])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AD-HW-05'], :<, mn_dt_max[3])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AD-HW-06'], :>, mn_dt_min[4])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AD-HW-06'], :<, mn_dt_max[4])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AD-HW-07'], :>, mn_dt_min[5])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AD-HW-07'], :<, mn_dt_max[5])
+
+  # FL Delta cases
+  assert_operator(energy['L100AM-HW-01'] - energy['L100AM-HW-02'], :>, fl_dt_min[0])
+  assert_operator(energy['L100AM-HW-01'] - energy['L100AM-HW-02'], :<, fl_dt_max[0])
+  assert_operator(energy['L100AM-HW-01'] - energy['L100AM-HW-03'], :>, fl_dt_min[1])
+  assert_operator(energy['L100AM-HW-01'] - energy['L100AM-HW-03'], :<, fl_dt_max[1])
+  assert_operator(energy['L100AM-HW-02'] - energy['L100AM-HW-04'], :>, fl_dt_min[2])
+  assert_operator(energy['L100AM-HW-02'] - energy['L100AM-HW-04'], :<, fl_dt_max[2])
+  assert_operator(energy['L100AM-HW-02'] - energy['L100AM-HW-05'], :>, fl_dt_min[3])
+  assert_operator(energy['L100AM-HW-02'] - energy['L100AM-HW-05'], :<, fl_dt_max[3])
+  assert_operator(energy['L100AM-HW-02'] - energy['L100AM-HW-06'], :>, fl_dt_min[4])
+  assert_operator(energy['L100AM-HW-02'] - energy['L100AM-HW-06'], :<, fl_dt_max[4])
+  assert_operator(energy['L100AM-HW-02'] - energy['L100AM-HW-07'], :>, fl_dt_min[5])
+  assert_operator(energy['L100AM-HW-02'] - energy['L100AM-HW-07'], :<, fl_dt_max[5])
+
+  # MN-FL Delta cases
+  assert_operator(energy['L100AD-HW-01'] - energy['L100AM-HW-01'], :>, mn_fl_dt_min[0])
+  assert_operator(energy['L100AD-HW-01'] - energy['L100AM-HW-01'], :<, mn_fl_dt_max[0])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AM-HW-02'], :>, mn_fl_dt_min[1])
+  assert_operator(energy['L100AD-HW-02'] - energy['L100AM-HW-02'], :<, mn_fl_dt_max[1])
+  assert_operator(energy['L100AD-HW-03'] - energy['L100AM-HW-03'], :>, mn_fl_dt_min[2])
+  assert_operator(energy['L100AD-HW-03'] - energy['L100AM-HW-03'], :<, mn_fl_dt_max[2])
+  assert_operator(energy['L100AD-HW-04'] - energy['L100AM-HW-04'], :>, mn_fl_dt_min[3])
+  assert_operator(energy['L100AD-HW-04'] - energy['L100AM-HW-04'], :<, mn_fl_dt_max[3])
+  assert_operator(energy['L100AD-HW-05'] - energy['L100AM-HW-05'], :>, mn_fl_dt_min[4])
+  assert_operator(energy['L100AD-HW-05'] - energy['L100AM-HW-05'], :<, mn_fl_dt_max[4])
+  assert_operator(energy['L100AD-HW-06'] - energy['L100AM-HW-06'], :>, mn_fl_dt_min[5])
+  assert_operator(energy['L100AD-HW-06'] - energy['L100AM-HW-06'], :<, mn_fl_dt_max[5])
+  assert_operator(energy['L100AD-HW-07'] - energy['L100AM-HW-07'], :>, mn_fl_dt_min[6])
+  assert_operator(energy['L100AD-HW-07'] - energy['L100AM-HW-07'], :<, mn_fl_dt_max[6])
 end

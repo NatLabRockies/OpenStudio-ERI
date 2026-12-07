@@ -12,18 +12,6 @@ def copy_test_hpxmls
   # Copy ASHRAE 140 files
   FileUtils.rm_f(Dir.glob('workflow/tests/RESNET_Tests/4.1_Standard_140/*.xml'))
   FileUtils.cp(Dir.glob('hpxml-measures/workflow/tests/ASHRAE_Standard_140/*.xml'), 'workflow/tests/RESNET_Tests/4.1_Standard_140')
-
-  # Copy HERS HVAC files
-  FileUtils.rm_f(Dir.glob('workflow/tests/RESNET_Tests/4.4_HVAC/*.xml'))
-  FileUtils.cp(Dir.glob('hpxml-measures/workflow/tests/HERS_HVAC/*.xml'), 'workflow/tests/RESNET_Tests/4.4_HVAC')
-
-  # Copy HERS DSE files
-  FileUtils.rm_f(Dir.glob('workflow/tests/RESNET_Tests/4.5_DSE/*.xml'))
-  FileUtils.cp(Dir.glob('hpxml-measures/workflow/tests/HERS_DSE/*.xml'), 'workflow/tests/RESNET_Tests/4.5_DSE')
-
-  # Copy HERS Hot Water files
-  FileUtils.rm_f(Dir.glob('workflow/tests/RESNET_Tests/4.6_Hot_Water/*.xml'))
-  FileUtils.cp(Dir.glob('hpxml-measures/workflow/tests/HERS_Hot_Water/*.xml'), 'workflow/tests/RESNET_Tests/4.6_Hot_Water')
 end
 
 def create_sample_hpxmls
