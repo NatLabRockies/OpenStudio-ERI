@@ -111,7 +111,7 @@
             <Emittance>0.9</Emittance>
             <Insulation>
               <SystemIdentifier id='Wall1Insulation'/>
-              <AssemblyEffectiveRValue>17.54</AssemblyEffectiveRValue>
+              <AssemblyEffectiveRValue>12.2</AssemblyEffectiveRValue>
             </Insulation>
           </Wall>
           <Wall>
@@ -127,7 +127,7 @@
             <Emittance>0.9</Emittance>
             <Insulation>
               <SystemIdentifier id='Wall2Insulation'/>
-              <AssemblyEffectiveRValue>17.54</AssemblyEffectiveRValue>
+              <AssemblyEffectiveRValue>12.2</AssemblyEffectiveRValue>
             </Insulation>
           </Wall>
           <Wall>
@@ -143,7 +143,7 @@
             <Emittance>0.9</Emittance>
             <Insulation>
               <SystemIdentifier id='Wall3Insulation'/>
-              <AssemblyEffectiveRValue>17.54</AssemblyEffectiveRValue>
+              <AssemblyEffectiveRValue>12.2</AssemblyEffectiveRValue>
             </Insulation>
           </Wall>
           <Wall>
@@ -159,7 +159,7 @@
             <Emittance>0.9</Emittance>
             <Insulation>
               <SystemIdentifier id='Wall4Insulation'/>
-              <AssemblyEffectiveRValue>17.54</AssemblyEffectiveRValue>
+              <AssemblyEffectiveRValue>12.2</AssemblyEffectiveRValue>
             </Insulation>
           </Wall>
           <Wall>
@@ -209,7 +209,7 @@
             <Area>1539.0</Area>
             <Insulation>
               <SystemIdentifier id='Floor1Insulation'/>
-              <AssemblyEffectiveRValue>30.3</AssemblyEffectiveRValue>
+              <AssemblyEffectiveRValue>15.63</AssemblyEffectiveRValue>
             </Insulation>
           </Floor>
           <Floor>
@@ -223,7 +223,7 @@
             <Area>1539.0</Area>
             <Insulation>
               <SystemIdentifier id='Floor2Insulation'/>
-              <AssemblyEffectiveRValue>38.46</AssemblyEffectiveRValue>
+              <AssemblyEffectiveRValue>28.57</AssemblyEffectiveRValue>
             </Insulation>
           </Floor>
         </Floors>
@@ -232,62 +232,62 @@
             <SystemIdentifier id='Window1'/>
             <Area>90.0</Area>
             <Azimuth>0</Azimuth>
-            <UFactor>0.35</UFactor>
+            <UFactor>1.2</UFactor>
             <SHGC>0.4</SHGC>
             <InteriorShading>
               <SystemIdentifier id='Window1InteriorShading'/>
               <Type>light curtains</Type>
             </InteriorShading>
-            <FractionOperable>0.0</FractionOperable>
+            <FractionOperable>0.67</FractionOperable>
             <AttachedToWall idref='Wall1'/>
           </Window>
           <Window>
             <SystemIdentifier id='Window2'/>
             <Area>45.0</Area>
             <Azimuth>90</Azimuth>
-            <UFactor>0.35</UFactor>
+            <UFactor>1.2</UFactor>
             <SHGC>0.4</SHGC>
             <InteriorShading>
               <SystemIdentifier id='Window2InteriorShading'/>
               <Type>light curtains</Type>
             </InteriorShading>
-            <FractionOperable>0.0</FractionOperable>
+            <FractionOperable>0.67</FractionOperable>
             <AttachedToWall idref='Wall2'/>
           </Window>
           <Window>
             <SystemIdentifier id='Window3'/>
             <Area>90.0</Area>
             <Azimuth>180</Azimuth>
-            <UFactor>0.35</UFactor>
+            <UFactor>1.2</UFactor>
             <SHGC>0.4</SHGC>
             <InteriorShading>
               <SystemIdentifier id='Window3InteriorShading'/>
               <Type>light curtains</Type>
             </InteriorShading>
-            <FractionOperable>0.0</FractionOperable>
+            <FractionOperable>0.67</FractionOperable>
             <AttachedToWall idref='Wall3'/>
           </Window>
           <Window>
             <SystemIdentifier id='Window4'/>
             <Area>45.0</Area>
             <Azimuth>270</Azimuth>
-            <UFactor>0.35</UFactor>
+            <UFactor>1.2</UFactor>
             <SHGC>0.4</SHGC>
             <InteriorShading>
               <SystemIdentifier id='Window4InteriorShading'/>
               <Type>light curtains</Type>
             </InteriorShading>
-            <FractionOperable>0.0</FractionOperable>
+            <FractionOperable>0.67</FractionOperable>
             <AttachedToWall idref='Wall4'/>
           </Window>
         </Windows>
         <Doors>
           <Door>
             <SystemIdentifier id='Door1'/>
-            <AttachedToWall idref='Wall3'/>
+            <AttachedToWall idref='Wall1'/>
             <Area>40.0</Area>
-            <Azimuth>180</Azimuth>
-            <RValue>2.86</RValue>
+            <Azimuth>0</Azimuth>
+            <RValue>0.83</RValue>
           </Door>
         </Doors>
       </Enclosure>
@@ -310,6 +310,10 @@
                 <Value>0.78</Value>
               </AnnualHeatingEfficiency>
               <FractionHeatLoadServed>1.0</FractionHeatLoadServed>
+              <extension>
+                <FanPowerWattsPerCFM>0.58</FanPowerWattsPerCFM>
+                <AirflowDefectRatio>-0.25</AirflowDefectRatio>
+              </extension>
             </HeatingSystem>
             <CoolingSystem>
               <SystemIdentifier id='CoolingSystem1'/>
@@ -320,8 +324,17 @@
               <FractionCoolLoadServed>1.0</FractionCoolLoadServed>
               <AnnualCoolingEfficiency>
                 <Units>SEER2</Units>
-                <Value>12.4</Value>
+                <Value>12.35</Value>
               </AnnualCoolingEfficiency>
+              <AnnualCoolingEfficiency>
+                <Units>EER2</Units>
+                <Value>10.7</Value>
+              </AnnualCoolingEfficiency>
+              <extension>
+                <AirflowDefectRatio>-0.25</AirflowDefectRatio>
+                <ChargeDefectRatio>-0.25</ChargeDefectRatio>
+                <FanPowerWattsPerCFM>0.58</FanPowerWattsPerCFM>
+              </extension>
             </CoolingSystem>
           </HVACPlant>
           <HVACControl>
@@ -334,10 +347,22 @@
             <DistributionSystemType>
               <Other>DSE</Other>
             </DistributionSystemType>
-            <AnnualHeatingDistributionSystemEfficiency>1.0</AnnualHeatingDistributionSystemEfficiency>
-            <AnnualCoolingDistributionSystemEfficiency>1.0</AnnualCoolingDistributionSystemEfficiency>
+            <AnnualHeatingDistributionSystemEfficiency>0.8</AnnualHeatingDistributionSystemEfficiency>
+            <AnnualCoolingDistributionSystemEfficiency>0.8</AnnualCoolingDistributionSystemEfficiency>
           </HVACDistribution>
         </HVAC>
+        <MechanicalVentilation>
+          <VentilationFans>
+            <VentilationFan>
+              <SystemIdentifier id='VentilationFan1'/>
+              <FanType>balanced</FanType>
+              <TestedFlowRate>52.93</TestedFlowRate>
+              <HoursInOperation>24.0</HoursInOperation>
+              <UsedForWholeBuildingVentilation>true</UsedForWholeBuildingVentilation>
+              <FanPower>0.0</FanPower>
+            </VentilationFan>
+          </VentilationFans>
+        </MechanicalVentilation>
         <WaterHeating>
           <WaterHeatingSystem>
             <SystemIdentifier id='WaterHeatingSystem1'/>

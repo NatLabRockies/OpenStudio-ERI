@@ -345,7 +345,6 @@
           <HVACPlant>
             <PrimarySystems>
               <PrimaryHeatingSystem idref='HeatPump1'/>
-              <PrimaryCoolingSystem idref='HeatPump1'/>
             </PrimarySystems>
             <HeatPump>
               <SystemIdentifier id='HeatPump1'/>
@@ -363,15 +362,7 @@
               </BackupAnnualHeatingEfficiency>
               <BackupHeatingCapacity>34121.0</BackupHeatingCapacity>
               <FractionHeatLoadServed>1.0</FractionHeatLoadServed>
-              <FractionCoolLoadServed>1.0</FractionCoolLoadServed>
-              <AnnualCoolingEfficiency>
-                <Units>SEER2</Units>
-                <Value>9.5</Value>
-              </AnnualCoolingEfficiency>
-              <AnnualCoolingEfficiency>
-                <Units>EER2</Units>
-                <Value>8.32</Value>
-              </AnnualCoolingEfficiency>
+              <FractionCoolLoadServed>0.0</FractionCoolLoadServed>
               <AnnualHeatingEfficiency>
                 <Units>HSPF2</Units>
                 <Value>5.78</Value>
