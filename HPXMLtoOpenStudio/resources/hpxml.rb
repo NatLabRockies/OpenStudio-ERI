@@ -659,9 +659,7 @@ class HPXML < Object
 
     # Check for additional errors (those hard to check via Schematron)
     @errors += header.check_for_errors
-    @buildings.each do |_building|
-      @errors += buildings.check_for_errors()
-    end
+    @errors += buildings.check_for_errors()
     @errors.map! { |e| "#{hpxml_path}: #{e}" }
     return unless @errors.empty?
   end
@@ -1943,8 +1941,6 @@ class HPXML < Object
     # Below-grade thermal boundary wall is any portion of a thermal boundary
     # wall in contact with soil.
     #
-    # Source: ANSI/RESNET/ICC 301
-    #
     # @return [Array<Double, Double>] Above-grade and below-grade thermal boundary wall areas (ft2)
     def thermal_boundary_wall_areas
       ag_wall_area = 0.0
@@ -1991,8 +1987,6 @@ class HPXML < Object
     end
 
     # Calculates common wall area. Used to calculate the window area in the ERI Reference Home.
-    #
-    # Source: ANSI/RESNET/ICC 301
     #
     # Common wall is the total wall area of walls adjacent to other unit's
     # conditioned space, not including foundation walls.
@@ -9644,7 +9638,7 @@ class HPXML < Object
       return if vehicle.nil?
 
       @id = HPXML::get_id(vehicle)
-      @miles_per_year = XMLHelper.get_value(vehicle, 'MilesDrivenPeryear', :float)
+      @miles_per_year = XMLHelper.get_value(vehicle, 'MilesDrivenPerYear', :float)
       @hours_per_week = XMLHelper.get_value(vehicle, 'HoursDrivenPerWeek', :float)
       @fuel_economy_combined = XMLHelper.get_value(vehicle, 'FuelEconomyCombined/Value', :float)
       @fuel_economy_units = XMLHelper.get_value(vehicle, 'FuelEconomyCombined/Units', :string)
@@ -10211,7 +10205,7 @@ class HPXML < Object
       @usable_capacity_ah = XMLHelper.get_value(battery, "UsableCapacity[Units='#{UnitsAh}']/Value", :float)
       @rated_power_output = XMLHelper.get_value(battery, 'RatedPowerOutput', :float)
       @nominal_voltage = XMLHelper.get_value(battery, 'NominalVoltage', :float)
-      @round_trip_efficiency = XMLHelper.get_value(battery, 'RoundTripEFficiency', :float)
+      @round_trip_efficiency = XMLHelper.get_value(battery, 'RoundTripEfficiency', :float)
       @number_of_bedrooms_served = XMLHelper.get_value(battery, 'extension/NumberofBedroomsServed', :integer)
     end
   end
