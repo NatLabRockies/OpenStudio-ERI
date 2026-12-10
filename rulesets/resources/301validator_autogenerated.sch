@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- AUTO-GENERATED from 301validator.sch; do not edit. -->
-<!-- Based on 301validator.sch checksum (SHA256): 78184a853c5856a2c1d800a60a29a5c37fbc27d31267d24b07b06cd7edcb540f -->
+<!-- Based on 301validator.sch checksum (SHA256): 4d4468de5cd8eeee5fbe47f8fc79ee9e53e0606e18c9dd7c2699b6784990b85a -->
 <sch:schema xmlns:sch='http://purl.oclc.org/dsdl/schematron'>
   <sch:ns uri="http://hpxmlonline.com/2025/12" prefix="h" />
   <sch:pattern>
@@ -9,7 +9,7 @@
       <sch:assert role="ERROR" test="count(h:Building) = 1">Expected Building</sch:assert>
     </sch:rule>
     <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:ERICalculation/h:Version">
-      <sch:assert role="ERROR" test="text()=&quot;latest&quot; or text()=&quot;2022CE&quot; or text()=&quot;2022C&quot; or text()=&quot;2022&quot; or text()=&quot;2019ABCD&quot; or text()=&quot;2019ABC&quot; or text()=&quot;2019AB&quot; or text()=&quot;2019A&quot; or text()=&quot;2019&quot; or text()=&quot;2014AEG&quot; or text()=&quot;2014AE&quot; or text()=&quot;2014A&quot; or text()=&quot;2014&quot;">Expected SoftwareInfo/extension/ERICalculation/Version to be 'latest' or '2022CE' or '2022C' or '2022' or '2019ABCD' or '2019ABC' or '2019AB' or '2019A' or '2019' or '2014AEG' or '2014AE' or '2014A' or '2014'</sch:assert>
+      <sch:assert role="ERROR" test="text()=&quot;latest&quot; or text()=&quot;2025&quot; or text()=&quot;2022CE&quot; or text()=&quot;2022C&quot; or text()=&quot;2022&quot; or text()=&quot;2019ABCD&quot; or text()=&quot;2019ABC&quot; or text()=&quot;2019AB&quot; or text()=&quot;2019A&quot; or text()=&quot;2019&quot; or text()=&quot;2014AEG&quot; or text()=&quot;2014AE&quot; or text()=&quot;2014A&quot; or text()=&quot;2014&quot;">Expected SoftwareInfo/extension/ERICalculation/Version to be 'latest' or '2025' or '2022CE' or '2022C' or '2022' or '2019ABCD' or '2019ABC' or '2019AB' or '2019A' or '2019' or '2014AEG' or '2014AE' or '2014A' or '2014'</sch:assert>
     </sch:rule>
     <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:UtilityBillScenarios/h:UtilityBillScenario">
       <sch:assert role="ERROR" test="count(h:Name) = 1">Expected Name</sch:assert>
@@ -437,7 +437,7 @@
   <sch:pattern>
     <sch:title>[Merged 2]</sch:title>
     <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:CO2IndexCalculation/h:Version">
-      <sch:assert role="ERROR" test="text()=&quot;latest&quot; or text()=&quot;2022CE&quot; or text()=&quot;2022C&quot; or text()=&quot;2022&quot; or text()=&quot;2019ABCD&quot;">Expected SoftwareInfo/extension/CO2IndexCalculation/Version to be 'latest' or '2022CE' or '2022C' or '2022' or '2019ABCD'</sch:assert>
+      <sch:assert role="ERROR" test="text()=&quot;latest&quot; or text()=&quot;2025&quot; or text()=&quot;2022CE&quot; or text()=&quot;2022C&quot; or text()=&quot;2022&quot; or text()=&quot;2019ABCD&quot;">Expected SoftwareInfo/extension/CO2IndexCalculation/Version to be 'latest' or '2025' or '2022CE' or '2022C' or '2022' or '2019ABCD'</sch:assert>
     </sch:rule>
     <sch:rule context="/h:HPXML/h:SoftwareInfo/h:extension/h:UtilityBillScenarios/h:UtilityBillScenario/h:UtilityRate[h:FuelType=&quot;electricity&quot;]">
       <sch:assert role="ERROR" test="count(h:FixedCharge) + count(h:TariffFilePath) &lt;= 1">Expected not both FixedCharge and TariffFilePath</sch:assert>

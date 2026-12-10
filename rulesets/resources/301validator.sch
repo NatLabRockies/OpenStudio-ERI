@@ -13,14 +13,14 @@
   <sch:pattern>
     <sch:title>[ERIVersion]</sch:title>
     <sch:rule context='/h:HPXML/h:SoftwareInfo/h:extension/h:ERICalculation/h:Version'>
-      <sch:assert role='ERROR' test='text()="latest" or text()="2022CE" or text()="2022C" or text()="2022" or text()="2019ABCD" or text()="2019ABC" or text()="2019AB" or text()="2019A" or text()="2019" or text()="2014AEG" or text()="2014AE" or text()="2014A" or text()="2014"'>Expected SoftwareInfo/extension/ERICalculation/Version to be 'latest' or '2022CE' or '2022C' or '2022' or '2019ABCD' or '2019ABC' or '2019AB' or '2019A' or '2019' or '2014AEG' or '2014AE' or '2014A' or '2014'</sch:assert>
+      <sch:assert role='ERROR' test='text()="latest" or text()="2025" or text()="2022CE" or text()="2022C" or text()="2022" or text()="2019ABCD" or text()="2019ABC" or text()="2019AB" or text()="2019A" or text()="2019" or text()="2014AEG" or text()="2014AE" or text()="2014A" or text()="2014"'>Expected SoftwareInfo/extension/ERICalculation/Version to be 'latest' or '2025' or '2022CE' or '2022C' or '2022' or '2019ABCD' or '2019ABC' or '2019AB' or '2019A' or '2019' or '2014AEG' or '2014AE' or '2014A' or '2014'</sch:assert>
     </sch:rule>
   </sch:pattern>
 
   <sch:pattern>
     <sch:title>[CO2eVersion]</sch:title>
     <sch:rule context='/h:HPXML/h:SoftwareInfo/h:extension/h:CO2IndexCalculation/h:Version'>
-      <sch:assert role='ERROR' test='text()="latest" or text()="2022CE" or text()="2022C" or text()="2022" or text()="2019ABCD"'>Expected SoftwareInfo/extension/CO2IndexCalculation/Version to be 'latest' or '2022CE' or '2022C' or '2022' or '2019ABCD'</sch:assert>
+      <sch:assert role='ERROR' test='text()="latest" or text()="2025" or text()="2022CE" or text()="2022C" or text()="2022" or text()="2019ABCD"'>Expected SoftwareInfo/extension/CO2IndexCalculation/Version to be 'latest' or '2025' or '2022CE' or '2022C' or '2022' or '2019ABCD'</sch:assert>
     </sch:rule>
   </sch:pattern>
 

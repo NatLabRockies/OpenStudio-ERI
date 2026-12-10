@@ -12,10 +12,12 @@
         <Version>2014AEG</Version>
         <Version>2019ABCD</Version>
         <Version>2022CE</Version>
+        <Version>2025</Version>
       </ERICalculation>
       <CO2IndexCalculation>
         <Version>2019ABCD</Version>
         <Version>2022CE</Version>
+        <Version>2025</Version>
       </CO2IndexCalculation>
       <EnergyStarCalculation>
         <Version>SF_National_3.0</Version>
