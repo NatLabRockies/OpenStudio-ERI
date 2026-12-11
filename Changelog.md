@@ -1,6 +1,7 @@
 ## OpenStudio-ERI v1.13.0
 
 __Features__
+- Adds ANSI/RESNET/ICC Standard 301-2025 ("2025" is now an option for `ERICalculation/Version` and `CO2IndexCalculation/Version`).
 - **Breaking change**: Improves DENH & ENERGY STAR results.csv outputs with respect to on-site power production (OPP): replaces "Rated Home ERI" with "Rated Home ERI w/ OPP" (N/A for homes without OPP).
 - Updates DENH v2 target home specifications to SF Rev 4 and MF Rev 3.
 - Updates garage ventilation rate to be SLA=1/150 (same as a vented crawlspace).
