@@ -89,6 +89,8 @@ class ERI301ValidationTest < Minitest::Test
                             'hvac-frac-load-served' => ['Expected sum(FractionHeatLoadServed) to be less than or equal to 1',
                                                         'Expected sum(FractionCoolLoadServed) to be less than or equal to 1'],
                             'enclosure-floor-area-exceeds-cfa' => ['Expected ConditionedFloorArea to be greater than or equal to the sum of conditioned slab/floor areas.'],
+                            'enclosure-conditioned-missing-floor-slab' => ['There must be at least one floor or slab adjacent to conditioned space.',
+                                                                           'There must be at least one ceiling adjacent to "basement - unconditioned".'],
                             'hvac-cooling-seer-with-eer2' => ['Expected SEER to be paired with EER, or SEER2 with EER2.'],
                             'hvac-cooling-seer2-with-eer' => ['Expected SEER to be paired with EER, or SEER2 with EER2.'],
                             'hvac-heat-pump-seer-with-eer2' => ['Expected SEER to be paired with EER, or SEER2 with EER2.'],
@@ -127,6 +129,9 @@ class ERI301ValidationTest < Minitest::Test
       elsif ['enclosure-floor-area-exceeds-cfa'].include? error_case
         hpxml, hpxml_bldg = _create_hpxml('base.xml')
         hpxml_bldg.building_construction.conditioned_floor_area = 1348.8
+      elsif ['enclosure-conditioned-missing-floor-slab'].include? error_case
+        hpxml, hpxml_bldg = _create_hpxml('base-foundation-unconditioned-basement.xml')
+        hpxml_bldg.floors.find { |f| f.exterior_adjacent_to == HPXML::LocationBasementUnconditioned }.delete
       elsif ['hvac-cooling-seer-with-eer2'].include? error_case
         hpxml, hpxml_bldg = _create_hpxml('base-hvac-central-ac-only-1-speed.xml')
         hpxml_bldg.cooling_systems[0].cooling_efficiency_seer = hpxml_bldg.cooling_systems[0].cooling_efficiency_seer2

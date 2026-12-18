@@ -18,15 +18,15 @@ Upon completing an OpenStudio-ERI run, a variety of summary output files and sim
 
 Output directories will reflect the requested :ref:`hpxml_calculations`:
 
-  ====================  ===============
-  Calculation           Output dir name
-  ====================  ===============
-  CO2e Index            CO2e_<Version>
-  ERI                   ERI_<Version>
-  IECC ERI              IECC_<Version>
-  ENERGY STAR           ES_<Version>
-  DENH                  DENH_<Version>
-  ====================  ===============
+  ===========  ===============
+  Calculation  Output dir name
+  ===========  ===============
+  CO2e Index   CO2e_<Version>
+  ERI          ERI_<Version>
+  IECC ERI     IECC_<Version>
+  ENERGY STAR  ES_<Version>
+  DENH         DENH_<Version>
+  ===========  ===============
 
 All CSV output files can be alternatively requested in JSON format; see :ref:`running`.
 
@@ -41,15 +41,15 @@ Summary Outputs (CSV)
 
 Based on which :ref:`hpxml_calculations` were requested, summary output files will be found at ``results/results.csv`` directory.
 
-  ================  =======================
-  Calculation       File
-  ================  =======================
-  CO2e Index        :ref:`co2e_results_csv`
-  ERI               :ref:`eri_results_csv`
-  IECC ERI          :ref:`eri_results_csv`
-  ENERGY STAR       :ref:`es_results_csv`
-  DENH              :ref:`denh_results_csv`
-  ================  =======================
+  ===========  =======================
+  Calculation  File
+  ===========  =======================
+  CO2e Index   :ref:`co2e_results_csv`
+  ERI          :ref:`eri_results_csv`
+  IECC ERI     :ref:`eri_results_csv`
+  ENERGY STAR  :ref:`es_results_csv`
+  DENH         :ref:`denh_results_csv`
+  ===========  =======================
 
 .. _co2e_results_csv:
 
@@ -59,14 +59,14 @@ CO2e results.csv
 A ``CO2e_<Version>/results/results.csv`` file will be produced when requesting the CO2IndexCalculation; see :ref:`hpxml_calculations`.
 Refer to the ANSI 301 Standard for details on how the CO2e Rating Index is calculated.
 
-  =====================  ===============================================
-  Output                 Notes
-  =====================  ===============================================
-  CO2e Rating Index      CO2e Rating Index
-  ACO2 (lb CO2e)         Annual hourly CO2e emissions for Rated Home
-  ARCO2 (lb CO2e)        Annual hourly CO2e emissions for Reference Home
-  IAF RH                 Combined Index Adjustment Factor for Rated Home
-  =====================  ===============================================
+  =================  ===============================================
+  Output             Notes
+  =================  ===============================================
+  CO2e Rating Index  CO2e Rating Index
+  ACO2 (lb CO2e)     Annual hourly CO2e emissions for Rated Home
+  ARCO2 (lb CO2e)    Annual hourly CO2e emissions for Reference Home
+  IAF RH             Combined Index Adjustment Factor for Rated Home
+  =================  ===============================================
 
 .. _eri_results_csv:
 
@@ -93,7 +93,7 @@ Refer to the ANSI 301 Standard for details on how the Energy Rating Index is cal
   OPP (MBtu)             On-Site Power Production for Rated Home
   BSL (MBtu)             Battery Storage Losses for Rated Home
   |nbsp|
-  REUL Heating (MBtu)    Reference Home End Use Load for Heating [#]_
+  REUL Heating (MBtu)    Reference Home End Use Load for Heating [#results_reulhtg]_
   REUL Cooling (MBtu)    Reference Home End Use Load for Cooling
   REUL Hot Water (MBtu)  Reference Home End Use Load for Hot Water
   EC_r Heating (MBtu)    Reference Home estimated Energy Consumption for Heating
@@ -135,7 +135,7 @@ Refer to the ANSI 301 Standard for details on how the Energy Rating Index is cal
   Coeff Hot Water b      Hot Water coefficient a for EEC_r
   =====================  ===============================================
 
-  .. [#] Multiple comma-separated values will be reported for some outputs if there are multiple heating, cooling, or hot water systems.
+  .. [#results_reulhtg] Multiple comma-separated values will be reported for some outputs if there are multiple heating, cooling, or hot water systems.
 
 .. _es_results_csv:
 
@@ -144,16 +144,16 @@ ES results.csv
 
 A ``ES_<Version>/results/results.csv`` file will be produced when requesting an ENERGY STAR calculation (``EnergyStarCalculation``); see :ref:`hpxml_calculations`.
 
-  =====================================  =====
-  Output                                 Notes
-  =====================================  =====
-  Reference Home ERI                     ERI of the ES Reference Home
-  SAF (Size Adjustment Factor)           Can only be less than 1 for some programs/versions
-  SAF Adjusted ERI Target                Reference Home ERI multiplied by SAF
-  Rated Home ERI w/ OPP                  ERI of the Rated Home including on-site power production (OPP), or N/A if home has no OPP
-  Rated Home ERI w/o OPP                 ERI of the Rated Home excluding on-site power production (OPP)
-  ENERGY STAR Certification              PASS or FAIL
-  =====================================  =====
+  ============================  =====
+  Output                        Notes
+  ============================  =====
+  Reference Home ERI            ERI of the ES Reference Home
+  SAF (Size Adjustment Factor)  Can only be less than 1 for some programs/versions
+  SAF Adjusted ERI Target       Reference Home ERI multiplied by SAF
+  Rated Home ERI w/ OPP         ERI of the Rated Home including on-site power production (OPP), or N/A if home has no OPP
+  Rated Home ERI w/o OPP        ERI of the Rated Home excluding on-site power production (OPP)
+  ENERGY STAR Certification     PASS or FAIL
+  ============================  =====
 
 .. _denh_results_csv:
 
@@ -180,38 +180,38 @@ Home Annual Outputs (CSV)
 
 Based on which calculations were requested in the HPXML file, CSV annual output files will be found in the ``results`` directory for each simulated home.
 
-  ================  ===================================================  =========
-  Calculation       File                                                 Notes
-  ================  ===================================================  =========
-  CO2e Index        RatedHome.csv                                        CO2e Rated Home. Only produced if 301-2019 Addendum D or newer.
-  CO2e Index        ReferenceHome.csv                                    CO2e Reference Home. Only produced if 301-2019 Addendum D or newer.
-  CO2e Index        IndexAdjustmentHome.csv                              CO2e Index Adjustment Design. Only produced if 301-2019 Addendum D or newer.
-  CO2e Index        IndexAdjustmentReferenceHome.csv                     CO2e Index Adjustment Reference Home. Only produced if 301-2019 Addendum D or newer.
-  ERI               RatedHome.csv                                        ERI Rated Home.
-  ERI               ReferenceHome.csv                                    ERI Reference Home.
-  ERI               IndexAdjustmentHome.csv                              ERI Index Adjustment Design. Only produced if 301-2014 Addendum E or newer.
-  ERI               IndexAdjustmentReferenceHome.csv                     ERI Index Adjustment Reference Home. Only produced if 301-2014 Addendum E or newer.
-  IECC ERI          RatedHome.csv                                        IECC ERI Rated Home.
-  IECC ERI          ReferenceHome.csv                                    IECC ERI Reference Home.
-  IECC ERI          IndexAdjustmentHome.csv                              IECC ERI Index Adjustment Design.
-  IECC ERI          IndexAdjustmentReferenceHome.csv                     IECC ERI Index Adjustment Reference Home.
-  ENERGY STAR       RatedHome/results/RatedHome.csv                      ERI Rated Home for the ENERGY STAR rated home.
-  ENERGY STAR       RatedHome/results/ReferenceHome.csv                  ERI Reference Home for the ENERGY STAR rated home.
-  ENERGY STAR       RatedHome/results/IndexAdjustmentHome.csv            ERI Index Adjustment Design for the ENERGY STAR rated home.
-  ENERGY STAR       RatedHome/results/IndexAdjustmentReferenceHome.csv   ERI Index Adjustment Reference Home for the ENERGY STAR rated home.
-  ENERGY STAR       TargetHome/results/RatedHome.csv                     ERI Rated Home for the ENERGY STAR Reference Design.
-  ENERGY STAR       TargetHome/results/ReferenceHome.csv                 ERI Reference Home for the ENERGY STAR Reference Design.
-  ENERGY STAR       TargetHome/results/IndexAdjustmentHome.csv           ERI Index Adjustment Design for the ENERGY STAR Reference Design.
-  ENERGY STAR       TargetHome/results/IndexAdjustmentReferenceHome.csv  ERI Index Adjustment Reference Home for the ENERGY STAR Reference Design.
-  DENH              RatedHome/results/RatedHome.csv                      ERI Rated Home for the DENH rated home.
-  DENH              RatedHome/results/ReferenceHome.csv                  ERI Reference Home for the DENH rated home.
-  DENH              RatedHome/results/IndexAdjustmentHome.csv            ERI Index Adjustment Design for the DENH rated home.
-  DENH              RatedHome/results/IndexAdjustmentReferenceHome.csv   ERI Index Adjustment Reference Home for the DENH rated home.
-  DENH              TargetHome/results/RatedHome.csv                     ERI Rated Home for the DENH Target Home.
-  DENH              TargetHome/results/ReferenceHome.csv                 ERI Reference Home for the DENH Target Home.
-  DENH              TargetHome/results/IndexAdjustmentHome.csv           ERI Index Adjustment Design for the DENH Target Home.
-  DENH              TargetHome/results/IndexAdjustmentReferenceHome.csv  ERI Index Adjustment Reference Home for the DENH Target Home.
-  ================  ===================================================  =========
+  ===========  ===================================================  =========
+  Calculation  File                                                 Notes
+  ===========  ===================================================  =========
+  CO2e Index   RatedHome.csv                                        CO2e Rated Home. Only produced if 301-2019 Addendum D or newer.
+  CO2e Index   ReferenceHome.csv                                    CO2e Reference Home. Only produced if 301-2019 Addendum D or newer.
+  CO2e Index   IndexAdjustmentHome.csv                              CO2e Index Adjustment Design. Only produced if 301-2019 Addendum D or newer.
+  CO2e Index   IndexAdjustmentReferenceHome.csv                     CO2e Index Adjustment Reference Home. Only produced if 301-2019 Addendum D or newer.
+  ERI          RatedHome.csv                                        ERI Rated Home.
+  ERI          ReferenceHome.csv                                    ERI Reference Home.
+  ERI          IndexAdjustmentHome.csv                              ERI Index Adjustment Design. Only produced if 301-2014 Addendum E or newer.
+  ERI          IndexAdjustmentReferenceHome.csv                     ERI Index Adjustment Reference Home. Only produced if 301-2014 Addendum E or newer.
+  IECC ERI     RatedHome.csv                                        IECC ERI Rated Home.
+  IECC ERI     ReferenceHome.csv                                    IECC ERI Reference Home.
+  IECC ERI     IndexAdjustmentHome.csv                              IECC ERI Index Adjustment Design.
+  IECC ERI     IndexAdjustmentReferenceHome.csv                     IECC ERI Index Adjustment Reference Home.
+  ENERGY STAR  RatedHome/results/RatedHome.csv                      ERI Rated Home for the ENERGY STAR rated home.
+  ENERGY STAR  RatedHome/results/ReferenceHome.csv                  ERI Reference Home for the ENERGY STAR rated home.
+  ENERGY STAR  RatedHome/results/IndexAdjustmentHome.csv            ERI Index Adjustment Design for the ENERGY STAR rated home.
+  ENERGY STAR  RatedHome/results/IndexAdjustmentReferenceHome.csv   ERI Index Adjustment Reference Home for the ENERGY STAR rated home.
+  ENERGY STAR  TargetHome/results/RatedHome.csv                     ERI Rated Home for the ENERGY STAR Reference Design.
+  ENERGY STAR  TargetHome/results/ReferenceHome.csv                 ERI Reference Home for the ENERGY STAR Reference Design.
+  ENERGY STAR  TargetHome/results/IndexAdjustmentHome.csv           ERI Index Adjustment Design for the ENERGY STAR Reference Design.
+  ENERGY STAR  TargetHome/results/IndexAdjustmentReferenceHome.csv  ERI Index Adjustment Reference Home for the ENERGY STAR Reference Design.
+  DENH         RatedHome/results/RatedHome.csv                      ERI Rated Home for the DENH rated home.
+  DENH         RatedHome/results/ReferenceHome.csv                  ERI Reference Home for the DENH rated home.
+  DENH         RatedHome/results/IndexAdjustmentHome.csv            ERI Index Adjustment Design for the DENH rated home.
+  DENH         RatedHome/results/IndexAdjustmentReferenceHome.csv   ERI Index Adjustment Reference Home for the DENH rated home.
+  DENH         TargetHome/results/RatedHome.csv                     ERI Rated Home for the DENH Target Home.
+  DENH         TargetHome/results/ReferenceHome.csv                 ERI Reference Home for the DENH Target Home.
+  DENH         TargetHome/results/IndexAdjustmentHome.csv           ERI Index Adjustment Design for the DENH Target Home.
+  DENH         TargetHome/results/IndexAdjustmentReferenceHome.csv  ERI Index Adjustment Reference Home for the DENH Target Home.
+  ===========  ===================================================  =========
 
 Each CSV file includes the following sections of output.
 
@@ -220,12 +220,12 @@ Annual Energy
 
 Annual energy outputs are listed below.
 
-  ====================================  ===========================
-  Type                                  Notes
-  ====================================  ===========================
-  Energy Use: Total (MBtu)              Total energy consumption
-  Energy Use: Net (MBtu)                Total energy consumption minus power produced by PV
-  ====================================  ===========================
+  ========================  ===========================
+  Type                      Notes
+  ========================  ===========================
+  Energy Use: Total (MBtu)  Total energy consumption
+  Energy Use: Net (MBtu)    Total energy consumption minus power produced by PV
+  ========================  ===========================
 
 Annual Energy by Fuel Type
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -256,7 +256,7 @@ Note that all end uses are mutually exclusive -- the "Electricity: Heating" end 
 So the sum of all end uses for a given fuel (e.g., sum of all "End Use: Natural Gas: \*") equal the above reported fuel use (e.g., "Fuel Use: Natural Gas: Total").
 
   ================================================================  ====================================================
-  Type                                                                 Notes
+  Type                                                              Notes
   ================================================================  ====================================================
   End Use: Electricity: Heating (MBtu)                              Excludes heat pump backup and fans/pumps
   End Use: Electricity: Heating Fans/Pumps (MBtu)                   Includes supply fan (air distribution) or circulating pump (hydronic distribution or geothermal loop)
@@ -380,12 +380,12 @@ Annual emissions are listed below.
 
 Emissions for each emissions type (CO2e, NOx, and SO2) are provided.
 
-  ================================================================  ===============================================================
-  Type                                                              Notes
-  ================================================================  ===============================================================
-  Emissions: <EmissionsType>: ANSI301: Total (lb)                   Total emissions
-  Emissions: <EmissionsType>: ANSI301: Net (lb)                     Total emissions minus power produced by PV
-  ================================================================  ===============================================================
+  ===============================================  ==========================================
+  Type                                             Notes
+  ===============================================  ==========================================
+  Emissions: <EmissionsType>: ANSI301: Total (lb)  Total emissions
+  Emissions: <EmissionsType>: ANSI301: Net (lb)    Total emissions minus power produced by PV
+  ===============================================  ==========================================
 
 Annual Emissions by Fuel Use
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -394,18 +394,18 @@ Annual emissions by fuel use are listed below.
 
 Emissions for each emissions type (CO2e, NOx, and SO2) are provided.
 
-  ================================================================  ===============================================================
-  Type                                                              Notes
-  ================================================================  ===============================================================
-  Emissions: <EmissionsType>: ANSI301: Electricity: Total (lb)      Emissions for Electricity only
-  Emissions: <EmissionsType>: ANSI301: Electricity: Net (lb)        Emissions for Electricity only minus power produced by PV
-  Emissions: <EmissionsType>: ANSI301: Natural Gas: Total (lb)      Emissions for Natural Gas only
-  Emissions: <EmissionsType>: ANSI301: Fuel Oil: Total (lb)         Emissions for Fuel Oil only
-  Emissions: <EmissionsType>: ANSI301: Propane: Total (lb)          Emissions for Propane only
-  Emissions: <EmissionsType>: ANSI301: Wood Cord: Total (lb)        Emissions for Wood Cord only
-  Emissions: <EmissionsType>: ANSI301: Wood Pellets: Total (lb)     Emissions for Wood Pellets only
-  Emissions: <EmissionsType>: ANSI301: Coal: Total (lb)             Not used by OS-ERI
-  ================================================================  ===============================================================
+  =============================================================  =========================================================
+  Type                                                           Notes
+  =============================================================  =========================================================
+  Emissions: <EmissionsType>: ANSI301: Electricity: Total (lb)   Emissions for Electricity only
+  Emissions: <EmissionsType>: ANSI301: Electricity: Net (lb)     Emissions for Electricity only minus power produced by PV
+  Emissions: <EmissionsType>: ANSI301: Natural Gas: Total (lb)   Emissions for Natural Gas only
+  Emissions: <EmissionsType>: ANSI301: Fuel Oil: Total (lb)      Emissions for Fuel Oil only
+  Emissions: <EmissionsType>: ANSI301: Propane: Total (lb)       Emissions for Propane only
+  Emissions: <EmissionsType>: ANSI301: Wood Cord: Total (lb)     Emissions for Wood Cord only
+  Emissions: <EmissionsType>: ANSI301: Wood Pellets: Total (lb)  Emissions for Wood Pellets only
+  Emissions: <EmissionsType>: ANSI301: Coal: Total (lb)          Not used by OS-ERI
+  =============================================================  =========================================================
 
 Annual Emissions by End Use
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -454,13 +454,13 @@ Annual unmet hours are listed below.
   ============================  =====
   Type                          Notes
   ============================  =====
-  Unmet Hours: Heating (hr)     Number of hours where the heating setpoint is not maintained. [#]_
+  Unmet Hours: Heating (hr)     Number of hours where the heating setpoint is not maintained. [#unmet_heating]_
   Unmet Hours: Cooling (hr)     Number of hours where the cooling setpoint is not maintained.
   Unmet Hours: EV Driving (hr)  Not used by OS-ERI
   ============================  =====
 
-  .. [#] The unmet heating and cooling numbers reflect the number of hours during the heating/cooling season when the conditioned space temperature deviates more than 0.5 deg-F from the heating/cooling setpoint.
-         OpenStudio-ERI will issue a warning if there are more than 300 unmet hours for heating or cooling.
+  .. [#unmet_heating] The unmet heating and cooling numbers reflect the number of hours during the heating/cooling season when the conditioned space temperature deviates more than 0.5 deg-F from the heating/cooling setpoint.
+                      OpenStudio-ERI will issue a warning if there are more than 300 unmet hours for heating or cooling.
 
 Peak Building Electricity
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -470,28 +470,28 @@ Peak building electricity outputs are listed below.
   ==================================  =============================================================
   Type                                Notes
   ==================================  =============================================================
-  Peak Electricity: Winter Total (W)  Winter maximum for total electricity consumption [#]_
-  Peak Electricity: Summer Total (W)  Summer maximum for total electricity consumption [#]_
+  Peak Electricity: Winter Total (W)  Winter maximum for total electricity consumption [#peakelec_winter]_
+  Peak Electricity: Summer Total (W)  Summer maximum for total electricity consumption [#peakelec_summer]_
   Peak Electricity: Annual Total (W)  Annual maximum for total electricity consumption
   Peak Electricity: Winter Net (W)    Winter maximum for total electricity consumption minus power produced by PV
   Peak Electricity: Summer Net (W)    Summer maximum for total electricity consumption minus power produced by PV
   Peak Electricity: Annual Net (W)    Annual maximum for total electricity consumption minus power produced by PV
   ==================================  =============================================================
 
-  .. [#] Winter is Dec/Jan/Feb (or Jun/Jul/Aug in the southern hemisphere).
-  .. [#] Summer is Jun/Jul/Aug (or Dec/Jan/Feb in the southern hemisphere).
+  .. [#peakelec_winter] Winter is Dec/Jan/Feb (or Jun/Jul/Aug in the southern hemisphere).
+  .. [#peakelec_summer] Summer is Jun/Jul/Aug (or Dec/Jan/Feb in the southern hemisphere).
 
 Peak Building Loads
 ~~~~~~~~~~~~~~~~~~~
 
 Peak building loads are listed below.
 
-  =======================================  ==================================
-  Type                                     Notes
-  =======================================  ==================================
-  Peak Load: Heating: Delivered (Btu/hr)   Includes HVAC distribution losses.
-  Peak Load: Cooling: Delivered (Btu/hr)   Includes HVAC distribution losses.
-  =======================================  ==================================
+  ======================================  ==================================
+  Type                                    Notes
+  ======================================  ==================================
+  Peak Load: Heating: Delivered (Btu/hr)  Includes HVAC distribution losses.
+  Peak Load: Cooling: Delivered (Btu/hr)  Includes HVAC distribution losses.
+  ======================================  ==================================
 
 Note that the "Delivered" peak loads represent the energy delivered by the HVAC system; if a system is significantly undersized, there will be unmet peak load not reflected by these values.
 
@@ -554,11 +554,11 @@ Resilience
 
 Resilience outputs are listed below.
 
-  ===================================  ====================
-  Type                                 Notes
-  ===================================  ====================
-  Resilience: Battery (hr)             Not used by OS-ERI
-  ===================================  ====================
+  ========================  ==================
+  Type                      Notes
+  ========================  ==================
+  Resilience: Battery (hr)  Not used by OS-ERI
+  ========================  ==================
 
 HVAC Capacities
 ~~~~~~~~~~~~~~~
@@ -567,17 +567,17 @@ System outputs are listed below.
 Autosized HVAC systems are based on HVAC design temperatures/loads described below.
 Capacities for individual HVAC systems can be found in the, e.g., ERIReferenceHome.xml file.
 
-  ====================================================  ====================
-  Type                                                  Notes
-  ====================================================  ====================
-  HVAC Capacity: Cooling (Btu/h)                        Total rated output cooling capacity [#]_
-  HVAC Capacity: Heating (Btu/h)                        Total rated output heating capacity [#]_
-  HVAC Capacity: Heat Pump Backup (Btu/h)               Total rated output heat pump backup capacity [#]_
-  ====================================================  ====================
+  =======================================  ====================
+  Type                                     Notes
+  =======================================  ====================
+  HVAC Capacity: Cooling (Btu/h)           Total rated output cooling capacity [#hvaccap_cooling]_
+  HVAC Capacity: Heating (Btu/h)           Total rated output heating capacity [#hvaccap_heating]_
+  HVAC Capacity: Heat Pump Backup (Btu/h)  Total rated output heat pump backup capacity [#hvaccap_hpbackup]_
+  =======================================  ====================
 
-  .. [#] I.e., sum of all ``CoolingSystem/CoolingCapacity`` and ``HeatPump/CoolingCapacity``, whether user-specified or autosized.
-  .. [#] I.e., sum of all ``HeatingSystem/HeatingCapacity`` and ``HeatPump/HeatingCapacity``, whether user-specified or autosized.
-  .. [#] I.e., sum of all ``HeatPump/BackupHeatingCapacity``, whether user-specified or autosized.
+  .. [#hvaccap_cooling] I.e., sum of all ``CoolingSystem/CoolingCapacity`` and ``HeatPump/CoolingCapacity``, whether user-specified or autosized.
+  .. [#hvaccap_heating] I.e., sum of all ``HeatingSystem/HeatingCapacity`` and ``HeatPump/HeatingCapacity``, whether user-specified or autosized.
+  .. [#hvaccap_hpbackup] I.e., sum of all ``HeatPump/BackupHeatingCapacity``, whether user-specified or autosized.
 
 HVAC Design Temperatures
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -587,12 +587,12 @@ Design temperatures are used in the design load calculations for autosizing of H
 If they are not available in the EPW header, the design temperatures are calculated from the 8760 hourly temperatures in the EPW.
 Design temperatures can also be found in the, e.g., ERIReferenceHome.xml file.
 
-  =====================================================================  ====================
-  Type                                                                   Notes
-  =====================================================================  ====================
-  HVAC Design Temperature: Heating (F)                                   99% heating drybulb temperature
-  HVAC Design Temperature: Cooling (F)                                   1% cooling drybulb temperature
-  =====================================================================  ====================
+  ====================================  ====================
+  Type                                  Notes
+  ====================================  ====================
+  HVAC Design Temperature: Heating (F)  99% heating drybulb temperature
+  HVAC Design Temperature: Cooling (F)  1% cooling drybulb temperature
+  ====================================  ====================
 
 HVAC Design Loads
 ~~~~~~~~~~~~~~~~~
@@ -601,43 +601,43 @@ Design load outputs, used for autosizing of HVAC equipment, are listed below.
 Design loads are based on block load ACCA Manual J calculations using 1%/99% design temperatures.
 Design loads can also be found in the, e.g., ERIReferenceHome.xml file.
 
-  =====================================================================  ====================
-  Type                                                                   Notes
-  =====================================================================  ====================
-  HVAC Design Load: Heating: Total (Btu/h)                               Total heating design load
-  HVAC Design Load: Heating: Ducts (Btu/h)                               Heating design load for ducts
-  HVAC Design Load: Heating: Windows (Btu/h)                             Heating design load for windows
-  HVAC Design Load: Heating: Skylights (Btu/h)                           Heating design load for skylights
-  HVAC Design Load: Heating: Doors (Btu/h)                               Heating design load for doors
-  HVAC Design Load: Heating: Walls (Btu/h)                               Heating design load for walls
-  HVAC Design Load: Heating: Roofs (Btu/h)                               Heating design load for roofs
-  HVAC Design Load: Heating: Floors (Btu/h)                              Heating design load for floors
-  HVAC Design Load: Heating: Slabs (Btu/h)                               Heating design load for slabs
-  HVAC Design Load: Heating: Ceilings (Btu/h)                            Heating design load for ceilings
-  HVAC Design Load: Heating: Infiltration (Btu/h)                        Heating design load for infiltration
-  HVAC Design Load: Heating: Ventilation (Btu/h)                         Heating design load for ventilation
-  HVAC Design Load: Heating: Piping (Btu/h)                              Heating design load for hydronic piping (not used by OS-ERI)
-  HVAC Design Load: Cooling Sensible: Total (Btu/h)                      Total sensible cooling design load
-  HVAC Design Load: Cooling Sensible: Ducts (Btu/h)                      Sensible cooling design load for ducts
-  HVAC Design Load: Cooling Sensible: Windows (Btu/h)                    Sensible cooling design load for windows
-  HVAC Design Load: Cooling Sensible: Skylights (Btu/h)                  Sensible cooling design load for skylights
-  HVAC Design Load: Cooling Sensible: Doors (Btu/h)                      Sensible cooling design load for doors
-  HVAC Design Load: Cooling Sensible: Walls (Btu/h)                      Sensible cooling design load for walls
-  HVAC Design Load: Cooling Sensible: Roofs (Btu/h)                      Sensible cooling design load for roofs
-  HVAC Design Load: Cooling Sensible: Floors (Btu/h)                     Sensible cooling design load for floors
-  HVAC Design Load: Cooling Sensible: Slabs (Btu/h)                      Sensible cooling design load for slabs
-  HVAC Design Load: Cooling Sensible: Ceilings (Btu/h)                   Sensible cooling design load for ceilings
-  HVAC Design Load: Cooling Sensible: Infiltration (Btu/h)               Sensible cooling design load for infiltration
-  HVAC Design Load: Cooling Sensible: Ventilation (Btu/h)                Sensible cooling design load for ventilation
-  HVAC Design Load: Cooling Sensible: Internal Gains (Btu/h)             Sensible cooling design load for internal gains
-  HVAC Design Load: Cooling Sensible: Blower Heat (Btu/h)                Sensible cooling design load for blower fan heat (not used by OS-ERI)
-  HVAC Design Load: Cooling Sensible: AED Excursion (Btu/h)              Sensible cooling design load for Adequate Exposure Diversity (AED) excursion
-  HVAC Design Load: Cooling Latent: Total (Btu/h)                        Total latent cooling design load
-  HVAC Design Load: Cooling Latent: Ducts (Btu/h)                        Latent cooling design load for ducts
-  HVAC Design Load: Cooling Latent: Infiltration (Btu/h)                 Latent cooling design load for infiltration
-  HVAC Design Load: Cooling Latent: Ventilation (Btu/h)                  Latent cooling design load for ventilation
-  HVAC Design Load: Cooling Latent: Internal Gains (Btu/h)               Latent cooling design load for internal gains
-  =====================================================================  ====================
+  ==========================================================  ====================
+  Type                                                        Notes
+  ==========================================================  ====================
+  HVAC Design Load: Heating: Total (Btu/h)                    Total heating design load
+  HVAC Design Load: Heating: Ducts (Btu/h)                    Heating design load for ducts
+  HVAC Design Load: Heating: Windows (Btu/h)                  Heating design load for windows
+  HVAC Design Load: Heating: Skylights (Btu/h)                Heating design load for skylights
+  HVAC Design Load: Heating: Doors (Btu/h)                    Heating design load for doors
+  HVAC Design Load: Heating: Walls (Btu/h)                    Heating design load for walls
+  HVAC Design Load: Heating: Roofs (Btu/h)                    Heating design load for roofs
+  HVAC Design Load: Heating: Floors (Btu/h)                   Heating design load for floors
+  HVAC Design Load: Heating: Slabs (Btu/h)                    Heating design load for slabs
+  HVAC Design Load: Heating: Ceilings (Btu/h)                 Heating design load for ceilings
+  HVAC Design Load: Heating: Infiltration (Btu/h)             Heating design load for infiltration
+  HVAC Design Load: Heating: Ventilation (Btu/h)              Heating design load for ventilation
+  HVAC Design Load: Heating: Piping (Btu/h)                   Heating design load for hydronic piping (not used by OS-ERI)
+  HVAC Design Load: Cooling Sensible: Total (Btu/h)           Total sensible cooling design load
+  HVAC Design Load: Cooling Sensible: Ducts (Btu/h)           Sensible cooling design load for ducts
+  HVAC Design Load: Cooling Sensible: Windows (Btu/h)         Sensible cooling design load for windows
+  HVAC Design Load: Cooling Sensible: Skylights (Btu/h)       Sensible cooling design load for skylights
+  HVAC Design Load: Cooling Sensible: Doors (Btu/h)           Sensible cooling design load for doors
+  HVAC Design Load: Cooling Sensible: Walls (Btu/h)           Sensible cooling design load for walls
+  HVAC Design Load: Cooling Sensible: Roofs (Btu/h)           Sensible cooling design load for roofs
+  HVAC Design Load: Cooling Sensible: Floors (Btu/h)          Sensible cooling design load for floors
+  HVAC Design Load: Cooling Sensible: Slabs (Btu/h)           Sensible cooling design load for slabs
+  HVAC Design Load: Cooling Sensible: Ceilings (Btu/h)        Sensible cooling design load for ceilings
+  HVAC Design Load: Cooling Sensible: Infiltration (Btu/h)    Sensible cooling design load for infiltration
+  HVAC Design Load: Cooling Sensible: Ventilation (Btu/h)     Sensible cooling design load for ventilation
+  HVAC Design Load: Cooling Sensible: Internal Gains (Btu/h)  Sensible cooling design load for internal gains
+  HVAC Design Load: Cooling Sensible: Blower Heat (Btu/h)     Sensible cooling design load for blower fan heat (not used by OS-ERI)
+  HVAC Design Load: Cooling Sensible: AED Excursion (Btu/h)   Sensible cooling design load for Adequate Exposure Diversity (AED) excursion
+  HVAC Design Load: Cooling Latent: Total (Btu/h)             Total latent cooling design load
+  HVAC Design Load: Cooling Latent: Ducts (Btu/h)             Latent cooling design load for ducts
+  HVAC Design Load: Cooling Latent: Infiltration (Btu/h)      Latent cooling design load for infiltration
+  HVAC Design Load: Cooling Latent: Ventilation (Btu/h)       Latent cooling design load for ventilation
+  HVAC Design Load: Cooling Latent: Internal Gains (Btu/h)    Latent cooling design load for internal gains
+  ==========================================================  ====================
 
 .. _home_timeseries_outputs_csv:
 
@@ -649,27 +649,27 @@ When requested, a CSV file of timeseries outputs is written for the Reference/Ra
 
 Depending on the outputs requested, CSV files may include:
 
-  =======================  ===================  ================================================================================================================================================
-  Type                     Argument [#]_        Notes
-  =======================  ===================  ================================================================================================================================================
-  Total Consumptions       ``total``            Energy use for building total and net (i.e., subtracts any power produced by PV).
-  Fuel Consumptions        ``fuels``            Energy use for each fuel type (in kBtu for fossil fuels and kWh for electricity).
-  End Use Consumptions     ``enduses``          Energy use for each end use type (in kBtu for fossil fuels and kWh for electricity).
-  System Use Consumptions  ``systemuses``       Energy use for each HVAC and water heating system (in kBtu).
-  Emissions                ``emissions``        Emissions (CO2e, NOx, SO2).
-  Emission Fuels           ``emissionfuels``    Emissions (CO2e, NOx, SO2) disaggregated by fuel type.
-  Emission End Uses        ``emissionenduses``  Emissions (CO2e, NOx, SO2) disaggregated by end use.
-  Hot Water Uses           ``hotwater``         Water use for each end use type (in gallons).
-  Total Loads              ``loads``            Heating, cooling, and hot water loads (in kBtu).
-  Component Loads          ``componentloads``   Heating and cooling loads (in kBtu) disaggregated by component (e.g., Walls, Windows, Infiltration, Ducts, etc.).
-  Unmet Hours              ``unmethours``       Heating and cooling unmet hours.
-  Zone Temperatures        ``temperatures``     Zone temperatures (in deg-F) for each space (e.g., conditioned space, attic, garage, basement, crawlspace, etc.) plus heating/cooling setpoints.
-  Zone Conditions          ``conditions``       Zone conditions (humidity ratio and relative humidity and dewpoint, radiant, and operative temperatures)
-  Airflows                 ``airflows``         Airflow rates (in cfm) for infiltration, mechanical ventilation, natural ventilation, and whole house fans.
-  Weather                  ``weather``          Weather file data including outdoor temperatures, relative humidity, wind speed, and solar.
-  =======================  ===================  ================================================================================================================================================
+  =======================  =========================  ================================================================================================================================================
+  Type                     Argument [#tseries_type]_  Notes
+  =======================  =========================  ================================================================================================================================================
+  Total Consumptions       ``total``                  Energy use for building total and net (i.e., subtracts any power produced by PV).
+  Fuel Consumptions        ``fuels``                  Energy use for each fuel type (in kBtu for fossil fuels and kWh for electricity).
+  End Use Consumptions     ``enduses``                Energy use for each end use type (in kBtu for fossil fuels and kWh for electricity).
+  System Use Consumptions  ``systemuses``             Energy use for each HVAC and water heating system (in kBtu).
+  Emissions                ``emissions``              Emissions (CO2e, NOx, SO2).
+  Emission Fuels           ``emissionfuels``          Emissions (CO2e, NOx, SO2) disaggregated by fuel type.
+  Emission End Uses        ``emissionenduses``        Emissions (CO2e, NOx, SO2) disaggregated by end use.
+  Hot Water Uses           ``hotwater``               Water use for each end use type (in gallons).
+  Total Loads              ``loads``                  Heating, cooling, and hot water loads (in kBtu).
+  Component Loads          ``componentloads``         Heating and cooling loads (in kBtu) disaggregated by component (e.g., Walls, Windows, Infiltration, Ducts, etc.).
+  Unmet Hours              ``unmethours``             Heating and cooling unmet hours.
+  Zone Temperatures        ``temperatures``           Zone temperatures (in deg-F) for each space (e.g., conditioned space, attic, garage, basement, crawlspace, etc.) plus heating/cooling setpoints.
+  Zone Conditions          ``conditions``             Zone conditions (humidity ratio and relative humidity and dewpoint, radiant, and operative temperatures)
+  Airflows                 ``airflows``               Airflow rates (in cfm) for infiltration, mechanical ventilation, natural ventilation, and whole house fans.
+  Weather                  ``weather``                Weather file data including outdoor temperatures, relative humidity, wind speed, and solar.
+  =======================  =========================  ================================================================================================================================================
 
-  .. [#] This is the argument provided to ``energy_rating_index.rb`` as described in the :ref:`running` usage instructions.
+  .. [#tseries_type] This is the argument provided to ``energy_rating_index.rb`` as described in the :ref:`running` usage instructions.
 
 Timeseries outputs can be one of the following frequencies: hourly, daily, or monthly.
 
@@ -723,33 +723,33 @@ Annual Bills by Fuel Use
 
 Annual results for each utility bill scenario defined in the HPXML file are listed as shown below.
 
-  =================================================  ====================
-  Type                                               Notes
-  =================================================  ====================
-  <ScenarioName>: Total (USD)                        Scenario annual total charges.
-  <ScenarioName>: Electricity: Fixed (USD)           Scenario annual fixed charges for electricity.
-  <ScenarioName>: Electricity: Energy (USD)          Scenario annual energy charges for electricity.
-  <ScenarioName>: Electricity: PV Credit (USD)       Scenario annual production credit (negative value) for PV.
-  <ScenarioName>: Electricity: Total (USD)           Scenario annual total charges for electricity.
-  <ScenarioName>: Natural Gas: Fixed (USD)           Scenario annual fixed charges for natural gas.
-  <ScenarioName>: Natural Gas: Energy (USD)          Scenario annual energy charges for natural gas.
-  <ScenarioName>: Natural Gas: Total (USD)           Scenario annual total charges for natural gas.
-  <ScenarioName>: Fuel Oil: Fixed (USD)              Scenario annual fixed charges for fuel oil.
-  <ScenarioName>: Fuel Oil: Energy (USD)             Scenario annual energy charges for fuel oil.
-  <ScenarioName>: Fuel Oil: Total (USD)              Scenario annual total charges for fuel oil.
-  <ScenarioName>: Propane: Fixed (USD)               Scenario annual fixed charges for propane.
-  <ScenarioName>: Propane: Energy (USD)              Scenario annual energy charges for propane.
-  <ScenarioName>: Propane: Total (USD)               Scenario annual total charges for propane.
-  <ScenarioName>: Wood Cord: Fixed (USD)             Scenario annual fixed charges for wood cord.
-  <ScenarioName>: Wood Cord: Energy (USD)            Scenario annual energy charges for wood cord.
-  <ScenarioName>: Wood Cord: Total (USD)             Scenario annual total charges for wood cord.
-  <ScenarioName>: Wood Pellets: Fixed (USD)          Scenario annual fixed charges for wood pellets.
-  <ScenarioName>: Wood Pellets: Energy (USD)         Scenario annual energy charges for wood pellets.
-  <ScenarioName>: Wood Pellets: Total (USD)          Scenario annual total charges for wood pellets.
-  <ScenarioName>: Coal: Fixed (USD)                  Not used by OS-ERI
-  <ScenarioName>: Coal: Energy (USD)                 Not used by OS-ERI
-  <ScenarioName>: Coal: Total (USD)                  Not used by OS-ERI
-  =================================================  ====================
+  ============================================  ====================
+  Type                                          Notes
+  ============================================  ====================
+  <ScenarioName>: Total (USD)                   Scenario annual total charges.
+  <ScenarioName>: Electricity: Fixed (USD)      Scenario annual fixed charges for electricity.
+  <ScenarioName>: Electricity: Energy (USD)     Scenario annual energy charges for electricity.
+  <ScenarioName>: Electricity: PV Credit (USD)  Scenario annual production credit (negative value) for PV.
+  <ScenarioName>: Electricity: Total (USD)      Scenario annual total charges for electricity.
+  <ScenarioName>: Natural Gas: Fixed (USD)      Scenario annual fixed charges for natural gas.
+  <ScenarioName>: Natural Gas: Energy (USD)     Scenario annual energy charges for natural gas.
+  <ScenarioName>: Natural Gas: Total (USD)      Scenario annual total charges for natural gas.
+  <ScenarioName>: Fuel Oil: Fixed (USD)         Scenario annual fixed charges for fuel oil.
+  <ScenarioName>: Fuel Oil: Energy (USD)        Scenario annual energy charges for fuel oil.
+  <ScenarioName>: Fuel Oil: Total (USD)         Scenario annual total charges for fuel oil.
+  <ScenarioName>: Propane: Fixed (USD)          Scenario annual fixed charges for propane.
+  <ScenarioName>: Propane: Energy (USD)         Scenario annual energy charges for propane.
+  <ScenarioName>: Propane: Total (USD)          Scenario annual total charges for propane.
+  <ScenarioName>: Wood Cord: Fixed (USD)        Scenario annual fixed charges for wood cord.
+  <ScenarioName>: Wood Cord: Energy (USD)       Scenario annual energy charges for wood cord.
+  <ScenarioName>: Wood Cord: Total (USD)        Scenario annual total charges for wood cord.
+  <ScenarioName>: Wood Pellets: Fixed (USD)     Scenario annual fixed charges for wood pellets.
+  <ScenarioName>: Wood Pellets: Energy (USD)    Scenario annual energy charges for wood pellets.
+  <ScenarioName>: Wood Pellets: Total (USD)     Scenario annual total charges for wood pellets.
+  <ScenarioName>: Coal: Fixed (USD)             Not used by OS-ERI
+  <ScenarioName>: Coal: Energy (USD)            Not used by OS-ERI
+  <ScenarioName>: Coal: Total (USD)             Not used by OS-ERI
+  ============================================  ====================
 
 Monthly Bills by Fuel Use
 ~~~~~~~~~~~~~~~~~~~~~~~~~
