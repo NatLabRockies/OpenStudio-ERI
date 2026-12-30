@@ -1807,6 +1807,7 @@ Additional information is entered in each ``Ducts``.
                         See :ref:`hpxml_locations` for descriptions.
   .. [#airdist_ductarea] The sum of all ``FractionDuctArea`` must equal 1, for both the supply side and the return side.
                          If both are provided, DuctSurfaceArea will be used in the model.
+                         DuctSurfaceArea must be provided for all ducts of the distribution system or none.
                          If not provided, duct surface areas will be calculated based on `ANSI/RESNET/ICC 301-2022 <https://codes.iccsafe.org/content/RESNET3012022P1>`_:
 
                          \- **Supply duct area**: 0.27 * ConditionedFloorAreaServed
@@ -2457,19 +2458,18 @@ Simple Inputs
 
 A simple solar hot water system is entered as a ``/HPXML/Building/BuildingDetails/Systems/SolarThermal/SolarThermalSystem``.
 
-  ====================  ======  =====  ==============================================  ==========================  =======  ======================
-  Element               Type    Units  Constraints                                     Required                    Default  Notes
-  ====================  ======  =====  ==============================================  ==========================  =======  ======================
-  ``SystemIdentifier``  id                                                             Yes                                  Unique identifier
-  ``SystemType``        string         hot water                                       Yes                                  Type of solar thermal system
-  ``SolarFraction``     double  frac   > 0, <= 0.99                                    Yes                                  Solar fraction [#solsimple_solarfrac]_
-  ``ConnectedTo``       idref          ``WaterHeatingSystem`` [#solsimple_connected]_  No [#solsimple_connected]_  <none>   Connected water heater
-  ====================  ======  =====  ==============================================  ==========================  =======  ======================
+  ====================  ======  =====  ======================  ==========================  =======  ======================
+  Element               Type    Units  Constraints             Required                    Default  Notes
+  ====================  ======  =====  ======================  ==========================  =======  ======================
+  ``SystemIdentifier``  id                                     Yes                                  Unique identifier
+  ``SystemType``        string         hot water               Yes                                  Type of solar thermal system
+  ``SolarFraction``     double  frac   > 0, <= 0.99            Yes                                  Solar fraction [#solsimple_solarfrac]_
+  ``ConnectedTo``       idref          ``WaterHeatingSystem``  No [#solsimple_connected]_  <none>   Connected water heater
+  ====================  ======  =====  ======================  ==========================  =======  ======================
 
   .. [#solsimple_solarfrac] Portion of total conventional hot water heating load (delivered energy plus tank standby losses).
                             Can be obtained from `Directory of SRCC OG-300 Solar Water Heating System Ratings <https://solar-rating.org/programs/og-300-program/>`_ or NLR's `System Advisor Model <https://sam.nlr.gov/>`_ or equivalent.
-  .. [#solsimple_connected] The referenced water heater cannot be a space-heating boiler nor attached to a desuperheater.
-                            If ConnectedTo not provided, solar fraction will apply to all water heaters in the building.
+  .. [#solsimple_connected] If ConnectedTo not provided, solar fraction will apply to all water heaters in the building.
 
 .. warning::
 

@@ -609,7 +609,7 @@ def create_sample_hpxmls
         dhw_system.tank_volume = 50
       end
     end
-    # TODO: Allow UsageBin in 301validator and remove code below
+    # FUTURE: Allow UsageBin in 301validator and remove code below
     hpxml_bldg.water_heating_systems.each do |dhw_system|
       next if dhw_system.uniform_energy_factor.nil?
       next unless [HPXML::WaterHeaterTypeStorage, HPXML::WaterHeaterTypeHeatPump].include? dhw_system.water_heater_type
@@ -639,6 +639,12 @@ def create_sample_hpxmls
       next unless appliance.location.nil?
 
       appliance.location = HPXML::LocationConditionedSpace
+    end
+    hpxml_bldg.ceiling_fans.each do |ceiling_fan|
+      ceiling_fan.weekday_fractions = nil
+      ceiling_fan.weekend_fractions = nil
+      ceiling_fan.daily_multipliers = nil
+      ceiling_fan.monthly_multipliers = nil
     end
     zip_map = { 'USA_CO_Denver.Intl.AP.725650_TMY3.epw' => '80019',
                 'USA_OR_Portland.Intl.AP.726980_TMY3.epw' => '97214',
