@@ -1,3 +1,25 @@
+## OpenStudio-ERI v1.14.0
+
+__Features__
+- Foundation model enhancements:
+  - Conditioned basements are now modeled as a separate E+ `Space` within the conditioned thermal zone, so they form a separate radiant/solar enclosure (e.g., solar transmitted through above-grade windows no longer reaches the basement slab/walls).
+  - Foundation walls are now modeled with multiple orientations for improved radiation exchange.
+- Improves heating/cooling component loads so they sum to the delivered loads, particularly for homes with air-source heat pumps, dehumidifiers, or thermostat setbacks; also speeds up the calculations.
+- Miscellaneous performance improvements.
+
+__Bugfixes__
+- **Breaking change**: Additional error-checking:
+  - When using heating/cooling detailed performance datapoints for ACs/HPs, the nominal COPs at 47F and 95F must now be greater than 1.
+  - `DuctSurfaceArea` must be provided for all ducts of an air distribution system or none.
+- Foundations:
+  - Improved modeling of walkout basements and foundation walls with windows/doors.
+  - Fixes possible errors for a dwelling unit entirely within a walkout conditioned basement.
+  - Fixes perimeter, gap, and exterior horizontal insulation being ignored for basement/crawlspace slabs adjacent to foundation walls.
+  - Fixes foundation height above grade being underestimated when foundation walls with different below-grade depths are collapsed.
+- Combination boilers:
+  - Improves indirect and tankless coil water heating accuracy.
+  - Fixes hot water use (gallons) outputs that were too low and possible double-counting of pilot light energy use.
+
 ## OpenStudio-ERI v1.13.0
 
 __Features__
