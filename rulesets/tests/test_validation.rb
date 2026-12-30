@@ -93,6 +93,8 @@ class ERI301ValidationTest < Minitest::Test
                                                                    'Expected sum(HVACDistribution/ConditionedFloorAreaServed) for air distribution systems serving cooling to be less than or equal to BuildingSummary/BuildingConstruction/ConditionedFloorArea'],
                             'enclosure-conditioned-missing-floor-slab' => ['There must be at least one floor or slab adjacent to conditioned space.',
                                                                            'There must be at least one ceiling adjacent to "basement - unconditioned".'],
+                            'enclosure-conditioned-missing-exterior-wall' => ['There must be at least one exterior wall adjacent to conditioned space.'],
+                            'enclosure-conditioned-basement-only-missing-ceiling' => ['There must be at least one ceiling adjacent to "basement - conditioned" for a dwelling unit entirely within a conditioned basement.'],
                             'hvac-cooling-seer-with-eer2' => ['Expected SEER to be paired with EER, or SEER2 with EER2.'],
                             'hvac-cooling-seer2-with-eer' => ['Expected SEER to be paired with EER, or SEER2 with EER2.'],
                             'hvac-heat-pump-seer-with-eer2' => ['Expected SEER to be paired with EER, or SEER2 with EER2.'],
@@ -182,6 +184,16 @@ class ERI301ValidationTest < Minitest::Test
       elsif ['enclosure-conditioned-missing-floor-slab'].include? error_case
         hpxml, hpxml_bldg = _create_hpxml('base-foundation-unconditioned-basement.xml')
         hpxml_bldg.floors.find { |f| f.exterior_adjacent_to == HPXML::LocationBasementUnconditioned }.delete
+      elsif ['enclosure-conditioned-missing-exterior-wall'].include? error_case
+        # Conditioned floor area is not entirely within the conditioned basement, so exterior walls adjacent to the
+        # conditioned basement don't count
+        hpxml, hpxml_bldg = _create_hpxml('../real_homes/house097.xml')
+        hpxml_bldg.building_construction.conditioned_floor_area += 100.0
+      elsif ['enclosure-conditioned-basement-only-missing-ceiling'].include? error_case
+        hpxml, hpxml_bldg = _create_hpxml('../real_homes/house097.xml')
+        hpxml_bldg.floors.reverse_each do |floor|
+          floor.delete
+        end
       elsif ['hvac-cooling-seer-with-eer2'].include? error_case
         hpxml, hpxml_bldg = _create_hpxml('base-hvac-central-ac-only-1-speed.xml')
         hpxml_bldg.cooling_systems[0].cooling_efficiency_seer = hpxml_bldg.cooling_systems[0].cooling_efficiency_seer2
